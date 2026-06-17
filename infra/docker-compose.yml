@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: truth-search-postgres
+    environment:
+      POSTGRES_DB: truth_search
+      POSTGRES_USER: truth_search
+      POSTGRES_PASSWORD: truth_search
+    ports:
+      - "5432:5432"
+    volumes:
+      - truth-search-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U truth_search -d truth_search"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  truth-search-postgres-data:
