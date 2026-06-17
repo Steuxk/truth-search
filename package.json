@@ -12,6 +12,8 @@
     "dev:api": "npm run build -w @truth-search/shared && npm run dev -w @truth-search/api",
     "build": "npm run build -w @truth-search/shared && npm run build -w @truth-search/api && npm run build -w @truth-search/web",
     "typecheck": "npm run build -w @truth-search/shared && npm run typecheck -w @truth-search/api && npm run typecheck -w @truth-search/web && npm run typecheck -w @truth-search/shared",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
     "compose:up": "docker compose -f infra/docker-compose.yml up -d",
     "compose:down": "docker compose -f infra/docker-compose.yml down"
   },

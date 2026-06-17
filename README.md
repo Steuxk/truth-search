@@ -2,12 +2,14 @@
 
 Truth Search is a local-first Christian research document search tool. The long-term goal is source-based retrieval across private research documents, with clear citations and context for every result.
 
-This repository is currently at **Checkpoint 1: project scaffold**. It has the monorepo shape, a minimal frontend, a minimal backend, a shared Zod contract package, and local Postgres infrastructure configuration. It does not yet include database schema, migrations, ingestion, search, document views, authentication, semantic search, or AI summaries.
+This repository is currently at **Checkpoint 2: database schema**. It has the monorepo shape, a minimal frontend, a minimal backend, a shared Zod contract package, local Postgres infrastructure configuration, Drizzle ORM setup, and the first database migration. It does not yet include ingestion, search, document views, authentication, semantic search queries, or AI summaries.
 
 ## What Exists Now
 
 - `apps/web`: Vite + React + TypeScript frontend with a calm placeholder search screen.
-- `apps/api`: Fastify + TypeScript backend with `GET /health`.
+- `apps/api`: Fastify + TypeScript backend with `GET /health` and database connectivity.
+- `apps/api/src/db/schema.ts`: Drizzle schema for `documents` and `chunks`.
+- `apps/api/drizzle`: SQL migrations for the local Postgres database.
 - `packages/shared`: shared Zod schemas and TypeScript types.
 - `infra/docker-compose.yml`: local Postgres image with pgvector support.
 - `data/documents`: future source folder for Markdown/text imports. Existing files in this folder are left as local document data.
@@ -27,10 +29,28 @@ Install dependencies:
 npm install
 ```
 
+Copy the API environment example so the backend can read `DATABASE_URL`:
+
+```bash
+cp apps/api/.env.example apps/api/.env
+```
+
 Start local Postgres when database work begins:
 
 ```bash
 npm run compose:up
+```
+
+Run database migrations:
+
+```bash
+npm run db:migrate
+```
+
+By default, Drizzle uses the local Docker database URL from `apps/api/.env.example`. You can also override it for one command:
+
+```bash
+DATABASE_URL=postgres://truth_search:truth_search@localhost:5432/truth_search npm run db:migrate
 ```
 
 Stop local Postgres:
@@ -51,6 +71,8 @@ The API listens on `http://localhost:3001` by default. Health check:
 curl http://localhost:3001/health
 ```
 
+The health response includes a `database` field. When Postgres is running, migrations have been applied, and `DATABASE_URL` is set, it should show `"status": "ok"`.
+
 Start the frontend:
 
 ```bash
@@ -64,11 +86,19 @@ The web app listens on the port Vite prints in the terminal, usually `http://loc
 Copy the examples when you need local overrides:
 
 ```bash
-cp apps/api/.env.example apps/api/.env
 cp apps/web/.env.example apps/web/.env
 ```
 
 The frontend does not connect directly to the database. Backend services will own database access, ingestion, chunking, search, embeddings, and future auth.
+
+## Database Schema
+
+Checkpoint 2 creates two tables:
+
+- `documents`: source-level metadata such as title, source file name/path, document type, date, description, and timestamps.
+- `chunks`: searchable document sections with heading/topic text, excerpt, Bible references, keywords, JSON metadata, and a nullable `embedding` vector column.
+
+The migration enables the Postgres `vector` extension. The `chunks.embedding` column uses `vector(384)` as a placeholder dimension that works well for many small local embedding models. Checkpoint 6 can change this dimension if the chosen embedding provider requires a different size.
 
 ## Checkpoint Roadmap
 
