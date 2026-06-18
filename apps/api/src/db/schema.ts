@@ -43,7 +43,18 @@ export const chunks = pgTable(
   },
   (table) => [
     uniqueIndex("chunks_document_id_chunk_index_idx").on(table.documentId, table.chunkIndex),
-    index("chunks_document_id_idx").on(table.documentId)
+    index("chunks_document_id_idx").on(table.documentId),
+    index("chunks_keyword_search_idx").using(
+      "gin",
+      sql`
+        (
+          setweight(to_tsvector('english', coalesce(${table.heading}, '')), 'A') ||
+          setweight(to_tsvector('english', coalesce(${table.topic}, '')), 'A') ||
+          setweight(to_tsvector('english', array_to_string(${table.keywords}, ' ')), 'A') ||
+          setweight(to_tsvector('english', ${table.chunkText}), 'D')
+        )
+      `
+    )
   ]
 );
 

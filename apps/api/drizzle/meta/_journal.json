@@ -8,6 +8,13 @@
       "when": 1781731655880,
       "tag": "0000_database_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1781778725888,
+      "tag": "0001_mute_loa",
+      "breakpoints": true
     }
   ]
 }

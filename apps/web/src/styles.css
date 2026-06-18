@@ -26,7 +26,7 @@ input {
 .app-shell {
   min-height: 100vh;
   display: grid;
-  place-items: center;
+  place-items: start center;
   padding: 32px 20px;
 }
 
@@ -120,12 +120,116 @@ h1 {
   border-color: #2c7667;
 }
 
-.empty-state {
+.notice-state {
   margin-top: 28px;
   border-left: 4px solid #2c7667;
   padding: 14px 16px;
   background: #fffdf8;
   color: #3f514b;
+}
+
+.notice-state-error {
+  border-left-color: #a44a3f;
+  color: #6f3029;
+}
+
+.results {
+  margin-top: 34px;
+}
+
+.results-summary {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  border-top: 1px solid #d9ded8;
+  padding-top: 22px;
+}
+
+.results-summary h2 {
+  margin: 0;
+  color: #10231f;
+  font-size: 1.35rem;
+}
+
+.results-summary p {
+  margin: 0;
+  color: #5d6f68;
+}
+
+.result-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.result-card {
+  border: 1px solid #d3ddd7;
+  border-radius: 8px;
+  padding: 18px;
+  background: #fffdf8;
+}
+
+.result-card-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.result-card h3 {
+  margin: 0;
+  color: #10231f;
+  font-size: 1.06rem;
+  line-height: 1.35;
+}
+
+.source-line,
+.result-meta {
+  color: #60716b;
+  font-size: 0.92rem;
+}
+
+.source-line {
+  margin: 5px 0 0;
+}
+
+.rank {
+  flex: 0 0 auto;
+  border: 1px solid #d3ddd7;
+  border-radius: 999px;
+  padding: 4px 9px;
+  color: #40524c;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.excerpt {
+  margin: 14px 0;
+  color: #263631;
+}
+
+.excerpt mark {
+  border-radius: 4px;
+  padding: 0 2px;
+  background: #d8ead4;
+  color: #10231f;
+}
+
+.result-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.context-button {
+  margin-top: 14px;
+  border: 1px solid #d3ddd7;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: #f1f3ef;
+  color: #6c7974;
+  cursor: not-allowed;
 }
 
 @media (max-width: 620px) {
@@ -139,5 +243,15 @@ h1 {
 
   .search-row button {
     width: 100%;
+  }
+
+  .results-summary,
+  .result-card-header {
+    display: block;
+  }
+
+  .rank {
+    display: inline-block;
+    margin-top: 10px;
   }
 }

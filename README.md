@@ -2,12 +2,12 @@
 
 Truth Search is a local-first Christian research document search tool. The long-term goal is source-based retrieval across private research documents, with clear citations and context for every result.
 
-This repository is currently at **Checkpoint 3: basic document import**. It has the monorepo shape, a minimal frontend, a minimal backend, a shared Zod contract package, local Postgres infrastructure configuration, Drizzle ORM setup, the first database migration, and a local Markdown/text import pipeline. It does not yet include search, document views, authentication, semantic search queries, or AI summaries.
+This repository is currently at **Checkpoint 4: keyword search**. It has the monorepo shape, a Vite frontend, a Fastify backend, a shared Zod contract package, local Postgres infrastructure configuration, Drizzle ORM setup, local Markdown/text import, and PostgreSQL full-text keyword search. It does not yet include document views, chunk detail views, authentication, semantic search queries, or AI summaries.
 
 ## What Exists Now
 
-- `apps/web`: Vite + React + TypeScript frontend with a calm placeholder search screen.
-- `apps/api`: Fastify + TypeScript backend with `GET /health`, `POST /admin/import-documents`, database connectivity, and document import code.
+- `apps/web`: Vite + React + TypeScript frontend with a calm source-oriented search screen.
+- `apps/api`: Fastify + TypeScript backend with `GET /health`, `POST /admin/import-documents`, `GET /search`, database connectivity, and document import code.
 - `apps/api/src/db/schema.ts`: Drizzle schema for `documents` and `chunks`.
 - `apps/api/drizzle`: SQL migrations for the local Postgres database.
 - `packages/shared`: shared Zod schemas and TypeScript types.
@@ -127,6 +127,38 @@ npm run dev:web
 
 The web app listens on the port Vite prints in the terminal, usually `http://localhost:5173`.
 
+## Keyword Search
+
+Checkpoint 4 adds PostgreSQL full-text keyword search over imported chunks. The backend validates search query parameters with Zod, searches the database, ranks matching chunks, and returns source-aware result cards to the frontend.
+
+The searchable chunk fields are:
+
+- `chunks.heading`
+- `chunks.topic`
+- `chunks.keywords`
+- `chunks.chunk_text`
+
+The search query also includes useful document metadata such as document title, description, and source file name when ranking results. The migration adds a simple GIN index named `chunks_keyword_search_idx` for the chunk-owned full-text fields. This keeps the index understandable and avoids trigger-based search-vector maintenance.
+
+Run migrations and import documents first:
+
+```bash
+npm run compose:up
+npm run db:migrate
+npm run import:documents
+```
+
+Then start the backend and call the search endpoint:
+
+```bash
+npm run dev:api
+curl "http://localhost:3001/search?q=foot%20washing"
+```
+
+The response includes each result's chunk id, document id, heading/topic, document title, document type, date when available, excerpt, source file name, matched keywords when available, and rank score.
+
+The frontend calls the backend REST endpoint through `VITE_API_BASE_URL`, which defaults to `http://localhost:3001` in `apps/web/.env.example`. It never connects directly to Postgres.
+
 ## Environment Files
 
 Copy the examples when you need local overrides:
@@ -144,7 +176,9 @@ Checkpoint 2 creates two tables:
 - `documents`: source-level metadata such as title, source file name/path, document type, date, description, and timestamps.
 - `chunks`: searchable document sections with heading/topic text, excerpt, Bible references, keywords, JSON metadata, and a nullable `embedding` vector column.
 
-The migration enables the Postgres `vector` extension. The `chunks.embedding` column uses `vector(384)` as a placeholder dimension that works well for many small local embedding models. Checkpoint 6 can change this dimension if the chosen embedding provider requires a different size.
+The first migration enables the Postgres `vector` extension. The `chunks.embedding` column uses `vector(384)` as a placeholder dimension that works well for many small local embedding models. Checkpoint 6 can change this dimension if the chosen embedding provider requires a different size.
+
+Checkpoint 4 adds a GIN full-text index on chunk heading, topic, keywords, and chunk text. Searches use `websearch_to_tsquery`, weighted `to_tsvector` fields, and `ts_rank_cd` so the ranking stays readable and close to standard PostgreSQL behavior.
 
 ## Chunking
 
