@@ -8,6 +8,7 @@
     "packages/*"
   ],
   "scripts": {
+    "dev": "npm run build -w @truth-search/shared && concurrently -n api,web -c cyan,magenta \"npm run dev -w @truth-search/api\" \"npm run dev -w @truth-search/web\"",
     "dev:web": "npm run build -w @truth-search/shared && npm run dev -w @truth-search/web",
     "dev:api": "npm run build -w @truth-search/shared && npm run dev -w @truth-search/api",
     "import:documents": "npm run build -w @truth-search/shared && npm run import:documents -w @truth-search/api",
@@ -22,5 +23,8 @@
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.3"
   }
 }
