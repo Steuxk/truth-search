@@ -38,6 +38,28 @@ export const importDocumentsResponseSchema = z.object({
 export type ImportedDocument = z.infer<typeof importedDocumentSchema>;
 export type ImportDocumentsResponse = z.infer<typeof importDocumentsResponseSchema>;
 
+export const reindexEmbeddingsRequestSchema = z
+  .object({
+    all: z.boolean().default(false),
+    batchSize: z.number().int().min(1).max(200).default(50)
+  })
+  .default({});
+
+export const reindexEmbeddingsResponseSchema = z.object({
+  status: z.literal("ok"),
+  provider: z.string(),
+  dimensions: z.number().int().positive(),
+  totalChunkCount: z.number().int().nonnegative(),
+  chunksNeedingEmbeddings: z.number().int().nonnegative(),
+  processedChunkCount: z.number().int().nonnegative(),
+  skippedChunkCount: z.number().int().nonnegative(),
+  updatedChunkCount: z.number().int().nonnegative(),
+  mode: z.enum(["missing", "all"])
+});
+
+export type ReindexEmbeddingsRequest = z.infer<typeof reindexEmbeddingsRequestSchema>;
+export type ReindexEmbeddingsResponse = z.infer<typeof reindexEmbeddingsResponseSchema>;
+
 export const searchQuerySchema = z.object({
   q: z
     .string()

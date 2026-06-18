@@ -7,6 +7,8 @@ import {
   documentsListResponseSchema,
   healthResponseSchema,
   importDocumentsResponseSchema,
+  reindexEmbeddingsRequestSchema,
+  reindexEmbeddingsResponseSchema,
   searchQuerySchema,
   searchResponseSchema,
   uuidRouteParamSchema,
@@ -15,10 +17,12 @@ import {
   type DocumentsListResponse,
   type HealthResponse,
   type ImportDocumentsResponse,
+  type ReindexEmbeddingsResponse,
   type SearchResponse
 } from "@truth-search/shared";
 import { checkDatabaseConnection, closeDatabaseConnection } from "./db/client.js";
 import { getChunkDetail, getDocumentDetail, listDocuments, NotFoundError } from "./documents/readDocuments.js";
+import { reindexChunkEmbeddings } from "./embeddings/reindexEmbeddings.js";
 import { importLocalDocuments } from "./import/importDocuments.js";
 import { searchKeywordDocuments } from "./search/keywordSearch.js";
 
@@ -86,6 +90,12 @@ export function buildApp() {
   app.post("/admin/import-documents", async (): Promise<ImportDocumentsResponse> => {
     const response = await importLocalDocuments({ logger: app.log });
     return importDocumentsResponseSchema.parse(response);
+  });
+
+  app.post("/admin/reindex", async (request): Promise<ReindexEmbeddingsResponse> => {
+    const body = reindexEmbeddingsRequestSchema.parse(request.body);
+    const response = await reindexChunkEmbeddings(body);
+    return reindexEmbeddingsResponseSchema.parse(response);
   });
 
   app.get("/search", async (request): Promise<SearchResponse> => {

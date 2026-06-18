@@ -2,12 +2,12 @@
 
 Truth Search is a local-first Christian research document search tool. The long-term goal is source-based retrieval across private research documents, with clear citations and context for every result.
 
-This repository is currently at **Checkpoint 5: document and chunk views**. It has the monorepo shape, a Vite frontend, a Fastify backend, a shared Zod contract package, local Postgres infrastructure configuration, Drizzle ORM setup, local Markdown/text import, PostgreSQL full-text keyword search, and source-oriented document/chunk browsing. It does not yet include authentication, semantic search queries, or AI summaries.
+This repository is currently at **Checkpoint 6: semantic search preparation**. It has the monorepo shape, a Vite frontend, a Fastify backend, a shared Zod contract package, local Postgres infrastructure configuration, Drizzle ORM setup, local Markdown/text import, PostgreSQL full-text keyword search, source-oriented document/chunk browsing, and backend semantic-search preparation. It does not yet include authentication, hybrid search ranking, or AI summaries.
 
 ## What Exists Now
 
 - `apps/web`: Vite + React + TypeScript frontend with calm source-oriented search, document, and chunk context views.
-- `apps/api`: Fastify + TypeScript backend with `GET /health`, `POST /admin/import-documents`, `GET /search`, `GET /documents`, `GET /documents/:id`, `GET /chunks/:id`, database connectivity, and document import code.
+- `apps/api`: Fastify + TypeScript backend with `GET /health`, `POST /admin/import-documents`, `POST /admin/reindex`, `GET /search`, `GET /documents`, `GET /documents/:id`, `GET /chunks/:id`, database connectivity, document import code, and embedding preparation code.
 - `apps/api/src/db/schema.ts`: Drizzle schema for `documents` and `chunks`.
 - `apps/api/drizzle`: SQL migrations for the local Postgres database.
 - `packages/shared`: shared Zod schemas and TypeScript types.
@@ -161,6 +161,51 @@ The frontend calls the backend REST endpoint through `VITE_API_BASE_URL`, which 
 
 Search result cards include an **Open source context** button. This opens the full stored chunk, source document metadata, and nearby previous/next chunks when available. The text shown there is imported source material, not generated commentary.
 
+## Semantic Search Preparation
+
+Checkpoint 6 adds the backend code needed to generate and store chunk embeddings without replacing keyword search yet.
+
+The API has an `EmbeddingService` boundary:
+
+- `embedText(text: string): Promise<number[]>`
+- `embedBatch(texts: string[]): Promise<number[][]>`
+
+Provider selection is controlled by `EMBEDDING_PROVIDER`. The current supported provider is:
+
+- `placeholder`: a local deterministic development provider that hashes words into a normalized 384-dimensional vector.
+
+The placeholder provider is intentionally not a high-quality semantic model. It exists so the embedding/reindex code paths, vector storage, and pgvector query shape can be exercised without network access or API keys. A future local model or hosted embedding provider can be added behind the same interface.
+
+Run a no-database smoke check:
+
+```bash
+npm run embedding:smoke
+```
+
+After importing documents, populate missing chunk embeddings:
+
+```bash
+npm run reindex:embeddings
+```
+
+To regenerate every chunk embedding:
+
+```bash
+npm run reindex:embeddings -w @truth-search/api -- --all
+```
+
+You can also start the backend and call:
+
+```bash
+curl -X POST http://localhost:3001/admin/reindex \
+  -H "Content-Type: application/json" \
+  -d '{"all": false, "batchSize": 50}'
+```
+
+The reindex response includes the provider name, embedding dimensions, total chunk count, how many chunks needed embeddings, processed count, skipped count, and updated count.
+
+The backend now also has a pgvector similarity query helper in `apps/api/src/search/semanticSearch.ts`. It embeds the query and orders chunks by vector distance, but it is not wired into the frontend search flow yet. Checkpoint 7 should combine keyword rank and semantic similarity in clear hybrid ranking logic.
+
 ## Document And Chunk Views
 
 Checkpoint 5 adds read-only endpoints for browsing imported sources:
@@ -201,7 +246,7 @@ Checkpoint 2 creates two tables:
 - `documents`: source-level metadata such as title, source file name/path, document type, date, description, and timestamps.
 - `chunks`: searchable document sections with heading/topic text, excerpt, Bible references, keywords, JSON metadata, and a nullable `embedding` vector column.
 
-The first migration enables the Postgres `vector` extension. The `chunks.embedding` column uses `vector(384)` as a placeholder dimension that works well for many small local embedding models. Checkpoint 6 can change this dimension if the chosen embedding provider requires a different size.
+The first migration enables the Postgres `vector` extension. The `chunks.embedding` column uses `vector(384)`, matching the current placeholder embedding provider and leaving room for a later real embedding model with the same dimension.
 
 Checkpoint 4 adds a GIN full-text index on chunk heading, topic, keywords, and chunk text. Searches use `websearch_to_tsquery`, weighted `to_tsvector` fields, and `ts_rank_cd` so the ranking stays readable and close to standard PostgreSQL behavior.
 
@@ -234,8 +279,15 @@ npm run typecheck
 npm run build
 ```
 
-Checkpoint 3 should keep typecheck/build passing and, when Docker/Postgres is available, import local Markdown/text files with:
+Checkpoint 6 should keep typecheck/build passing. The placeholder provider can be verified without Docker/Postgres:
+
+```bash
+npm run embedding:smoke
+```
+
+When Docker/Postgres is available, import local Markdown/text files and populate missing embeddings with:
 
 ```bash
 npm run import:documents
+npm run reindex:embeddings
 ```
