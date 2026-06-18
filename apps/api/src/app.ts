@@ -2,15 +2,23 @@ import cors from "@fastify/cors";
 import Fastify from "fastify";
 import { ZodError } from "zod";
 import {
+  chunkDetailResponseSchema,
+  documentDetailResponseSchema,
+  documentsListResponseSchema,
   healthResponseSchema,
   importDocumentsResponseSchema,
   searchQuerySchema,
   searchResponseSchema,
+  uuidRouteParamSchema,
+  type ChunkDetailResponse,
+  type DocumentDetailResponse,
+  type DocumentsListResponse,
   type HealthResponse,
   type ImportDocumentsResponse,
   type SearchResponse
 } from "@truth-search/shared";
 import { checkDatabaseConnection, closeDatabaseConnection } from "./db/client.js";
+import { getChunkDetail, getDocumentDetail, listDocuments, NotFoundError } from "./documents/readDocuments.js";
 import { importLocalDocuments } from "./import/importDocuments.js";
 import { searchKeywordDocuments } from "./search/keywordSearch.js";
 
@@ -34,6 +42,14 @@ export function buildApp() {
         error: "Bad Request",
         message: "Request validation failed",
         issues: error.issues
+      });
+    }
+
+    if (error instanceof NotFoundError) {
+      return reply.status(404).send({
+        statusCode: 404,
+        error: "Not Found",
+        message: error.message
       });
     }
 
@@ -76,6 +92,23 @@ export function buildApp() {
     const query = searchQuerySchema.parse(request.query);
     const response = await searchKeywordDocuments(query);
     return searchResponseSchema.parse(response);
+  });
+
+  app.get("/documents", async (): Promise<DocumentsListResponse> => {
+    const response = await listDocuments();
+    return documentsListResponseSchema.parse(response);
+  });
+
+  app.get("/documents/:id", async (request): Promise<DocumentDetailResponse> => {
+    const params = uuidRouteParamSchema.parse(request.params);
+    const response = await getDocumentDetail(params.id);
+    return documentDetailResponseSchema.parse(response);
+  });
+
+  app.get("/chunks/:id", async (request): Promise<ChunkDetailResponse> => {
+    const params = uuidRouteParamSchema.parse(request.params);
+    const response = await getChunkDetail(params.id);
+    return chunkDetailResponseSchema.parse(response);
   });
 
   return app;

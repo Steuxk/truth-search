@@ -2,12 +2,12 @@
 
 Truth Search is a local-first Christian research document search tool. The long-term goal is source-based retrieval across private research documents, with clear citations and context for every result.
 
-This repository is currently at **Checkpoint 4: keyword search**. It has the monorepo shape, a Vite frontend, a Fastify backend, a shared Zod contract package, local Postgres infrastructure configuration, Drizzle ORM setup, local Markdown/text import, and PostgreSQL full-text keyword search. It does not yet include document views, chunk detail views, authentication, semantic search queries, or AI summaries.
+This repository is currently at **Checkpoint 5: document and chunk views**. It has the monorepo shape, a Vite frontend, a Fastify backend, a shared Zod contract package, local Postgres infrastructure configuration, Drizzle ORM setup, local Markdown/text import, PostgreSQL full-text keyword search, and source-oriented document/chunk browsing. It does not yet include authentication, semantic search queries, or AI summaries.
 
 ## What Exists Now
 
-- `apps/web`: Vite + React + TypeScript frontend with a calm source-oriented search screen.
-- `apps/api`: Fastify + TypeScript backend with `GET /health`, `POST /admin/import-documents`, `GET /search`, database connectivity, and document import code.
+- `apps/web`: Vite + React + TypeScript frontend with calm source-oriented search, document, and chunk context views.
+- `apps/api`: Fastify + TypeScript backend with `GET /health`, `POST /admin/import-documents`, `GET /search`, `GET /documents`, `GET /documents/:id`, `GET /chunks/:id`, database connectivity, and document import code.
 - `apps/api/src/db/schema.ts`: Drizzle schema for `documents` and `chunks`.
 - `apps/api/drizzle`: SQL migrations for the local Postgres database.
 - `packages/shared`: shared Zod schemas and TypeScript types.
@@ -158,6 +158,31 @@ curl "http://localhost:3001/search?q=foot%20washing"
 The response includes each result's chunk id, document id, heading/topic, document title, document type, date when available, excerpt, source file name, matched keywords when available, and rank score.
 
 The frontend calls the backend REST endpoint through `VITE_API_BASE_URL`, which defaults to `http://localhost:3001` in `apps/web/.env.example`. It never connects directly to Postgres.
+
+Search result cards include an **Open source context** button. This opens the full stored chunk, source document metadata, and nearby previous/next chunks when available. The text shown there is imported source material, not generated commentary.
+
+## Document And Chunk Views
+
+Checkpoint 5 adds read-only endpoints for browsing imported sources:
+
+```bash
+curl http://localhost:3001/documents
+curl http://localhost:3001/documents/<document-id>
+curl http://localhost:3001/chunks/<chunk-id>
+```
+
+- `GET /documents` lists imported documents with basic metadata and chunk counts.
+- `GET /documents/:id` returns one document with its chunks in stored order.
+- `GET /chunks/:id` returns one full chunk, its source document metadata, and previous/next chunk context when available.
+
+Route IDs are validated as UUIDs with Zod. Missing documents or chunks return clear `404 Not Found` responses.
+
+In the frontend, use the **Search** and **Documents** tabs at the top of the app:
+
+- **Search** finds matching source chunks and can open the full chunk context.
+- **Documents** lists imported files and opens a document detail view.
+- Document detail shows metadata and all chunks for that document.
+- Chunk context shows the full source text, source document metadata, and nearby chunks.
 
 ## Environment Files
 

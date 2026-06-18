@@ -1,16 +1,48 @@
-import { FormEvent, useState } from "react";
-import { searchResponseSchema, type SearchResult } from "@truth-search/shared";
+import { FormEvent, useEffect, useState } from "react";
+import {
+  chunkDetailResponseSchema,
+  documentDetailResponseSchema,
+  documentsListResponseSchema,
+  searchResponseSchema,
+  type ChunkContext,
+  type ChunkDetailResponse,
+  type DocumentDetailResponse,
+  type DocumentSummary,
+  type SearchResult
+} from "@truth-search/shared";
 
 const examples = ["foot washing", "baptism", "Lord's supper", "John 13", "Acts 2:38"];
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:3001";
 
+type View = "search" | "documents" | "document-detail" | "chunk-detail";
+type LoadStatus = "idle" | "loading" | "success" | "error";
+
 export function App() {
+  const [view, setView] = useState<View>("search");
   const [query, setQuery] = useState("");
-  const [submittedQuery, setSubmittedQuery] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [resultCount, setResultCount] = useState(0);
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
-  const [errorMessage, setErrorMessage] = useState("");
+  const [searchStatus, setSearchStatus] = useState<LoadStatus>("idle");
+  const [searchError, setSearchError] = useState("");
+
+  const [documents, setDocuments] = useState<DocumentSummary[]>([]);
+  const [documentsStatus, setDocumentsStatus] = useState<LoadStatus>("idle");
+  const [documentsError, setDocumentsError] = useState("");
+
+  const [documentDetail, setDocumentDetail] = useState<DocumentDetailResponse | null>(null);
+  const [documentStatus, setDocumentStatus] = useState<LoadStatus>("idle");
+  const [documentError, setDocumentError] = useState("");
+
+  const [chunkDetail, setChunkDetail] = useState<ChunkDetailResponse | null>(null);
+  const [chunkStatus, setChunkStatus] = useState<LoadStatus>("idle");
+  const [chunkError, setChunkError] = useState("");
+  const [chunkBackView, setChunkBackView] = useState<View>("search");
+
+  useEffect(() => {
+    if (view === "documents" && documentsStatus === "idle") {
+      void loadDocuments();
+    }
+  }, [documentsStatus, view]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -22,17 +54,16 @@ export function App() {
     setQuery(nextQuery);
 
     if (!trimmedQuery) {
-      setSubmittedQuery("");
       setResults([]);
       setResultCount(0);
-      setStatus("idle");
-      setErrorMessage("");
+      setSearchStatus("idle");
+      setSearchError("");
       return;
     }
 
-    setSubmittedQuery(trimmedQuery);
-    setStatus("loading");
-    setErrorMessage("");
+    setSearchStatus("loading");
+    setSearchError("");
+    setView("search");
 
     try {
       const searchUrl = new URL("/search", apiBaseUrl);
@@ -47,97 +78,257 @@ export function App() {
       const data = searchResponseSchema.parse(await response.json());
       setResults(data.results);
       setResultCount(data.resultCount);
-      setStatus("success");
+      setSearchStatus("success");
     } catch (error) {
       setResults([]);
       setResultCount(0);
-      setStatus("error");
-      setErrorMessage(error instanceof Error ? error.message : "Search failed");
+      setSearchStatus("error");
+      setSearchError(error instanceof Error ? error.message : "Search failed");
+    }
+  }
+
+  async function loadDocuments() {
+    setDocumentsStatus("loading");
+    setDocumentsError("");
+
+    try {
+      const response = await fetch(new URL("/documents", apiBaseUrl));
+
+      if (!response.ok) {
+        throw new Error(`Document list failed with status ${response.status}`);
+      }
+
+      const data = documentsListResponseSchema.parse(await response.json());
+      setDocuments(data.documents);
+      setDocumentsStatus("success");
+    } catch (error) {
+      setDocuments([]);
+      setDocumentsStatus("error");
+      setDocumentsError(error instanceof Error ? error.message : "Could not load documents");
+    }
+  }
+
+  async function openDocument(documentId: string) {
+    setView("document-detail");
+    setDocumentStatus("loading");
+    setDocumentError("");
+    setDocumentDetail(null);
+
+    try {
+      const response = await fetch(new URL(`/documents/${documentId}`, apiBaseUrl));
+
+      if (!response.ok) {
+        throw new Error(`Document failed with status ${response.status}`);
+      }
+
+      const data = documentDetailResponseSchema.parse(await response.json());
+      setDocumentDetail(data);
+      setDocumentStatus("success");
+    } catch (error) {
+      setDocumentStatus("error");
+      setDocumentError(error instanceof Error ? error.message : "Could not load document");
+    }
+  }
+
+  async function openChunk(chunkId: string, backView: View) {
+    setChunkBackView(backView);
+    setView("chunk-detail");
+    setChunkStatus("loading");
+    setChunkError("");
+    setChunkDetail(null);
+
+    try {
+      const response = await fetch(new URL(`/chunks/${chunkId}`, apiBaseUrl));
+
+      if (!response.ok) {
+        throw new Error(`Chunk failed with status ${response.status}`);
+      }
+
+      const data = chunkDetailResponseSchema.parse(await response.json());
+      setChunkDetail(data);
+      setChunkStatus("success");
+    } catch (error) {
+      setChunkStatus("error");
+      setChunkError(error instanceof Error ? error.message : "Could not load chunk context");
     }
   }
 
   return (
     <main className="app-shell">
-      <section className="search-panel" aria-labelledby="page-title">
-        <p className="eyebrow">Local source library</p>
-        <h1 id="page-title">Truth Search</h1>
-        <p className="intro">
-          Search private research documents by source and context. Results come
-          from imported document chunks and point back to their source files.
-        </p>
-
-        <form className="search-form" onSubmit={handleSubmit}>
-          <label htmlFor="search-query">Search documents</label>
-          <div className="search-row">
-            <input
-              id="search-query"
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Try foot washing"
-            />
-            <button type="submit">Search</button>
+      <section className="content-panel" aria-labelledby="page-title">
+        <header className="app-header">
+          <div>
+            <p className="eyebrow">Local source library</p>
+            <h1 id="page-title">Truth Search</h1>
           </div>
-        </form>
-
-        <div className="examples" aria-label="Example searches">
-          {examples.map((example) => (
-            <button key={example} type="button" onClick={() => void runSearch(example)}>
-              {example}
+          <nav className="view-tabs" aria-label="Primary views">
+            <button
+              className={view === "search" || (view === "chunk-detail" && chunkBackView === "search") ? "active" : ""}
+              type="button"
+              onClick={() => setView("search")}
+            >
+              Search
             </button>
-          ))}
-        </div>
+            <button
+              className={
+                view === "documents" ||
+                view === "document-detail" ||
+                (view === "chunk-detail" && chunkBackView !== "search")
+                  ? "active"
+                  : ""
+              }
+              type="button"
+              onClick={() => setView("documents")}
+            >
+              Documents
+            </button>
+          </nav>
+        </header>
 
-        <SearchResults
-          errorMessage={errorMessage}
-          query={submittedQuery}
-          resultCount={resultCount}
-          results={results}
-          status={status}
-        />
+        {view === "search" ? (
+          <SearchView
+            errorMessage={searchError}
+            handleSubmit={handleSubmit}
+            query={query}
+            resultCount={resultCount}
+            results={results}
+            runSearch={runSearch}
+            setQuery={setQuery}
+            status={searchStatus}
+            onOpenChunk={(chunkId) => void openChunk(chunkId, "search")}
+          />
+        ) : null}
+
+        {view === "documents" ? (
+          <DocumentsView
+            documents={documents}
+            errorMessage={documentsError}
+            onOpenDocument={(documentId) => void openDocument(documentId)}
+            onRefresh={() => void loadDocuments()}
+            status={documentsStatus}
+          />
+        ) : null}
+
+        {view === "document-detail" ? (
+          <DocumentDetailView
+            detail={documentDetail}
+            errorMessage={documentError}
+            onBack={() => setView("documents")}
+            onOpenChunk={(chunkId) => void openChunk(chunkId, "document-detail")}
+            status={documentStatus}
+          />
+        ) : null}
+
+        {view === "chunk-detail" ? (
+          <ChunkDetailView
+            detail={chunkDetail}
+            errorMessage={chunkError}
+            onBack={() => setView(chunkBackView)}
+            onOpenDocument={(documentId) => void openDocument(documentId)}
+            onOpenNearby={(chunkId) => void openChunk(chunkId, chunkBackView)}
+            status={chunkStatus}
+          />
+        ) : null}
       </section>
     </main>
   );
 }
 
-type SearchResultsProps = {
+type SearchViewProps = {
   errorMessage: string;
+  handleSubmit: (event: FormEvent<HTMLFormElement>) => void;
   query: string;
   resultCount: number;
   results: SearchResult[];
-  status: "idle" | "loading" | "success" | "error";
+  runSearch: (query: string) => Promise<void>;
+  setQuery: (query: string) => void;
+  status: LoadStatus;
+  onOpenChunk: (chunkId: string) => void;
 };
 
-function SearchResults({ errorMessage, query, resultCount, results, status }: SearchResultsProps) {
+function SearchView({
+  errorMessage,
+  handleSubmit,
+  query,
+  resultCount,
+  results,
+  runSearch,
+  setQuery,
+  status,
+  onOpenChunk
+}: SearchViewProps) {
+  return (
+    <>
+      <p className="intro">
+        Search private research documents by source and context. Results are source material from imported document
+        chunks, not generated answers.
+      </p>
+
+      <form className="search-form" onSubmit={handleSubmit}>
+        <label htmlFor="search-query">Search documents</label>
+        <div className="search-row">
+          <input
+            id="search-query"
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Try foot washing"
+          />
+          <button type="submit">Search</button>
+        </div>
+      </form>
+
+      <div className="examples" aria-label="Example searches">
+        {examples.map((example) => (
+          <button key={example} type="button" onClick={() => void runSearch(example)}>
+            {example}
+          </button>
+        ))}
+      </div>
+
+      <SearchResults
+        errorMessage={errorMessage}
+        resultCount={resultCount}
+        results={results}
+        status={status}
+        onOpenChunk={onOpenChunk}
+      />
+    </>
+  );
+}
+
+type SearchResultsProps = {
+  errorMessage: string;
+  resultCount: number;
+  results: SearchResult[];
+  status: LoadStatus;
+  onOpenChunk: (chunkId: string) => void;
+};
+
+function SearchResults({ errorMessage, resultCount, results, status, onOpenChunk }: SearchResultsProps) {
   if (status === "idle") {
     return null;
   }
 
   if (status === "loading") {
-    return <p className="notice-state">Searching sources for <strong>{query}</strong>...</p>;
+    return <p className="notice-state">Searching source material...</p>;
   }
 
   if (status === "error") {
-    return (
-      <p className="notice-state notice-state-error">
-        Could not search right now. {errorMessage}
-      </p>
-    );
+    return <p className="notice-state notice-state-error">Could not search right now. {errorMessage}</p>;
   }
 
   if (results.length === 0) {
-    return (
-      <p className="notice-state">
-        No results found for <strong>{query}</strong>. Try a related word or phrase from the source document.
-      </p>
-    );
+    return <p className="notice-state">No results found. Try a related word or phrase from the source document.</p>;
   }
 
   return (
     <section className="results" aria-label="Search results">
       <div className="results-summary">
-        <h2>{resultCount} result{resultCount === 1 ? "" : "s"}</h2>
-        <p>Keyword matches for <strong>{query}</strong></p>
+        <h2>
+          {resultCount} result{resultCount === 1 ? "" : "s"}
+        </h2>
+        <p>Keyword matches from imported source chunks</p>
       </div>
 
       <div className="result-list">
@@ -148,8 +339,7 @@ function SearchResults({ errorMessage, query, resultCount, results, status }: Se
                 <h3>{result.heading ?? result.topic ?? "Untitled section"}</h3>
                 <p className="source-line">
                   {result.documentTitle}
-                  {result.documentType ? ` - ${result.documentType}` : ""}
-                  {result.documentDate ? ` - ${result.documentDate}` : ""}
+                  {formatMetadata([result.documentType, result.documentDate])}
                 </p>
               </div>
               <span className="rank">Score {formatRank(result.rank)}</span>
@@ -159,18 +349,216 @@ function SearchResults({ errorMessage, query, resultCount, results, status }: Se
 
             <div className="result-meta">
               <span>{result.sourceFileName}</span>
-              {result.matchedKeywords.length > 0 ? (
-                <span>Matched keywords: {result.matchedKeywords.join(", ")}</span>
-              ) : null}
+              {result.matchedKeywords.length > 0 ? <span>Matched keywords: {result.matchedKeywords.join(", ")}</span> : null}
             </div>
 
-            <button className="context-button" type="button" disabled>
-              Open context after Checkpoint 5
+            <button className="context-button" type="button" onClick={() => onOpenChunk(result.chunkId)}>
+              Open source context
             </button>
           </article>
         ))}
       </div>
     </section>
+  );
+}
+
+type DocumentsViewProps = {
+  documents: DocumentSummary[];
+  errorMessage: string;
+  status: LoadStatus;
+  onOpenDocument: (documentId: string) => void;
+  onRefresh: () => void;
+};
+
+function DocumentsView({ documents, errorMessage, status, onOpenDocument, onRefresh }: DocumentsViewProps) {
+  return (
+    <section className="stacked-view" aria-label="Documents">
+      <div className="view-heading">
+        <div>
+          <h2>Documents</h2>
+          <p>Imported source files with their stored chunk counts.</p>
+        </div>
+        <button className="secondary-button" type="button" onClick={onRefresh}>
+          Refresh
+        </button>
+      </div>
+
+      {status === "loading" ? <p className="notice-state">Loading imported documents...</p> : null}
+      {status === "error" ? <p className="notice-state notice-state-error">Could not load documents. {errorMessage}</p> : null}
+      {status === "success" && documents.length === 0 ? (
+        <p className="notice-state">No documents have been imported yet.</p>
+      ) : null}
+
+      <div className="document-list">
+        {documents.map((document) => (
+          <article className="document-card" key={document.id}>
+            <div>
+              <h3>{document.title}</h3>
+              <p className="source-line">
+                {document.sourceFileName}
+                {formatMetadata([document.documentType, document.date])}
+              </p>
+              {document.description ? <p className="description">{document.description}</p> : null}
+            </div>
+            <div className="card-actions">
+              <span>{document.chunkCount} chunks</span>
+              <button className="context-button" type="button" onClick={() => onOpenDocument(document.id)}>
+                Open document
+              </button>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+type DocumentDetailViewProps = {
+  detail: DocumentDetailResponse | null;
+  errorMessage: string;
+  status: LoadStatus;
+  onBack: () => void;
+  onOpenChunk: (chunkId: string) => void;
+};
+
+function DocumentDetailView({ detail, errorMessage, status, onBack, onOpenChunk }: DocumentDetailViewProps) {
+  return (
+    <section className="stacked-view" aria-label="Document detail">
+      <button className="text-button" type="button" onClick={onBack}>
+        Back to documents
+      </button>
+
+      {status === "loading" ? <p className="notice-state">Loading document...</p> : null}
+      {status === "error" ? <p className="notice-state notice-state-error">Could not load document. {errorMessage}</p> : null}
+
+      {detail ? (
+        <>
+          <div className="detail-header">
+            <p className="eyebrow">Source document</p>
+            <h2>{detail.document.title}</h2>
+            <p className="source-line">
+              {detail.document.sourceFileName}
+              {formatMetadata([detail.document.documentType, detail.document.date])}
+            </p>
+            {detail.document.description ? <p className="description">{detail.document.description}</p> : null}
+            <p className="source-path">{detail.document.sourceFilePath}</p>
+          </div>
+
+          <div className="chunk-list">
+            {detail.chunks.map((chunk) => (
+              <article className="chunk-card" key={chunk.id}>
+                <p className="chunk-index">Chunk {chunk.chunkIndex + 1}</p>
+                <h3>{chunk.heading ?? chunk.topic ?? "Untitled section"}</h3>
+                {chunk.excerpt ? <p className="excerpt plain">{chunk.excerpt}</p> : null}
+                <ChunkTags chunk={chunk} />
+                <button className="context-button" type="button" onClick={() => onOpenChunk(chunk.id)}>
+                  Open source context
+                </button>
+              </article>
+            ))}
+          </div>
+        </>
+      ) : null}
+    </section>
+  );
+}
+
+type ChunkDetailViewProps = {
+  detail: ChunkDetailResponse | null;
+  errorMessage: string;
+  status: LoadStatus;
+  onBack: () => void;
+  onOpenDocument: (documentId: string) => void;
+  onOpenNearby: (chunkId: string) => void;
+};
+
+function ChunkDetailView({ detail, errorMessage, status, onBack, onOpenDocument, onOpenNearby }: ChunkDetailViewProps) {
+  return (
+    <section className="stacked-view" aria-label="Chunk context">
+      <button className="text-button" type="button" onClick={onBack}>
+        Back
+      </button>
+
+      {status === "loading" ? <p className="notice-state">Loading source context...</p> : null}
+      {status === "error" ? <p className="notice-state notice-state-error">Could not load chunk context. {errorMessage}</p> : null}
+
+      {detail ? (
+        <>
+          <div className="detail-header">
+            <p className="eyebrow">Source material</p>
+            <h2>{detail.chunk.heading ?? detail.chunk.topic ?? `Chunk ${detail.chunk.chunkIndex + 1}`}</h2>
+            <p className="source-line">
+              {detail.document.title}
+              {formatMetadata([detail.document.documentType, detail.document.date])}
+            </p>
+            <p className="source-note">The text below is imported source content, not generated commentary.</p>
+            <button className="secondary-button" type="button" onClick={() => onOpenDocument(detail.document.id)}>
+              Open document
+            </button>
+          </div>
+
+          <article className="source-text">
+            {detail.chunk.chunkText.split(/\n{2,}/).map((paragraph, index) => (
+              <p key={`${paragraph.slice(0, 20)}-${index}`}>{paragraph}</p>
+            ))}
+          </article>
+
+          <ChunkTags chunk={detail.chunk} />
+
+          <div className="nearby-grid">
+            <NearbyChunk label="Previous chunk" chunk={detail.previousChunk} onOpen={onOpenNearby} />
+            <NearbyChunk label="Next chunk" chunk={detail.nextChunk} onOpen={onOpenNearby} />
+          </div>
+        </>
+      ) : null}
+    </section>
+  );
+}
+
+function NearbyChunk({
+  chunk,
+  label,
+  onOpen
+}: {
+  chunk: ChunkContext | null;
+  label: string;
+  onOpen: (chunkId: string) => void;
+}) {
+  if (!chunk) {
+    return (
+      <article className="nearby-card empty">
+        <h3>{label}</h3>
+        <p>No nearby chunk available.</p>
+      </article>
+    );
+  }
+
+  return (
+    <article className="nearby-card">
+      <h3>{label}</h3>
+      <p className="chunk-index">Chunk {chunk.chunkIndex + 1}</p>
+      <p>{chunk.heading ?? chunk.topic ?? chunk.excerpt ?? "Untitled section"}</p>
+      <button className="context-button" type="button" onClick={() => onOpen(chunk.id)}>
+        Open
+      </button>
+    </article>
+  );
+}
+
+function ChunkTags({ chunk }: { chunk: Pick<ChunkContext, "bibleReferences" | "keywords"> }) {
+  if (chunk.bibleReferences.length === 0 && chunk.keywords.length === 0) {
+    return null;
+  }
+
+  return (
+    <div className="tag-row">
+      {chunk.bibleReferences.map((reference) => (
+        <span key={`reference-${reference}`}>{reference}</span>
+      ))}
+      {chunk.keywords.map((keyword) => (
+        <span key={`keyword-${keyword}`}>{keyword}</span>
+      ))}
+    </div>
   );
 }
 
@@ -199,6 +587,11 @@ function HighlightedExcerpt({ text }: { text: string }) {
       })}
     </p>
   );
+}
+
+function formatMetadata(parts: Array<string | null>) {
+  const presentParts = parts.filter((part): part is string => Boolean(part));
+  return presentParts.length > 0 ? ` - ${presentParts.join(" - ")}` : "";
 }
 
 function formatRank(rank: number) {

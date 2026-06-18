@@ -71,3 +71,78 @@ export const searchResponseSchema = z.object({
 
 export type SearchResult = z.infer<typeof searchResultSchema>;
 export type SearchResponse = z.infer<typeof searchResponseSchema>;
+
+export const uuidRouteParamSchema = z.object({
+  id: z.string().uuid()
+});
+
+export type UuidRouteParam = z.infer<typeof uuidRouteParamSchema>;
+
+export const documentSummarySchema = z.object({
+  id: z.string().uuid(),
+  title: z.string(),
+  sourceFileName: z.string(),
+  sourceFilePath: z.string(),
+  documentType: z.string().nullable(),
+  date: z.string().nullable(),
+  description: z.string().nullable(),
+  chunkCount: z.number().int().nonnegative(),
+  createdAt: z.string().datetime(),
+  updatedAt: z.string().datetime()
+});
+
+export const documentChunkSummarySchema = z.object({
+  id: z.string().uuid(),
+  documentId: z.string().uuid(),
+  chunkIndex: z.number().int().nonnegative(),
+  heading: z.string().nullable(),
+  topic: z.string().nullable(),
+  excerpt: z.string().nullable(),
+  bibleReferences: z.array(z.string()),
+  keywords: z.array(z.string()),
+  createdAt: z.string().datetime(),
+  updatedAt: z.string().datetime()
+});
+
+export const documentsListResponseSchema = z.object({
+  documents: z.array(documentSummarySchema)
+});
+
+export const documentDetailResponseSchema = z.object({
+  document: documentSummarySchema,
+  chunks: z.array(documentChunkSummarySchema)
+});
+
+export const chunkDocumentSchema = documentSummarySchema.omit({
+  chunkCount: true
+});
+
+export const chunkContextSchema = z.object({
+  id: z.string().uuid(),
+  documentId: z.string().uuid(),
+  chunkIndex: z.number().int().nonnegative(),
+  heading: z.string().nullable(),
+  topic: z.string().nullable(),
+  chunkText: z.string(),
+  excerpt: z.string().nullable(),
+  bibleReferences: z.array(z.string()),
+  keywords: z.array(z.string()),
+  metadata: z.record(z.unknown()),
+  createdAt: z.string().datetime(),
+  updatedAt: z.string().datetime()
+});
+
+export const chunkDetailResponseSchema = z.object({
+  chunk: chunkContextSchema,
+  document: chunkDocumentSchema,
+  previousChunk: chunkContextSchema.nullable(),
+  nextChunk: chunkContextSchema.nullable()
+});
+
+export type DocumentSummary = z.infer<typeof documentSummarySchema>;
+export type DocumentChunkSummary = z.infer<typeof documentChunkSummarySchema>;
+export type DocumentsListResponse = z.infer<typeof documentsListResponseSchema>;
+export type DocumentDetailResponse = z.infer<typeof documentDetailResponseSchema>;
+export type ChunkDocument = z.infer<typeof chunkDocumentSchema>;
+export type ChunkContext = z.infer<typeof chunkContextSchema>;
+export type ChunkDetailResponse = z.infer<typeof chunkDetailResponseSchema>;
