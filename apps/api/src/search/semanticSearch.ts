@@ -44,6 +44,11 @@ export async function searchSemanticDocuments(query: SearchQuery): Promise<Searc
   `);
 
   const results = rows.map((row) => ({
+    keywordScore: 0,
+    semanticScore: 1 - Number(row.distance),
+    combinedScore: 1 - Number(row.distance),
+    matchSource: "semantic" as const,
+    scoreExplanation: "Placeholder semantic match; no keyword score was calculated for this helper.",
     chunkId: row.chunkId,
     documentId: row.documentId,
     heading: row.heading,

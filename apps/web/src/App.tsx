@@ -328,7 +328,7 @@ function SearchResults({ errorMessage, resultCount, results, status, onOpenChunk
         <h2>
           {resultCount} result{resultCount === 1 ? "" : "s"}
         </h2>
-        <p>Keyword matches from imported source chunks</p>
+        <p>Hybrid ranking from imported source chunks</p>
       </div>
 
       <div className="result-list">
@@ -346,6 +346,13 @@ function SearchResults({ errorMessage, resultCount, results, status, onOpenChunk
             </div>
 
             <HighlightedExcerpt text={result.excerpt} />
+
+            <div className="score-details" aria-label="Score details">
+              <span>{formatMatchSource(result.matchSource)}</span>
+              <span>Keyword {formatScore(result.keywordScore)}</span>
+              <span>Semantic {formatScore(result.semanticScore)}</span>
+            </div>
+            <p className="score-note">{result.scoreExplanation}</p>
 
             <div className="result-meta">
               <span>{result.sourceFileName}</span>
@@ -596,4 +603,20 @@ function formatMetadata(parts: Array<string | null>) {
 
 function formatRank(rank: number) {
   return rank.toFixed(3).replace(/0+$/, "").replace(/\.$/, "");
+}
+
+function formatScore(score: number) {
+  return score.toFixed(2);
+}
+
+function formatMatchSource(matchSource: SearchResult["matchSource"]) {
+  if (matchSource === "hybrid") {
+    return "Keyword + semantic";
+  }
+
+  if (matchSource === "semantic") {
+    return "Semantic";
+  }
+
+  return "Keyword";
 }

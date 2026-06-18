@@ -1,6 +1,12 @@
 import { sql } from "drizzle-orm";
 import type { SearchQuery, SearchResponse } from "@truth-search/shared";
 import { getDatabase } from "../db/client.js";
+import { createEmbeddingService } from "../embeddings/index.js";
+import { formatVector } from "../embeddings/reindexEmbeddings.js";
+
+const KEYWORD_SCORE_WEIGHT = 0.65;
+const SEMANTIC_SCORE_WEIGHT = 0.35;
+const CANDIDATE_MULTIPLIER = 4;
 
 type SearchRow = {
   chunkId: string;
@@ -14,18 +20,24 @@ type SearchRow = {
   headline: string | null;
   sourceFileName: string;
   keywords: string[];
-  rank: string | number;
+  keywordScore: string | number;
+  semanticScore: string | number;
+  combinedScore: string | number;
+  matchSource: "keyword" | "semantic" | "hybrid";
 };
 
-export async function searchKeywordDocuments(query: SearchQuery): Promise<SearchResponse> {
+export async function searchHybridDocuments(query: SearchQuery): Promise<SearchResponse> {
   const { db } = getDatabase();
+  const embeddingService = createEmbeddingService();
+  const queryEmbedding = await embeddingService.embedText(query.q);
   const queryTerms = getSimpleQueryTerms(query.q);
+  const candidateLimit = query.limit * CANDIDATE_MULTIPLIER;
 
   const rows = await db.execute<SearchRow>(sql`
     with search_input as (
       select websearch_to_tsquery('english', ${query.q}) as query
     ),
-    ranked_chunks as (
+    scored_chunks as (
       select
         c.id as "chunkId",
         c.document_id as "documentId",
@@ -52,23 +64,76 @@ export async function searchKeywordDocuments(query: SearchQuery): Promise<Search
           setweight(to_tsvector('english', coalesce(d.source_file_name, '')), 'D') ||
           setweight(to_tsvector('english', c.chunk_text), 'D'),
           search_input.query
-        ) as rank
+        ) as keyword_rank,
+        case
+          when c.embedding is null then null
+          else c.embedding <=> ${formatVector(queryEmbedding)}::vector
+        end as semantic_distance
       from chunks c
       inner join documents d on d.id = c.document_id
       cross join search_input
-      where
-        setweight(to_tsvector('english', coalesce(c.heading, '')), 'A') ||
-        setweight(to_tsvector('english', coalesce(c.topic, '')), 'A') ||
-        setweight(to_tsvector('english', array_to_string(c.keywords, ' ')), 'A') ||
-        setweight(to_tsvector('english', coalesce(d.title, '')), 'B') ||
-        setweight(to_tsvector('english', coalesce(d.description, '')), 'C') ||
-        setweight(to_tsvector('english', coalesce(d.source_file_name, '')), 'D') ||
-        setweight(to_tsvector('english', c.chunk_text), 'D')
-        @@ search_input.query
+    ),
+    keyword_candidates as (
+      select *
+      from scored_chunks
+      where keyword_rank > 0
+      order by keyword_rank desc, "documentTitle" asc, "chunkId" asc
+      limit ${candidateLimit}
+    ),
+    semantic_candidates as (
+      select *
+      from scored_chunks
+      where semantic_distance is not null
+      order by semantic_distance asc, "documentTitle" asc, "chunkId" asc
+      limit ${candidateLimit}
+    ),
+    candidates as (
+      select * from keyword_candidates
+      union
+      select * from semantic_candidates
+    ),
+    normalized_scores as (
+      select
+        *,
+        case
+          when keyword_rank > 0 then keyword_rank / (keyword_rank + 1)
+          else 0
+        end as keyword_score,
+        case
+          when semantic_distance is null then 0
+          else greatest(0, 1 - semantic_distance)
+        end as semantic_score
+      from candidates
+    ),
+    ranked_chunks as (
+      select
+        *,
+        (${KEYWORD_SCORE_WEIGHT} * keyword_score) + (${SEMANTIC_SCORE_WEIGHT} * semantic_score) as combined_score,
+        case
+          when keyword_score > 0 and semantic_score > 0 then 'hybrid'
+          when semantic_score > 0 then 'semantic'
+          else 'keyword'
+        end as match_source
+      from normalized_scores
     )
-    select *
+    select
+      "chunkId",
+      "documentId",
+      heading,
+      topic,
+      "documentTitle",
+      "documentType",
+      "documentDate",
+      excerpt,
+      headline,
+      "sourceFileName",
+      keywords,
+      keyword_score as "keywordScore",
+      semantic_score as "semanticScore",
+      combined_score as "combinedScore",
+      match_source as "matchSource"
     from ranked_chunks
-    order by rank desc, "documentTitle" asc, "chunkId" asc
+    order by combined_score desc, "documentTitle" asc, "chunkId" asc
     limit ${query.limit}
   `);
 
@@ -83,7 +148,12 @@ export async function searchKeywordDocuments(query: SearchQuery): Promise<Search
     excerpt: cleanExcerpt(row.headline ?? row.excerpt ?? ""),
     sourceFileName: row.sourceFileName,
     matchedKeywords: getMatchedKeywords(row.keywords, queryTerms),
-    rank: Number(row.rank)
+    rank: Number(row.combinedScore),
+    keywordScore: Number(row.keywordScore),
+    semanticScore: Number(row.semanticScore),
+    combinedScore: Number(row.combinedScore),
+    matchSource: row.matchSource,
+    scoreExplanation: getScoreExplanation(row)
   }));
 
   return {
@@ -92,6 +162,8 @@ export async function searchKeywordDocuments(query: SearchQuery): Promise<Search
     results
   };
 }
+
+export const searchKeywordDocuments = searchHybridDocuments;
 
 function getSimpleQueryTerms(query: string) {
   return new Set(
@@ -116,4 +188,19 @@ function getMatchedKeywords(keywords: string[], queryTerms: Set<string>) {
 
 function cleanExcerpt(excerpt: string) {
   return excerpt.replace(/\s+/g, " ").trim();
+}
+
+function getScoreExplanation(row: SearchRow) {
+  const keywordScore = Number(row.keywordScore);
+  const semanticScore = Number(row.semanticScore);
+
+  if (keywordScore > 0 && semanticScore > 0) {
+    return "Keyword and placeholder semantic signals both contributed.";
+  }
+
+  if (semanticScore > 0) {
+    return "Placeholder semantic match; no direct keyword match was found.";
+  }
+
+  return "Keyword match; no stored embedding contributed.";
 }

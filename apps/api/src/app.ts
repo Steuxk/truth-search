@@ -24,7 +24,7 @@ import { checkDatabaseConnection, closeDatabaseConnection } from "./db/client.js
 import { getChunkDetail, getDocumentDetail, listDocuments, NotFoundError } from "./documents/readDocuments.js";
 import { reindexChunkEmbeddings } from "./embeddings/reindexEmbeddings.js";
 import { importLocalDocuments } from "./import/importDocuments.js";
-import { searchKeywordDocuments } from "./search/keywordSearch.js";
+import { searchHybridDocuments } from "./search/keywordSearch.js";
 
 export function buildApp() {
   const app = Fastify({
@@ -100,7 +100,7 @@ export function buildApp() {
 
   app.get("/search", async (request): Promise<SearchResponse> => {
     const query = searchQuerySchema.parse(request.query);
-    const response = await searchKeywordDocuments(query);
+    const response = await searchHybridDocuments(query);
     return searchResponseSchema.parse(response);
   });
 

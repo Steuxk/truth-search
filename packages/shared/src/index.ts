@@ -82,7 +82,12 @@ export const searchResultSchema = z.object({
   excerpt: z.string(),
   sourceFileName: z.string(),
   matchedKeywords: z.array(z.string()),
-  rank: z.number()
+  rank: z.number(),
+  keywordScore: z.number(),
+  semanticScore: z.number(),
+  combinedScore: z.number(),
+  matchSource: z.enum(["keyword", "semantic", "hybrid"]),
+  scoreExplanation: z.string()
 });
 
 export const searchResponseSchema = z.object({
