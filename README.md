@@ -2,17 +2,17 @@
 
 Truth Search is a local-first Christian research document search tool. The long-term goal is source-based retrieval across private research documents, with clear citations and context for every result.
 
-This repository is currently at **Checkpoint 2: database schema**. It has the monorepo shape, a minimal frontend, a minimal backend, a shared Zod contract package, local Postgres infrastructure configuration, Drizzle ORM setup, and the first database migration. It does not yet include ingestion, search, document views, authentication, semantic search queries, or AI summaries.
+This repository is currently at **Checkpoint 3: basic document import**. It has the monorepo shape, a minimal frontend, a minimal backend, a shared Zod contract package, local Postgres infrastructure configuration, Drizzle ORM setup, the first database migration, and a local Markdown/text import pipeline. It does not yet include search, document views, authentication, semantic search queries, or AI summaries.
 
 ## What Exists Now
 
 - `apps/web`: Vite + React + TypeScript frontend with a calm placeholder search screen.
-- `apps/api`: Fastify + TypeScript backend with `GET /health` and database connectivity.
+- `apps/api`: Fastify + TypeScript backend with `GET /health`, `POST /admin/import-documents`, database connectivity, and document import code.
 - `apps/api/src/db/schema.ts`: Drizzle schema for `documents` and `chunks`.
 - `apps/api/drizzle`: SQL migrations for the local Postgres database.
 - `packages/shared`: shared Zod schemas and TypeScript types.
 - `infra/docker-compose.yml`: local Postgres image with pgvector support.
-- `data/documents`: future source folder for Markdown/text imports. Existing files in this folder are left as local document data.
+- `data/documents`: source folder for Markdown/text imports. Existing files in this folder are left as local document data.
 - `data/raw-documents`: raw sample PDFs. These are user data and should not be changed by scaffold work.
 
 ## Requirements
@@ -59,6 +59,52 @@ Stop local Postgres:
 npm run compose:down
 ```
 
+## Import Documents
+
+Checkpoint 3 imports plain text and Markdown files from `data/documents`.
+
+Supported files:
+
+- `.md`
+- `.txt`
+
+The importer reads files recursively, so nested folders such as `data/documents/USGA-TRC/TR002.md` work. It stores one `documents` row per source file and replaces that document's `chunks` rows on re-import, which keeps local development imports from duplicating chunks.
+
+Add local source files:
+
+```bash
+mkdir -p data/documents
+```
+
+Then copy or create `.md` and `.txt` files under `data/documents`. Raw PDFs in `data/raw-documents` are not imported yet.
+
+Start Postgres and run migrations before importing:
+
+```bash
+npm run compose:up
+npm run db:migrate
+```
+
+Run the local import command:
+
+```bash
+npm run import:documents
+```
+
+The command prints each imported file and its chunk count, then prints a JSON summary.
+
+You can also start the backend and call the admin endpoint:
+
+```bash
+curl -X POST http://localhost:3001/admin/import-documents
+```
+
+If your documents live somewhere else, set `DOCUMENTS_DIR` for the command or backend:
+
+```bash
+DOCUMENTS_DIR=/absolute/path/to/documents npm run import:documents
+```
+
 Start the backend:
 
 ```bash
@@ -100,6 +146,16 @@ Checkpoint 2 creates two tables:
 
 The migration enables the Postgres `vector` extension. The `chunks.embedding` column uses `vector(384)` as a placeholder dimension that works well for many small local embedding models. Checkpoint 6 can change this dimension if the chosen embedding provider requires a different size.
 
+## Chunking
+
+The basic importer keeps chunking simple and readable:
+
+- Markdown headings start natural sections when present.
+- Files without Markdown headings are split by paragraphs.
+- Chunks aim for roughly 300 to 800 words when possible.
+- Heading/topic metadata and short excerpts are stored with each chunk.
+- Re-importing the same source path updates the document and replaces its chunks.
+
 ## Checkpoint Roadmap
 
 1. **Project scaffold**: monorepo, Vite frontend, Fastify backend, shared schemas, Docker Compose, README.
@@ -119,4 +175,8 @@ npm run typecheck
 npm run build
 ```
 
-Checkpoint 2 should add the Drizzle setup, migration scripts, and actual database connectivity.
+Checkpoint 3 should keep typecheck/build passing and, when Docker/Postgres is available, import local Markdown/text files with:
+
+```bash
+npm run import:documents
+```

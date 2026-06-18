@@ -1,7 +1,13 @@
 import cors from "@fastify/cors";
 import Fastify from "fastify";
-import { healthResponseSchema, type HealthResponse } from "@truth-search/shared";
+import {
+  healthResponseSchema,
+  importDocumentsResponseSchema,
+  type HealthResponse,
+  type ImportDocumentsResponse
+} from "@truth-search/shared";
 import { checkDatabaseConnection, closeDatabaseConnection } from "./db/client.js";
+import { importLocalDocuments } from "./import/importDocuments.js";
 
 export function buildApp() {
   const app = Fastify({
@@ -36,6 +42,11 @@ export function buildApp() {
     };
 
     return healthResponseSchema.parse(response);
+  });
+
+  app.post("/admin/import-documents", async (): Promise<ImportDocumentsResponse> => {
+    const response = await importLocalDocuments({ logger: app.log });
+    return importDocumentsResponseSchema.parse(response);
   });
 
   return app;
