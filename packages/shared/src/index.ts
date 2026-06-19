@@ -166,6 +166,33 @@ export const chunkDetailResponseSchema = z.object({
   nextChunk: chunkContextSchema.nullable()
 });
 
+export const databaseTableNameSchema = z.enum(["documents", "chunks"]);
+
+export const databaseTableSummarySchema = z.object({
+  name: databaseTableNameSchema,
+  rowCount: z.number().int().nonnegative(),
+  description: z.string()
+});
+
+export const databaseOverviewResponseSchema = z.object({
+  tables: z.array(databaseTableSummarySchema)
+});
+
+export const databaseTableQuerySchema = z.object({
+  table: databaseTableNameSchema,
+  limit: z.coerce.number().int().min(1).max(200).default(50),
+  offset: z.coerce.number().int().min(0).default(0)
+});
+
+export const databaseTableResponseSchema = z.object({
+  table: databaseTableNameSchema,
+  columns: z.array(z.string()),
+  rows: z.array(z.record(z.unknown())),
+  totalRows: z.number().int().nonnegative(),
+  limit: z.number().int().min(1).max(200),
+  offset: z.number().int().min(0)
+});
+
 export type DocumentSummary = z.infer<typeof documentSummarySchema>;
 export type DocumentChunkSummary = z.infer<typeof documentChunkSummarySchema>;
 export type DocumentsListResponse = z.infer<typeof documentsListResponseSchema>;
@@ -173,3 +200,8 @@ export type DocumentDetailResponse = z.infer<typeof documentDetailResponseSchema
 export type ChunkDocument = z.infer<typeof chunkDocumentSchema>;
 export type ChunkContext = z.infer<typeof chunkContextSchema>;
 export type ChunkDetailResponse = z.infer<typeof chunkDetailResponseSchema>;
+export type DatabaseTableName = z.infer<typeof databaseTableNameSchema>;
+export type DatabaseTableSummary = z.infer<typeof databaseTableSummarySchema>;
+export type DatabaseOverviewResponse = z.infer<typeof databaseOverviewResponseSchema>;
+export type DatabaseTableQuery = z.infer<typeof databaseTableQuerySchema>;
+export type DatabaseTableResponse = z.infer<typeof databaseTableResponseSchema>;
