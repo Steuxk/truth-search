@@ -15,6 +15,27 @@ This repository is currently at **Checkpoint 7: hybrid search**. It has the mono
 - `data/documents`: source folder for Markdown/text imports. Existing files in this folder are left as local document data.
 - `data/raw-documents`: raw sample PDFs. These are user data and should not be changed by scaffold work.
 
+## Handoff Status
+
+The planned MVP checkpoints are implemented through Checkpoint 7. The remaining work is mostly verification and polish:
+
+- Docker/Postgres integration has not been run in this environment because Docker was not available on `PATH`.
+- TypeScript checks, production builds, Drizzle schema drift checks, route validation checks, and the placeholder embedding smoke test have passed.
+- `PROJECT_OVERVIEW.md` and `data/` are local context/sample data and may remain untracked.
+- A later session should run the full integration sweep after Docker Desktop or another Docker-compatible runtime is installed.
+
+Recommended integration sweep:
+
+```bash
+cp apps/api/.env.example apps/api/.env
+npm run compose:up
+npm run db:migrate
+npm run import:documents
+npm run reindex:embeddings
+npm run dev:api
+curl "http://localhost:3001/search?q=foot%20washing"
+```
+
 ## Requirements
 
 - Node.js 20 or newer
@@ -104,6 +125,54 @@ If your documents live somewhere else, set `DOCUMENTS_DIR` for the command or ba
 ```bash
 DOCUMENTS_DIR=/absolute/path/to/documents npm run import:documents
 ```
+
+## Staged TRC Meeting-Minutes Ingestion
+
+The USGA TRC meeting-minutes PDF uses a staged, profile-based ingestion flow. This keeps parser output reviewable before anything is imported into Postgres.
+
+Current profile:
+
+- `trc_meeting_minutes`
+
+Processed stage folders:
+
+- `data/processed/extracted`
+- `data/processed/cleaned`
+- `data/processed/parsed`
+- `data/processed/review`
+- `data/processed/approved`
+- `data/processed/imported`
+
+Run extraction staging, cleanup, parsing, and review generation:
+
+```bash
+npm run ingest:trc
+```
+
+Or run individual stages:
+
+```bash
+npm run ingest:trc:extract
+npm run ingest:trc:parse
+npm run ingest:trc:review
+```
+
+The review stage writes:
+
+```bash
+data/processed/review/1988-2025-USGA-TRC-Meeting-Minutes-English.review.json
+data/processed/review/1988-2025-USGA-TRC-Meeting-Minutes-English.review.md
+```
+
+Review these files before importing. For file-based approval, copy the reviewed JSON into `data/processed/approved/` using the same file name. If no approved file exists, the import command reads the review file directly.
+
+Import approved/reviewed TRC units into Postgres:
+
+```bash
+npm run import:approved
+```
+
+The TRC import stores one `documents` row for the original PDF and imports proposal units as searchable chunks. Each chunk keeps proposal text intact by default and stores metadata such as profile, unit id, meeting details, proposal details, page range, and chunk part information. Re-running the import replaces chunks for the same source document instead of duplicating them.
 
 Start the backend:
 

@@ -1,0 +1,2510 @@
+{
+  "source_pdf": "data/raw-documents/1988-2025 USGA TRC Meeting Minutes (English).pdf",
+  "extracted_text": "data/processed/debug/1988-2025-USGA-TRC-Meeting-Minutes-English.extracted.txt",
+  "page_count": 89,
+  "line_count_nonblank": 2635,
+  "detectors_are_heuristic": true,
+  "counts": {
+    "meeting_boundaries": 26,
+    "proposal_ids": 14,
+    "proposal_number_markers_without_tr_id": 4,
+    "dates": 56,
+    "headings": 81,
+    "resolution_markers": 165,
+    "discussion_markers": 63
+  },
+  "meeting_boundaries": [
+    {
+      "page": 7,
+      "line": 7,
+      "heading": "MINUTES OF THE FIRST TRUTH RESEARCH CONFERENCE",
+      "date": "4th - 6th July, 1988",
+      "location": "Garden Grove, California, USA"
+    },
+    {
+      "page": 11,
+      "line": 5,
+      "heading": "MINUTES OF THE SECOND TRUTH RESEARCH CONFERENCE",
+      "date": "12th – 14th January 1990",
+      "location": "Pacifica, California, USA,"
+    },
+    {
+      "page": 16,
+      "line": 7,
+      "heading": "MINUTES OF THE TRUTH RESEARCH COMMITTEE MEETING",
+      "date": "October 14, 1995",
+      "location": "Garden Grove Church"
+    },
+    {
+      "page": 19,
+      "line": 7,
+      "heading": "MINUTES OF THE TRUTH RESEARCH COMMITTEE MEETING",
+      "date": "July 27, 1997",
+      "location": "Philadelphia Church"
+    },
+    {
+      "page": 22,
+      "line": 7,
+      "heading": "MINUTES OF THE TRUTH RESEARCH COMMITTEE MEETING",
+      "date": "11/26/97, 8:00 a.m. ~ 6:40 p.m.",
+      "location": null
+    },
+    {
+      "page": 26,
+      "line": 7,
+      "heading": "MINUTES OF THE TRUTH RESEARCH COMMITTEE MEETING",
+      "date": "November 16, 1998",
+      "location": null
+    },
+    {
+      "page": 29,
+      "line": 7,
+      "heading": "MINUTES OF THE TRUTH RESEARCH COMMITTEE MEETING",
+      "date": "October 15, 1999",
+      "location": null
+    },
+    {
+      "page": 32,
+      "line": 7,
+      "heading": "MINUTES OF THE TRUTH RESEARCH COMMITTEE MEETING",
+      "date": "October 6, 2000",
+      "location": null
+    },
+    {
+      "page": 37,
+      "line": 7,
+      "heading": "MINUTES OF THE TRUTH RESEARCH COMMITTEE MEETING",
+      "date": "October 5, 2001",
+      "location": null
+    },
+    {
+      "page": 41,
+      "line": 7,
+      "heading": "MINUTES OF THE TRUTH RESEARCH COMMITTEE MEETING",
+      "date": "October 7, 2002",
+      "location": null
+    },
+    {
+      "page": 47,
+      "line": 7,
+      "heading": "MINUTES OF THE TRUTH RESEARCH COMMITTEE MEETING",
+      "date": "April 13-14, 2003",
+      "location": null
+    },
+    {
+      "page": 55,
+      "line": 7,
+      "heading": "MEETING MINUTES OF THE USGA TRUTH RESEARCH COMMITTEE",
+      "date": "April 4, 2004 from 7:00 p.m. - April 5, 2004 ended 11:00 a.m.",
+      "location": null
+    },
+    {
+      "page": 59,
+      "line": 7,
+      "heading": "MEETING MINUTES OF THE USGA TRUTH RESEARCH COMMITTEE",
+      "date": "October 16, 2005 from 7:00 p.m. – October 17, 2005 ended 12:30 p.m.",
+      "location": null
+    },
+    {
+      "page": 68,
+      "line": 7,
+      "heading": "MEETING MINUTES OF THE USGA TRUTH RESEARCH COMMITTEE",
+      "date": "April 2, 2006 from 2:00 p.m. – 6:30 p.m.",
+      "location": null
+    },
+    {
+      "page": 72,
+      "line": 9,
+      "heading": "MEETING MINUTES OF THE USGA TRUTH RESEARCH COMMITTEE",
+      "date": "July 13, 2008 from 1:30 p.m. ~ 5:30 p.m.",
+      "location": null
+    },
+    {
+      "page": 74,
+      "line": 7,
+      "heading": "MEETING MINUTES OF THE USGA TRUTH RESEARCH COMMITTEE",
+      "date": "August 6, 2009 from 3:20 p.m. ~ 5:00 p.m. (East Standard Time)",
+      "location": null
+    },
+    {
+      "page": 75,
+      "line": 7,
+      "heading": "MEETING MINUTES OF THE USGA TRUTH RESEARCH COMMITTEE",
+      "date": "November 12, 2010 from 1:30 p.m. ~ 4:00 p.m. (East Standard Time)",
+      "location": null
+    },
+    {
+      "page": 77,
+      "line": 7,
+      "heading": "MEETING MINUTES OF THE USGA TRUTH RESEARCH COMMITTEE",
+      "date": "November 9, 2012 from 1:30 p.m. ~ 4:00 p.m. Hawaii Time)",
+      "location": null
+    },
+    {
+      "page": 80,
+      "line": 7,
+      "heading": "MEETING MINUTES OF THE USGA TRUTH RESEARCH COMMITTEE",
+      "date": "November 8, 2013 from 1:30 p.m. ~ 3:15 p.m. Pacific Time)",
+      "location": null
+    },
+    {
+      "page": 81,
+      "line": 7,
+      "heading": "MEETING MINUTES OF THE USGA TRUTH RESEARCH COMMITTEE",
+      "date": "November 7, 2014 from 1:30 p.m. ~ 3:15 p.m. Pacific Time)",
+      "location": null
+    },
+    {
+      "page": 82,
+      "line": 7,
+      "heading": "MEETING MINUTES OF THE USGA TRUTH RESEARCH COMMITTEE",
+      "date": "November 10, 2017 from 2:00PM to 3:30PM",
+      "location": "True Jesus Church in Dallas"
+    },
+    {
+      "page": 83,
+      "line": 7,
+      "heading": "MEETING MINUTES OF THE USGA TRUTH RESEARCH COMMITTEE",
+      "date": "November 9, 2018 from 2:00PM to 4:00PM",
+      "location": "True Jesus Church in Hillsborough"
+    },
+    {
+      "page": 84,
+      "line": 7,
+      "heading": "MEETING MINUTES OF THE USGA TRUTH RESEARCH COMMITTEE",
+      "date": "October 5, 2021 from 10:15AM to 1:30PM",
+      "location": null
+    },
+    {
+      "page": 85,
+      "line": 7,
+      "heading": "MEETING MINUTES OF THE USGA TRUTH RESEARCH COMMITTEE",
+      "date": "February 4, 2024 from 9:00 AM to 1:15 PM",
+      "location": null
+    },
+    {
+      "page": 87,
+      "line": 7,
+      "heading": "MEETING MINUTES OF THE USGA TRUTH RESEARCH COMMITTEE",
+      "date": "October 22, 2024 from 10AM to 12PM",
+      "location": null
+    },
+    {
+      "page": 88,
+      "line": 7,
+      "heading": "MEETING MINUTES OF THE USGA TRUTH RESEARCH COMMITTEE",
+      "date": "October 21, 2025 from 10 AM to 1: 35 PM",
+      "location": null
+    }
+  ],
+  "proposal_ids": [
+    {
+      "page": 7,
+      "line": 31,
+      "id": "TR001",
+      "text": "PROPOSAL TR001: Review the draft of “Believer’s Guide to Daily Living”"
+    },
+    {
+      "page": 7,
+      "line": 37,
+      "id": "TR002",
+      "text": "PROPOSAL TR002: The history of the True Jesus Church as was presented to the"
+    },
+    {
+      "page": 8,
+      "line": 18,
+      "id": "TR003",
+      "text": "PROPOSAL TR003: The term ‘pastor’ is not appropriate when addressing a full-time"
+    },
+    {
+      "page": 8,
+      "line": 35,
+      "id": "TR004",
+      "text": "PROPOSAL TR004: If a member has legally divorced his/her excommunicated spouse due"
+    },
+    {
+      "page": 9,
+      "line": 12,
+      "id": "TR005",
+      "text": "PROPOSAL TR005: Can the marriage ceremony between a Church Member and a non-"
+    },
+    {
+      "page": 9,
+      "line": 34,
+      "id": "TR006",
+      "text": "PROPOSAL TR006: Is the matrimonial ceremony allowed to be held in the church for the"
+    },
+    {
+      "page": 9,
+      "line": 50,
+      "id": "TR008",
+      "text": "PROPOSAL TR008: Systemize the contents of “The Five Essential Doctrines” of our"
+    },
+    {
+      "page": 11,
+      "line": 35,
+      "id": "TR007",
+      "text": "PROPOSAL TR007: Study and discern the Holy Spirit and speaking in tongues in different"
+    },
+    {
+      "page": 12,
+      "line": 49,
+      "id": "TR009",
+      "text": "PROPOSAL TR009: Study the organization and offices of the early church and our present"
+    },
+    {
+      "page": 13,
+      "line": 7,
+      "id": "TR010",
+      "text": "PROPOSAL TR010:"
+    },
+    {
+      "page": 13,
+      "line": 26,
+      "id": "TR011",
+      "text": "PROPOSAL TR011: The permissibility of using the name of “Jehovah”."
+    },
+    {
+      "page": 13,
+      "line": 41,
+      "id": "TR012",
+      "text": "PROPOSAL TR012: Designate the times when the Sabbath Day begins and ends."
+    },
+    {
+      "page": 14,
+      "line": 41,
+      "id": "TR013",
+      "text": "PROPOSAL TR013: The permissibility of cremation"
+    },
+    {
+      "page": 14,
+      "line": 51,
+      "id": "TR014",
+      "text": "PROPOSRL TR014: The permissibility of abortion."
+    }
+  ],
+  "proposal_number_markers_without_tr_id": [
+    {
+      "page": 85,
+      "line": 25,
+      "number": "1",
+      "text": "Proposal #1: If a divorced member, who was the innocent party in their previous marriage, can remarry"
+    },
+    {
+      "page": 85,
+      "line": 37,
+      "number": "2",
+      "text": "Proposal #2: Biblical view of tattoo"
+    },
+    {
+      "page": 85,
+      "line": 50,
+      "number": "3",
+      "text": "Proposal #3: Can Holy communion be prepared in previous night?"
+    },
+    {
+      "page": 87,
+      "line": 24,
+      "number": "1",
+      "text": "1. Proposal #1: Please clarify whether the following two statements conflict with the content of the"
+    }
+  ],
+  "dates": [
+    {
+      "page": 1,
+      "line": 27,
+      "date": "1988 ~ 2025",
+      "text": "1988 ~ 2025"
+    },
+    {
+      "page": 2,
+      "line": 56,
+      "date": "April 5, 2015",
+      "text": "Updated April 5, 2015"
+    },
+    {
+      "page": 7,
+      "line": 14,
+      "date": "4th - 6th July, 1988",
+      "text": "Date: 4th - 6th July, 1988"
+    },
+    {
+      "page": 11,
+      "line": 11,
+      "date": "12th – 14th January 1990",
+      "text": "1. Date: 12th – 14th January 1990"
+    },
+    {
+      "page": 16,
+      "line": 10,
+      "date": "October 14, 1995",
+      "text": "Date: October 14, 1995"
+    },
+    {
+      "page": 19,
+      "line": 11,
+      "date": "July 27, 1997",
+      "text": "Time: 1:00 pm - 5:00 pm, July 27, 1997"
+    },
+    {
+      "page": 21,
+      "line": 26,
+      "date": "11/26/1997",
+      "text": "Next meeting date: 11/26/1997."
+    },
+    {
+      "page": 22,
+      "line": 11,
+      "date": "11/26/97, 8:00 a.m. ~ 6:40 p.m",
+      "text": "Date: 11/26/97, 8:00 a.m. ~ 6:40 p.m."
+    },
+    {
+      "page": 22,
+      "line": 11,
+      "date": "11/26/97",
+      "text": "Date: 11/26/97, 8:00 a.m. ~ 6:40 p.m."
+    },
+    {
+      "page": 25,
+      "line": 32,
+      "date": "May 8, 1998",
+      "text": "Next TRC meeting: May 8, 1998."
+    },
+    {
+      "page": 25,
+      "line": 35,
+      "date": "4/25/98",
+      "text": "4/25/98)."
+    },
+    {
+      "page": 26,
+      "line": 9,
+      "date": "November 16, 1998",
+      "text": "Date: November 16, 1998"
+    },
+    {
+      "page": 29,
+      "line": 10,
+      "date": "October 15, 1999",
+      "text": "Date: October 15, 1999"
+    },
+    {
+      "page": 32,
+      "line": 10,
+      "date": "October 6, 2000",
+      "text": "Date: October 6, 2000"
+    },
+    {
+      "page": 36,
+      "line": 48,
+      "date": "April 31, 2001",
+      "text": "TRC by April 31, 2001."
+    },
+    {
+      "page": 37,
+      "line": 10,
+      "date": "October 5, 2001",
+      "text": "Date: October 5, 2001"
+    },
+    {
+      "page": 40,
+      "line": 40,
+      "date": "April 31, 2002",
+      "text": "meeting should be received by the TRC before April 31, 2002."
+    },
+    {
+      "page": 41,
+      "line": 10,
+      "date": "October 7, 2002",
+      "text": "Date: October 7, 2002"
+    },
+    {
+      "page": 46,
+      "line": 32,
+      "date": "January 31, 2003",
+      "text": "members are required to submit their study reports to the TRC before January 31, 2003."
+    },
+    {
+      "page": 47,
+      "line": 11,
+      "date": "April 13-14, 2003",
+      "text": "Date: April 13-14, 2003"
+    },
+    {
+      "page": 55,
+      "line": 10,
+      "date": "April 4, 2004 from 7:00 p.m. - April 5, 2004 ended 11:00 a.m",
+      "text": "Date: April 4, 2004 from 7:00 p.m. - April 5, 2004 ended 11:00 a.m."
+    },
+    {
+      "page": 55,
+      "line": 10,
+      "date": "April 4, 2004",
+      "text": "Date: April 4, 2004 from 7:00 p.m. - April 5, 2004 ended 11:00 a.m."
+    },
+    {
+      "page": 55,
+      "line": 10,
+      "date": "April 5, 2004",
+      "text": "Date: April 4, 2004 from 7:00 p.m. - April 5, 2004 ended 11:00 a.m."
+    },
+    {
+      "page": 56,
+      "line": 33,
+      "date": "Nov 26, 1997",
+      "text": "the resolution of the Truth Research Committee meeting on Nov 26, 1997, item III A.2"
+    },
+    {
+      "page": 56,
+      "line": 39,
+      "date": "November 26, 1997",
+      "text": "Revise the resolution of November 26, 1997, Issue III A.2, changing it from “Sex before"
+    },
+    {
+      "page": 58,
+      "line": 40,
+      "date": "September 30, 2004",
+      "text": "In order to be able to submit the results to IA’s office in Taiwan before September 30, 2004, it is"
+    },
+    {
+      "page": 58,
+      "line": 42,
+      "date": "July 30, 2004",
+      "text": "(usga@tjc.org) before July 30, 2004. Pr. Jonathan Chou will compile the findings and forward"
+    },
+    {
+      "page": 59,
+      "line": 10,
+      "date": "October 16, 2005 from 7:00 p.m. – October 17, 2005 ended 12:30 p.m",
+      "text": "Date: October 16, 2005 from 7:00 p.m. – October 17, 2005 ended 12:30 p.m."
+    },
+    {
+      "page": 59,
+      "line": 10,
+      "date": "October 16, 2005",
+      "text": "Date: October 16, 2005 from 7:00 p.m. – October 17, 2005 ended 12:30 p.m."
+    },
+    {
+      "page": 59,
+      "line": 10,
+      "date": "October 17, 2005",
+      "text": "Date: October 16, 2005 from 7:00 p.m. – October 17, 2005 ended 12:30 p.m."
+    },
+    {
+      "page": 68,
+      "line": 11,
+      "date": "April 2, 2006 from 2:00 p.m. – 6:30 p.m",
+      "text": "Date: April 2, 2006 from 2:00 p.m. – 6:30 p.m."
+    },
+    {
+      "page": 68,
+      "line": 11,
+      "date": "April 2, 2006",
+      "text": "Date: April 2, 2006 from 2:00 p.m. – 6:30 p.m."
+    },
+    {
+      "page": 72,
+      "line": 13,
+      "date": "July 13, 2008 from 1:30 p.m. ~ 5:30 p.m",
+      "text": "Date: July 13, 2008 from 1:30 p.m. ~ 5:30 p.m."
+    },
+    {
+      "page": 72,
+      "line": 13,
+      "date": "July 13, 2008",
+      "text": "Date: July 13, 2008 from 1:30 p.m. ~ 5:30 p.m."
+    },
+    {
+      "page": 74,
+      "line": 10,
+      "date": "August 6, 2009 from 3:20 p.m. ~ 5:00 p.m. (East Standard Time)",
+      "text": "Date: August 6, 2009 from 3:20 p.m. ~ 5:00 p.m. (East Standard Time)"
+    },
+    {
+      "page": 74,
+      "line": 10,
+      "date": "August 6, 2009",
+      "text": "Date: August 6, 2009 from 3:20 p.m. ~ 5:00 p.m. (East Standard Time)"
+    },
+    {
+      "page": 75,
+      "line": 10,
+      "date": "November 12, 2010 from 1:30 p.m. ~ 4:00 p.m. (East Standard Time)",
+      "text": "Date: November 12, 2010 from 1:30 p.m. ~ 4:00 p.m. (East Standard Time)"
+    },
+    {
+      "page": 75,
+      "line": 10,
+      "date": "November 12, 2010",
+      "text": "Date: November 12, 2010 from 1:30 p.m. ~ 4:00 p.m. (East Standard Time)"
+    },
+    {
+      "page": 77,
+      "line": 10,
+      "date": "November 9, 2012 from 1:30 p.m. ~ 4:00 p.m. Hawaii Time)",
+      "text": "Date: November 9, 2012 from 1:30 p.m. ~ 4:00 p.m. Hawaii Time)"
+    },
+    {
+      "page": 77,
+      "line": 10,
+      "date": "November 9, 2012",
+      "text": "Date: November 9, 2012 from 1:30 p.m. ~ 4:00 p.m. Hawaii Time)"
+    },
+    {
+      "page": 80,
+      "line": 10,
+      "date": "November 8, 2013 from 1:30 p.m. ~ 3:15 p.m. Pacific Time)",
+      "text": "Date: November 8, 2013 from 1:30 p.m. ~ 3:15 p.m. Pacific Time)"
+    },
+    {
+      "page": 80,
+      "line": 10,
+      "date": "November 8, 2013",
+      "text": "Date: November 8, 2013 from 1:30 p.m. ~ 3:15 p.m. Pacific Time)"
+    },
+    {
+      "page": 81,
+      "line": 10,
+      "date": "November 7, 2014 from 1:30 p.m. ~ 3:15 p.m. Pacific Time)",
+      "text": "Date: November 7, 2014 from 1:30 p.m. ~ 3:15 p.m. Pacific Time)"
+    },
+    {
+      "page": 81,
+      "line": 10,
+      "date": "November 7, 2014",
+      "text": "Date: November 7, 2014 from 1:30 p.m. ~ 3:15 p.m. Pacific Time)"
+    },
+    {
+      "page": 82,
+      "line": 10,
+      "date": "November 10, 2017 from 2:00PM to 3:30PM",
+      "text": "Date: November 10, 2017 from 2:00PM to 3:30PM"
+    },
+    {
+      "page": 82,
+      "line": 10,
+      "date": "November 10, 2017",
+      "text": "Date: November 10, 2017 from 2:00PM to 3:30PM"
+    },
+    {
+      "page": 83,
+      "line": 10,
+      "date": "November 9, 2018 from 2:00PM to 4:00PM",
+      "text": "Date: November 9, 2018 from 2:00PM to 4:00PM"
+    },
+    {
+      "page": 83,
+      "line": 10,
+      "date": "November 9, 2018",
+      "text": "Date: November 9, 2018 from 2:00PM to 4:00PM"
+    },
+    {
+      "page": 84,
+      "line": 10,
+      "date": "October 5, 2021 from 10:15AM to 1:30PM",
+      "text": "Date: October 5, 2021 from 10:15AM to 1:30PM"
+    },
+    {
+      "page": 84,
+      "line": 10,
+      "date": "October 5, 2021",
+      "text": "Date: October 5, 2021 from 10:15AM to 1:30PM"
+    },
+    {
+      "page": 85,
+      "line": 10,
+      "date": "February 4, 2024 from 9:00 AM to 1:15 PM",
+      "text": "Date: February 4, 2024 from 9:00 AM to 1:15 PM"
+    },
+    {
+      "page": 85,
+      "line": 10,
+      "date": "February 4, 2024",
+      "text": "Date: February 4, 2024 from 9:00 AM to 1:15 PM"
+    },
+    {
+      "page": 87,
+      "line": 10,
+      "date": "October 22, 2024 from 10AM to 12PM",
+      "text": "Date: October 22, 2024 from 10AM to 12PM"
+    },
+    {
+      "page": 87,
+      "line": 10,
+      "date": "October 22, 2024",
+      "text": "Date: October 22, 2024 from 10AM to 12PM"
+    },
+    {
+      "page": 88,
+      "line": 10,
+      "date": "October 21, 2025 from 10 AM to 1: 35 PM",
+      "text": "Date: October 21, 2025 from 10 AM to 1: 35 PM"
+    },
+    {
+      "page": 88,
+      "line": 10,
+      "date": "October 21, 2025",
+      "text": "Date: October 21, 2025 from 10 AM to 1: 35 PM"
+    }
+  ],
+  "headings": [
+    {
+      "page": 1,
+      "line": 18,
+      "heading": "USGA TRUTH RESEARCH COMMITTEE",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 1,
+      "line": 23,
+      "heading": "MEETING MINUTES",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 3,
+      "line": 8,
+      "heading": "TABLE OF CONTENTS",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 3,
+      "line": 12,
+      "heading": "TITLE PAGE",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 3,
+      "line": 15,
+      "heading": "Matrimonial/Memorial/Special Holiday",
+      "reason": "table-of-contents category"
+    },
+    {
+      "page": 3,
+      "line": 43,
+      "heading": "Church’s Pastoral",
+      "reason": "table-of-contents category"
+    },
+    {
+      "page": 4,
+      "line": 22,
+      "heading": "Church’s Administration",
+      "reason": "table-of-contents category"
+    },
+    {
+      "page": 5,
+      "line": 22,
+      "heading": "Basic Doctrine/Basic Beliefs",
+      "reason": "table-of-contents category"
+    },
+    {
+      "page": 5,
+      "line": 33,
+      "heading": "Commentary/Reference",
+      "reason": "table-of-contents category"
+    },
+    {
+      "page": 5,
+      "line": 43,
+      "heading": "Others",
+      "reason": "table-of-contents category"
+    },
+    {
+      "page": 7,
+      "line": 7,
+      "heading": "MINUTES OF THE FIRST TRUTH RESEARCH CONFERENCE",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 7,
+      "line": 10,
+      "heading": "TRUTH RESEARCH COMMITTEE",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 7,
+      "line": 28,
+      "heading": "PROPOSALS AND RESOLUTIONS:",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 7,
+      "line": 45,
+      "heading": "RESOLUTION:",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 8,
+      "line": 23,
+      "heading": "RESOLUTION:",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 8,
+      "line": 41,
+      "heading": "RESOLUTION:",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 9,
+      "line": 16,
+      "heading": "RESOLUTION:",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 9,
+      "line": 44,
+      "heading": "RESOLUTION:",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 9,
+      "line": 56,
+      "heading": "RESOLUTION:",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 11,
+      "line": 5,
+      "heading": "MINUTES OF THE SECOND TRUTH RESEARCH CONFERENCE",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 11,
+      "line": 8,
+      "heading": "TRUTH RESEARCH COMMITTEE",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 11,
+      "line": 38,
+      "heading": "PROPOSER: ELIZABETH CHURCH",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 12,
+      "line": 52,
+      "heading": "PROPOSER: ELIZABETH CHURCH",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 13,
+      "line": 7,
+      "heading": "PROPOSAL TR010:",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 13,
+      "line": 13,
+      "heading": "PROPOSER: GENERAL ASSEMBLY, USA",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 13,
+      "line": 28,
+      "heading": "PROPOSER: PACIFICA CHURCH",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 13,
+      "line": 42,
+      "heading": "PROPOSER: PACIFICA CHURCH",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 14,
+      "line": 43,
+      "heading": "PROPOSER: HOUSTON CHURCH",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 14,
+      "line": 53,
+      "heading": "PROPOSER: GENERAL ASSEMBLY, USA",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 15,
+      "line": 8,
+      "heading": "SPECIAL ISSUE:",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 16,
+      "line": 7,
+      "heading": "MINUTES OF THE TRUTH RESEARCH COMMITTEE MEETING",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 16,
+      "line": 27,
+      "heading": "RESULT OF DISCUSSION",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 16,
+      "line": 29,
+      "heading": "A. QUALIFICATIONS OF A TRUE CHURCH",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 17,
+      "line": 11,
+      "heading": "B. THE “ONE” AND “ONLY” TRUE CHURCH",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 18,
+      "line": 11,
+      "heading": "C. OUR ATTITUDE TOWARDS OTHER DENOMINATIONS",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 19,
+      "line": 7,
+      "heading": "MINUTES OF THE TRUTH RESEARCH COMMITTEE MEETING",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 19,
+      "line": 22,
+      "heading": "Items of Discussion:",
+      "reason": "structural section label"
+    },
+    {
+      "page": 19,
+      "line": 34,
+      "heading": "Discussion and Resolution:",
+      "reason": "structural section label"
+    },
+    {
+      "page": 22,
+      "line": 7,
+      "heading": "MINUTES OF THE TRUTH RESEARCH COMMITTEE MEETING",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 22,
+      "line": 21,
+      "heading": "ISSUES AND RESOLUTIONS:",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 26,
+      "line": 7,
+      "heading": "MINUTES OF THE TRUTH RESEARCH COMMITTEE MEETING",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 29,
+      "line": 7,
+      "heading": "MINUTES OF THE TRUTH RESEARCH COMMITTEE MEETING",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 29,
+      "line": 19,
+      "heading": "ISSUES AND RESOLUTIONS:",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 32,
+      "line": 7,
+      "heading": "MINUTES OF THE TRUTH RESEARCH COMMITTEE MEETING",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 32,
+      "line": 22,
+      "heading": "ISSUES AND RESOLUTIONS:",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 37,
+      "line": 7,
+      "heading": "MINUTES OF THE TRUTH RESEARCH COMMITTEE MEETING",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 37,
+      "line": 22,
+      "heading": "ISSUES AND RESOLUTIONS:",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 41,
+      "line": 7,
+      "heading": "MINUTES OF THE TRUTH RESEARCH COMMITTEE MEETING",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 41,
+      "line": 22,
+      "heading": "ISSUES AND RESOLUTIONS:",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 47,
+      "line": 7,
+      "heading": "MINUTES OF THE TRUTH RESEARCH COMMITTEE MEETING",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 47,
+      "line": 23,
+      "heading": "ISSUES AND RESOLUTIONS:",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 55,
+      "line": 7,
+      "heading": "MEETING MINUTES OF THE USGA TRUTH RESEARCH COMMITTEE",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 55,
+      "line": 21,
+      "heading": "ISSUES AND RESOLUTIONS:",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 59,
+      "line": 7,
+      "heading": "MEETING MINUTES OF THE USGA TRUTH RESEARCH COMMITTEE",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 59,
+      "line": 22,
+      "heading": "ISSUES AND RESOLUTIONS:",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 68,
+      "line": 7,
+      "heading": "MEETING MINUTES OF THE USGA TRUTH RESEARCH COMMITTEE",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 68,
+      "line": 25,
+      "heading": "ISSUES AND RESOLUTIONS:",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 72,
+      "line": 9,
+      "heading": "MEETING MINUTES OF THE USGA TRUTH RESEARCH COMMITTEE",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 72,
+      "line": 24,
+      "heading": "ISSUES AND RESOLUTIONS:",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 74,
+      "line": 7,
+      "heading": "MEETING MINUTES OF THE USGA TRUTH RESEARCH COMMITTEE",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 74,
+      "line": 19,
+      "heading": "ISSUES AND RESOLUTIONS:",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 75,
+      "line": 7,
+      "heading": "MEETING MINUTES OF THE USGA TRUTH RESEARCH COMMITTEE",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 75,
+      "line": 24,
+      "heading": "TOPICS FOR DISCUSSION AND RESOLUTIONS:",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 77,
+      "line": 7,
+      "heading": "MEETING MINUTES OF THE USGA TRUTH RESEARCH COMMITTEE",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 77,
+      "line": 20,
+      "heading": "TOPICS FOR DISCUSSION AND RESOLUTIONS:",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 80,
+      "line": 7,
+      "heading": "MEETING MINUTES OF THE USGA TRUTH RESEARCH COMMITTEE",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 80,
+      "line": 22,
+      "heading": "TOPICS FOR DISCUSSION AND RESOLUTIONS:",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 81,
+      "line": 7,
+      "heading": "MEETING MINUTES OF THE USGA TRUTH RESEARCH COMMITTEE",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 81,
+      "line": 20,
+      "heading": "TOPICS FOR DISCUSSION AND RESOLUTIONS:",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 82,
+      "line": 7,
+      "heading": "MEETING MINUTES OF THE USGA TRUTH RESEARCH COMMITTEE",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 82,
+      "line": 22,
+      "heading": "TOPICS FOR DISCUSSION AND RESOLUTIONS:",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 83,
+      "line": 7,
+      "heading": "MEETING MINUTES OF THE USGA TRUTH RESEARCH COMMITTEE",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 83,
+      "line": 22,
+      "heading": "TOPICS FOR DISCUSSION AND RESOLUTIONS:",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 84,
+      "line": 7,
+      "heading": "MEETING MINUTES OF THE USGA TRUTH RESEARCH COMMITTEE",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 84,
+      "line": 19,
+      "heading": "TOPICS FOR DISCUSSION AND RESOLUTIONS:",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 85,
+      "line": 7,
+      "heading": "MEETING MINUTES OF THE USGA TRUTH RESEARCH COMMITTEE",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 85,
+      "line": 23,
+      "heading": "TOPICS FOR DISCUSSION AND RESOLUTIONS:",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 87,
+      "line": 7,
+      "heading": "MEETING MINUTES OF THE USGA TRUTH RESEARCH COMMITTEE",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 87,
+      "line": 22,
+      "heading": "TOPICS FOR DISCUSSION AND RESOLUTIONS:",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 88,
+      "line": 7,
+      "heading": "MEETING MINUTES OF THE USGA TRUTH RESEARCH COMMITTEE",
+      "reason": "uppercase/centered candidate"
+    },
+    {
+      "page": 88,
+      "line": 20,
+      "heading": "TOPICS FOR DISCUSSION AND RESOLUTIONS:",
+      "reason": "uppercase/centered candidate"
+    }
+  ],
+  "resolution_markers": [
+    {
+      "page": 7,
+      "line": 28,
+      "marker": "RESOLUTIONS",
+      "text": "PROPOSALS AND RESOLUTIONS:"
+    },
+    {
+      "page": 7,
+      "line": 34,
+      "marker": "RESOLUTION",
+      "text": "RESOLUTION: Refer to revised version (attached)"
+    },
+    {
+      "page": 7,
+      "line": 45,
+      "marker": "RESOLUTION",
+      "text": "RESOLUTION:"
+    },
+    {
+      "page": 8,
+      "line": 23,
+      "marker": "RESOLUTION",
+      "text": "RESOLUTION:"
+    },
+    {
+      "page": 8,
+      "line": 41,
+      "marker": "RESOLUTION",
+      "text": "RESOLUTION:"
+    },
+    {
+      "page": 9,
+      "line": 16,
+      "marker": "RESOLUTION",
+      "text": "RESOLUTION:"
+    },
+    {
+      "page": 9,
+      "line": 44,
+      "marker": "RESOLUTION",
+      "text": "RESOLUTION:"
+    },
+    {
+      "page": 9,
+      "line": 56,
+      "marker": "RESOLUTION",
+      "text": "RESOLUTION:"
+    },
+    {
+      "page": 11,
+      "line": 24,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 11,
+      "line": 31,
+      "marker": "Resolution",
+      "text": "Resolution: Carried"
+    },
+    {
+      "page": 11,
+      "line": 33,
+      "marker": "Resolution",
+      "text": "6. Proposal & Resolution:"
+    },
+    {
+      "page": 11,
+      "line": 39,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 12,
+      "line": 54,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 13,
+      "line": 15,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 13,
+      "line": 29,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 13,
+      "line": 44,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 14,
+      "line": 44,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 14,
+      "line": 54,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 15,
+      "line": 19,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 19,
+      "line": 34,
+      "marker": "Resolution",
+      "text": "Discussion and Resolution:"
+    },
+    {
+      "page": 20,
+      "line": 38,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 22,
+      "line": 21,
+      "marker": "RESOLUTIONS",
+      "text": "ISSUES AND RESOLUTIONS:"
+    },
+    {
+      "page": 29,
+      "line": 19,
+      "marker": "RESOLUTIONS",
+      "text": "ISSUES AND RESOLUTIONS:"
+    },
+    {
+      "page": 29,
+      "line": 22,
+      "marker": "Resolutions",
+      "text": "1997 Resolutions:"
+    },
+    {
+      "page": 30,
+      "line": 8,
+      "marker": "Resolution",
+      "text": "Supplement to Resolution:"
+    },
+    {
+      "page": 30,
+      "line": 15,
+      "marker": "Resolutions",
+      "text": "Resolutions: A. The criteria of a true church according to the Bible include:"
+    },
+    {
+      "page": 30,
+      "line": 43,
+      "marker": "Resolutions",
+      "text": "Resolutions: A. The purpose of God establishing the Sabbath day includes:"
+    },
+    {
+      "page": 31,
+      "line": 10,
+      "marker": "Resolutions",
+      "text": "Resolutions: The 9th article of the basic beliefs of our church fully describes that justification by"
+    },
+    {
+      "page": 31,
+      "line": 16,
+      "marker": "Resolutions",
+      "text": "Resolutions: A. It is not appropriate to include this clause into the first article."
+    },
+    {
+      "page": 31,
+      "line": 30,
+      "marker": "Resolutions",
+      "text": "Resolutions: A. According to the needs of the special days and holidays, it is appropriate to"
+    },
+    {
+      "page": 31,
+      "line": 52,
+      "marker": "Resolution",
+      "text": "Resolution: Further study is needed. This issue will be discussed and resolved during the next"
+    },
+    {
+      "page": 32,
+      "line": 22,
+      "marker": "RESOLUTIONS",
+      "text": "ISSUES AND RESOLUTIONS:"
+    },
+    {
+      "page": 32,
+      "line": 28,
+      "marker": "Resolutions",
+      "text": "Resolutions:"
+    },
+    {
+      "page": 32,
+      "line": 37,
+      "marker": "Conclusion",
+      "text": "3. Conclusion: In light of the above reasons, since choir presentation is a part of the"
+    },
+    {
+      "page": 32,
+      "line": 46,
+      "marker": "Resolutions",
+      "text": "Resolutions:"
+    },
+    {
+      "page": 33,
+      "line": 55,
+      "marker": "Resolutions",
+      "text": "Resolutions:"
+    },
+    {
+      "page": 34,
+      "line": 15,
+      "marker": "Resolutions",
+      "text": "Resolutions:"
+    },
+    {
+      "page": 34,
+      "line": 32,
+      "marker": "Resolutions",
+      "text": "Resolutions:"
+    },
+    {
+      "page": 34,
+      "line": 51,
+      "marker": "Resolutions",
+      "text": "Resolutions:"
+    },
+    {
+      "page": 35,
+      "line": 12,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 35,
+      "line": 37,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 36,
+      "line": 23,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 37,
+      "line": 22,
+      "marker": "RESOLUTIONS",
+      "text": "ISSUES AND RESOLUTIONS:"
+    },
+    {
+      "page": 37,
+      "line": 29,
+      "marker": "Resolutions",
+      "text": "Resolutions:"
+    },
+    {
+      "page": 37,
+      "line": 45,
+      "marker": "Resolutions",
+      "text": "Resolutions:"
+    },
+    {
+      "page": 38,
+      "line": 7,
+      "marker": "Resolutions",
+      "text": "Resolutions:"
+    },
+    {
+      "page": 38,
+      "line": 16,
+      "marker": "Resolutions",
+      "text": "Resolutions:"
+    },
+    {
+      "page": 38,
+      "line": 34,
+      "marker": "Resolutions",
+      "text": "Resolutions:"
+    },
+    {
+      "page": 39,
+      "line": 10,
+      "marker": "Resolutions",
+      "text": "Resolutions:"
+    },
+    {
+      "page": 39,
+      "line": 25,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 39,
+      "line": 37,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 39,
+      "line": 52,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 40,
+      "line": 9,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 40,
+      "line": 20,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 40,
+      "line": 32,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 41,
+      "line": 22,
+      "marker": "RESOLUTIONS",
+      "text": "ISSUES AND RESOLUTIONS:"
+    },
+    {
+      "page": 41,
+      "line": 28,
+      "marker": "Resolutions",
+      "text": "Resolutions:"
+    },
+    {
+      "page": 41,
+      "line": 39,
+      "marker": "Resolutions",
+      "text": "Resolutions:"
+    },
+    {
+      "page": 42,
+      "line": 25,
+      "marker": "Resolutions",
+      "text": "Resolutions:"
+    },
+    {
+      "page": 42,
+      "line": 48,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 42,
+      "line": 56,
+      "marker": "Resolutions",
+      "text": "Resolutions:"
+    },
+    {
+      "page": 43,
+      "line": 45,
+      "marker": "Resolutions",
+      "text": "Resolutions:"
+    },
+    {
+      "page": 44,
+      "line": 35,
+      "marker": "Resolutions",
+      "text": "Resolutions:"
+    },
+    {
+      "page": 44,
+      "line": 43,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 44,
+      "line": 56,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 45,
+      "line": 11,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 45,
+      "line": 19,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 45,
+      "line": 27,
+      "marker": "Resolutions",
+      "text": "Resolutions:"
+    },
+    {
+      "page": 45,
+      "line": 43,
+      "marker": "Resolutions",
+      "text": "Resolutions:"
+    },
+    {
+      "page": 47,
+      "line": 23,
+      "marker": "RESOLUTIONS",
+      "text": "ISSUES AND RESOLUTIONS:"
+    },
+    {
+      "page": 47,
+      "line": 33,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 47,
+      "line": 42,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 48,
+      "line": 44,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 49,
+      "line": 16,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 49,
+      "line": 25,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 49,
+      "line": 38,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 50,
+      "line": 11,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 51,
+      "line": 15,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 51,
+      "line": 44,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 52,
+      "line": 17,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 52,
+      "line": 36,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 53,
+      "line": 13,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 53,
+      "line": 29,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 53,
+      "line": 41,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 54,
+      "line": 12,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 54,
+      "line": 26,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 55,
+      "line": 21,
+      "marker": "RESOLUTIONS",
+      "text": "ISSUES AND RESOLUTIONS:"
+    },
+    {
+      "page": 55,
+      "line": 28,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 55,
+      "line": 40,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 55,
+      "line": 51,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 56,
+      "line": 19,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 56,
+      "line": 37,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 56,
+      "line": 52,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 57,
+      "line": 17,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 57,
+      "line": 37,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 57,
+      "line": 44,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 57,
+      "line": 52,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 58,
+      "line": 11,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 58,
+      "line": 18,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 58,
+      "line": 38,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 59,
+      "line": 22,
+      "marker": "RESOLUTIONS",
+      "text": "ISSUES AND RESOLUTIONS:"
+    },
+    {
+      "page": 59,
+      "line": 39,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 60,
+      "line": 21,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 60,
+      "line": 40,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 61,
+      "line": 19,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 64,
+      "line": 28,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 64,
+      "line": 38,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 64,
+      "line": 47,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 65,
+      "line": 12,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 65,
+      "line": 34,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 66,
+      "line": 9,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 66,
+      "line": 44,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 66,
+      "line": 52,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 67,
+      "line": 9,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 67,
+      "line": 17,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 68,
+      "line": 25,
+      "marker": "RESOLUTIONS",
+      "text": "ISSUES AND RESOLUTIONS:"
+    },
+    {
+      "page": 68,
+      "line": 30,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 68,
+      "line": 50,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 69,
+      "line": 23,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 69,
+      "line": 44,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 70,
+      "line": 13,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 70,
+      "line": 24,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 70,
+      "line": 37,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 70,
+      "line": 55,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 71,
+      "line": 19,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 71,
+      "line": 30,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 72,
+      "line": 24,
+      "marker": "RESOLUTIONS",
+      "text": "ISSUES AND RESOLUTIONS:"
+    },
+    {
+      "page": 72,
+      "line": 28,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 72,
+      "line": 42,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 73,
+      "line": 16,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 73,
+      "line": 32,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 73,
+      "line": 44,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 74,
+      "line": 19,
+      "marker": "RESOLUTIONS",
+      "text": "ISSUES AND RESOLUTIONS:"
+    },
+    {
+      "page": 74,
+      "line": 25,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 74,
+      "line": 38,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 75,
+      "line": 24,
+      "marker": "RESOLUTIONS",
+      "text": "TOPICS FOR DISCUSSION AND RESOLUTIONS:"
+    },
+    {
+      "page": 75,
+      "line": 29,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 75,
+      "line": 39,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 75,
+      "line": 46,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 76,
+      "line": 12,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 76,
+      "line": 20,
+      "marker": "Resolutions",
+      "text": "Resolutions:"
+    },
+    {
+      "page": 77,
+      "line": 20,
+      "marker": "RESOLUTIONS",
+      "text": "TOPICS FOR DISCUSSION AND RESOLUTIONS:"
+    },
+    {
+      "page": 77,
+      "line": 25,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 77,
+      "line": 34,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 79,
+      "line": 10,
+      "marker": "Resolution",
+      "text": "Resolution: Refer the issue to the IA Truth Research Committee for further studies."
+    },
+    {
+      "page": 79,
+      "line": 28,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 80,
+      "line": 22,
+      "marker": "RESOLUTIONS",
+      "text": "TOPICS FOR DISCUSSION AND RESOLUTIONS:"
+    },
+    {
+      "page": 80,
+      "line": 29,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 81,
+      "line": 20,
+      "marker": "RESOLUTIONS",
+      "text": "TOPICS FOR DISCUSSION AND RESOLUTIONS:"
+    },
+    {
+      "page": 81,
+      "line": 26,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 81,
+      "line": 38,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 82,
+      "line": 22,
+      "marker": "RESOLUTIONS",
+      "text": "TOPICS FOR DISCUSSION AND RESOLUTIONS:"
+    },
+    {
+      "page": 83,
+      "line": 22,
+      "marker": "RESOLUTIONS",
+      "text": "TOPICS FOR DISCUSSION AND RESOLUTIONS:"
+    },
+    {
+      "page": 83,
+      "line": 28,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 83,
+      "line": 41,
+      "marker": "Conclusion",
+      "text": "Conclusion: Since this item is not urgent, we will wait for IA TRC resolution on this issue."
+    },
+    {
+      "page": 84,
+      "line": 19,
+      "marker": "RESOLUTIONS",
+      "text": "TOPICS FOR DISCUSSION AND RESOLUTIONS:"
+    },
+    {
+      "page": 84,
+      "line": 24,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 85,
+      "line": 23,
+      "marker": "RESOLUTIONS",
+      "text": "TOPICS FOR DISCUSSION AND RESOLUTIONS:"
+    },
+    {
+      "page": 85,
+      "line": 28,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 85,
+      "line": 39,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 85,
+      "line": 52,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 87,
+      "line": 22,
+      "marker": "RESOLUTIONS",
+      "text": "TOPICS FOR DISCUSSION AND RESOLUTIONS:"
+    },
+    {
+      "page": 87,
+      "line": 30,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    },
+    {
+      "page": 88,
+      "line": 20,
+      "marker": "RESOLUTIONS",
+      "text": "TOPICS FOR DISCUSSION AND RESOLUTIONS:"
+    },
+    {
+      "page": 88,
+      "line": 39,
+      "marker": "Resolution",
+      "text": "Resolution:"
+    }
+  ],
+  "discussion_markers": [
+    {
+      "page": 7,
+      "line": 34,
+      "marker": "Refer to",
+      "text": "RESOLUTION: Refer to revised version (attached)"
+    },
+    {
+      "page": 10,
+      "line": 7,
+      "marker": "suggestions",
+      "text": "suggestions are made by the committee:"
+    },
+    {
+      "page": 10,
+      "line": 10,
+      "marker": "suggestions",
+      "text": "criticisms or suggestions are to be addressed directly to Elder Wu."
+    },
+    {
+      "page": 13,
+      "line": 18,
+      "marker": "suggestion",
+      "text": "The second part of the IA resolution was given on1y as a suggestion. If there is no male"
+    },
+    {
+      "page": 13,
+      "line": 47,
+      "marker": "lengthy discussion",
+      "text": "lengthy discussion focusing on whether span of the Sabbath should be from sunset (Friday) to sunset"
+    },
+    {
+      "page": 13,
+      "line": 50,
+      "marker": "No definite conclusion",
+      "text": "No definite conclusion or consensus could be reached. Highlights of the discussion follow:"
+    },
+    {
+      "page": 14,
+      "line": 32,
+      "marker": "refer to",
+      "text": "According to a Greek dictionary, dusk and dawn are almost identical. Dusk could refer to 3"
+    },
+    {
+      "page": 14,
+      "line": 57,
+      "marker": "referred to",
+      "text": "would be referred to IA: (A) rape, (B) incest, (C) medical evidence of a deformed fetus and a"
+    },
+    {
+      "page": 16,
+      "line": 24,
+      "marker": "discussion",
+      "text": "discuss the issue in the above caption. Herewith the result of the discussion for your perusal"
+    },
+    {
+      "page": 16,
+      "line": 27,
+      "marker": "DISCUSSION",
+      "text": "RESULT OF DISCUSSION"
+    },
+    {
+      "page": 19,
+      "line": 22,
+      "marker": "Items of Discussion",
+      "text": "Items of Discussion:"
+    },
+    {
+      "page": 19,
+      "line": 34,
+      "marker": "Discussion and Resolution",
+      "text": "Discussion and Resolution:"
+    },
+    {
+      "page": 19,
+      "line": 36,
+      "marker": "discussion",
+      "text": "Combined discussion on Items 1, 2, & 3."
+    },
+    {
+      "page": 20,
+      "line": 8,
+      "marker": "discussed",
+      "text": "The state of marriage discussed in I Cor. 7 is referring to the present state of believing."
+    },
+    {
+      "page": 20,
+      "line": 51,
+      "marker": "discussed",
+      "text": "discussed)"
+    },
+    {
+      "page": 21,
+      "line": 13,
+      "marker": "Suggestion",
+      "text": "Voting: (1) Suggestion to remove the parenthesis “(non-wedding-related hymn"
+    },
+    {
+      "page": 21,
+      "line": 22,
+      "marker": "discussed",
+      "text": "fornication...etc. will be discussed in the next meeting."
+    },
+    {
+      "page": 31,
+      "line": 18,
+      "marker": "Suggestion",
+      "text": "B. Suggestion to include the following explanation of the Holy Spirit under the 5th"
+    },
+    {
+      "page": 31,
+      "line": 22,
+      "marker": "suggestion",
+      "text": "C. The above suggestion should be sent to International Assembly for study and"
+    },
+    {
+      "page": 31,
+      "line": 52,
+      "marker": "Further study",
+      "text": "Resolution: Further study is needed. This issue will be discussed and resolved during the next"
+    },
+    {
+      "page": 32,
+      "line": 25,
+      "marker": "Unresolved Issue",
+      "text": "formal choir presentation during evangelical services. (Unresolved Issue from previous"
+    },
+    {
+      "page": 36,
+      "line": 9,
+      "marker": "further study",
+      "text": "vote. Otherwise, the proposal will be returned to the proposer for further study and for"
+    },
+    {
+      "page": 36,
+      "line": 12,
+      "marker": "referred to",
+      "text": "The resolution should be referred to the USGA for action and also to the Bylaws"
+    },
+    {
+      "page": 36,
+      "line": 18,
+      "marker": "discussion",
+      "text": "resurrected for further discussion? For example, the Singapore church members held a"
+    },
+    {
+      "page": 36,
+      "line": 33,
+      "marker": "further study",
+      "text": "to the IA TRC for further study and resolution."
+    },
+    {
+      "page": 37,
+      "line": 47,
+      "marker": "discussed",
+      "text": "a. This issue requires further studies and will be discussed in the next TRC meeting."
+    },
+    {
+      "page": 40,
+      "line": 33,
+      "marker": "Further study",
+      "text": "Further study is needed. This issue will be discussed and resolved during the next meeting."
+    },
+    {
+      "page": 41,
+      "line": 30,
+      "marker": "discussed",
+      "text": "a. This issue requires further studies and will be discussed in the next TRC meeting."
+    },
+    {
+      "page": 41,
+      "line": 36,
+      "marker": "Unresolved Issue",
+      "text": "2. What are the duties of elders and deacons in a local church? (TRC, Unresolved Issue from"
+    },
+    {
+      "page": 42,
+      "line": 22,
+      "marker": "Unresolved Issue",
+      "text": "“Jesus”. Otherwise, we are using God’s name in vain. (San Jose Church, Unresolved Issue"
+    },
+    {
+      "page": 42,
+      "line": 28,
+      "marker": "discussion and resolution",
+      "text": "studies to the truth research committee of the church for discussion and resolution"
+    },
+    {
+      "page": 42,
+      "line": 46,
+      "marker": "Unresolved Issue",
+      "text": "Unresolved Issue from Previous TRC Meeting)"
+    },
+    {
+      "page": 43,
+      "line": 42,
+      "marker": "Unresolved Issue",
+      "text": "picture, and any other actions which could disturb a service (K.M. Huang, Unresolved Issue"
+    },
+    {
+      "page": 45,
+      "line": 13,
+      "marker": "Further study",
+      "text": "Further study is needed. This issue will be discussed and resolved during the next meeting."
+    },
+    {
+      "page": 45,
+      "line": 21,
+      "marker": "Further study",
+      "text": "Further study is needed. This issue will be discussed and resolved during the next meeting."
+    },
+    {
+      "page": 47,
+      "line": 29,
+      "marker": "Unresolved Issue",
+      "text": "soul needs to be saved. Is this conclusion correct? (C.K. Hsieh, Unresolved Issue from Previous TRC"
+    },
+    {
+      "page": 47,
+      "line": 34,
+      "marker": "discussed",
+      "text": "This issue will be discussed in the next TRC meeting."
+    },
+    {
+      "page": 47,
+      "line": 38,
+      "marker": "Unresolved Issue",
+      "text": "worshiped idols, we ex-communicated them. Should this be re-studied? (C.K. Hsieh, Unresolved Issue"
+    },
+    {
+      "page": 52,
+      "line": 15,
+      "marker": "refer to",
+      "text": "27th NCC Proposal, M-2. For more details, please refer to the original proposal.)"
+    },
+    {
+      "page": 52,
+      "line": 33,
+      "marker": "refer to",
+      "text": "Scriptures.（The 27th NCC Proposal, M-6. Please refer to the original proposal.）"
+    },
+    {
+      "page": 54,
+      "line": 23,
+      "marker": "suggestion",
+      "text": "suggestion from the attendees of Northern California Church Council Member Workshop, Proposed by"
+    },
+    {
+      "page": 56,
+      "line": 16,
+      "marker": "refer to",
+      "text": "emergency (this does not refer to special charitable funds)? Please give scriptural support. (Luke"
+    },
+    {
+      "page": 57,
+      "line": 42,
+      "marker": "Suggestion",
+      "text": "Suggestion: include impenitence."
+    },
+    {
+      "page": 57,
+      "line": 49,
+      "marker": "Suggestion",
+      "text": "deliver sermons. Suggestion: remove inappropriate Scriptural references such as 1Cor 11:4;"
+    },
+    {
+      "page": 61,
+      "line": 17,
+      "marker": "Unresolved Issue",
+      "text": "constitute “swearing”. (USGA Standing Committee, Unresolved Issue from Previous TRC Meeting)"
+    },
+    {
+      "page": 64,
+      "line": 25,
+      "marker": "Unresolved Issue",
+      "text": "condemnation (Jn 5:29). This is God’s justice. (C.K. Hsieh, Unresolved Issue from Previous TRC"
+    },
+    {
+      "page": 64,
+      "line": 35,
+      "marker": "Suggestion",
+      "text": "Suggestion: include impenitence. (C.K. Hsieh, Unresolved Issue from Previous TRC Meeting)"
+    },
+    {
+      "page": 64,
+      "line": 45,
+      "marker": "Unresolved Issue",
+      "text": "understanding. (C.K. Hsieh, Unresolved Issue from Previous TRC Meeting)"
+    },
+    {
+      "page": 69,
+      "line": 27,
+      "marker": "further study",
+      "text": "submitted to IA TRC for further study."
+    },
+    {
+      "page": 70,
+      "line": 18,
+      "marker": "refer to",
+      "text": "3. For details of the final resolution, please refer to the contents of the TRC minutes of 2005."
+    },
+    {
+      "page": 75,
+      "line": 24,
+      "marker": "DISCUSSION",
+      "text": "TOPICS FOR DISCUSSION AND RESOLUTIONS:"
+    },
+    {
+      "page": 75,
+      "line": 42,
+      "marker": "discussion",
+      "text": "new arguments, this matter, therefore, is not re-opened for discussion."
+    },
+    {
+      "page": 77,
+      "line": 20,
+      "marker": "DISCUSSION",
+      "text": "TOPICS FOR DISCUSSION AND RESOLUTIONS:"
+    },
+    {
+      "page": 77,
+      "line": 27,
+      "marker": "referred to",
+      "text": "This issue shall be referred to the International Assembly True Research Committee for further"
+    },
+    {
+      "page": 79,
+      "line": 10,
+      "marker": "Refer the issue to",
+      "text": "Resolution: Refer the issue to the IA Truth Research Committee for further studies."
+    },
+    {
+      "page": 80,
+      "line": 22,
+      "marker": "DISCUSSION",
+      "text": "TOPICS FOR DISCUSSION AND RESOLUTIONS:"
+    },
+    {
+      "page": 81,
+      "line": 20,
+      "marker": "DISCUSSION",
+      "text": "TOPICS FOR DISCUSSION AND RESOLUTIONS:"
+    },
+    {
+      "page": 82,
+      "line": 22,
+      "marker": "DISCUSSION",
+      "text": "TOPICS FOR DISCUSSION AND RESOLUTIONS:"
+    },
+    {
+      "page": 83,
+      "line": 22,
+      "marker": "DISCUSSION",
+      "text": "TOPICS FOR DISCUSSION AND RESOLUTIONS:"
+    },
+    {
+      "page": 84,
+      "line": 19,
+      "marker": "DISCUSSION",
+      "text": "TOPICS FOR DISCUSSION AND RESOLUTIONS:"
+    },
+    {
+      "page": 85,
+      "line": 23,
+      "marker": "DISCUSSION",
+      "text": "TOPICS FOR DISCUSSION AND RESOLUTIONS:"
+    },
+    {
+      "page": 87,
+      "line": 22,
+      "marker": "DISCUSSION",
+      "text": "TOPICS FOR DISCUSSION AND RESOLUTIONS:"
+    },
+    {
+      "page": 88,
+      "line": 20,
+      "marker": "DISCUSSION",
+      "text": "TOPICS FOR DISCUSSION AND RESOLUTIONS:"
+    }
+  ]
+}

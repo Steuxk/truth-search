@@ -2,6 +2,36 @@ Build a local-first Christian research document search tool from scratch.
 
 The goal is to help Christians, truth seekers, and researchers search across a private collection of truth research documents. The documents may include Q&A, discussions, topic studies, articles, meeting minutes, transcripts, and mixed-content documents. A single document may contain many unrelated topics, so the system must retrieve relevant sections/chunks rather than only matching entire documents.
 
+## Current implementation status
+
+The MVP checkpoint sequence has been implemented through Checkpoint 7:
+
+* Checkpoint 1: monorepo scaffold with Vite React frontend, Fastify backend, shared package, Docker Compose, and README.
+* Checkpoint 2: Drizzle/Postgres schema for `documents` and `chunks`, pgvector extension, migration setup, and DB health wiring.
+* Checkpoint 3: Markdown/text import from `data/documents`, chunking, document upsert, chunk replacement, CLI import, and `POST /admin/import-documents`.
+* Checkpoint 4: PostgreSQL full-text keyword search and frontend result cards.
+* Checkpoint 5: document list/detail and chunk context endpoints/views.
+* Checkpoint 6: `EmbeddingService` abstraction, deterministic placeholder embeddings, embedding reindex path, and pgvector semantic query helper.
+* Checkpoint 7: hybrid search combining keyword and semantic signals with score explanation fields.
+
+Known handoff blocker:
+
+* Docker was not available in the current environment, so real Postgres migrations, imports, reindexing, and live hybrid search queries still need an integration sweep.
+
+Recommended next verification after Docker is installed:
+
+```bash
+cp apps/api/.env.example apps/api/.env
+npm run compose:up
+npm run db:migrate
+npm run import:documents
+npm run reindex:embeddings
+npm run dev:api
+curl "http://localhost:3001/search?q=foot%20washing"
+```
+
+Keep the product source-based. Do not turn this into a chatbot or generated-answer product without a new explicit requirement.
+
 Example user query:
 
 “foot washing”
