@@ -93,7 +93,7 @@ type ProposalBoundary = {
   page: number;
   proposal_id: string | null;
   proposal_title: string | null;
-  kind: "proposal" | "issue";
+  kind: "proposal" | "lettered_issue" | "numbered_issue" | "discussion_items";
 };
 
 type SectionBoundary = {
@@ -115,10 +115,12 @@ const MEETING_TITLE_PATTERNS = [
 const TR_PROPOSAL_PATTERN = /^(?:PROPOSAL|PROPOSRL)\s+(TR\s*\d{3})\s*:?\s*(.*)$/i;
 const NUMBERED_PROPOSAL_PATTERN = /^(?:\d+\.\s*)?Proposal\s*#\s*(\d+)\s*:?\s*(.*)$/i;
 const ISSUE_PATTERN = /^(\d+)\.\s+(.+)$/;
+const LETTERED_ISSUE_PATTERN = /^([A-Z])\.\s+(.+)$/;
+const ITEMS_OF_DISCUSSION_PATTERN = /^Items of Discussion\s*:/i;
 const SECTION_MARKER_PATTERN =
   /^(Discussion and Resolution|Items of Discussion|Resolution|Resolutions|Resolved|Conclusion|Suggestion|Discussion|SPECIAL ISSUE)\s*:/i;
 const DATE_LABEL_PATTERN = /\bDate\s*:\s*(.+)$/i;
-const LOCATION_LABEL_PATTERN = /\b(?:Location|Venue)\s*:\s*(.+)$/i;
+const LOCATION_LABEL_PATTERN = /\b(?:Location|Venue|Place)\s*:\s*(.+)$/i;
 const MONTH_DATE_PATTERN =
   /\b(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan\.?|Feb\.?|Mar\.?|Apr\.?|Jun\.?|Jul\.?|Aug\.?|Sep\.?|Sept\.?|Oct\.?|Nov\.?|Dec\.?)\s+\d{1,2}(?:\s*-\s*\d{1,2})?\s*,\s*\d{4}\b/i;
 const DAY_MONTH_DATE_PATTERN =
@@ -308,10 +310,44 @@ function findProposalBoundaries(meetingLines: SourceLine[]) {
     return boundaries;
   }
 
+  const discussionItemsIndex = meetingLines.findIndex((line) => ITEMS_OF_DISCUSSION_PATTERN.test(line.text));
+
+  if (discussionItemsIndex !== -1) {
+    return [
+      {
+        lineIndex: discussionItemsIndex,
+        page: meetingLines[discussionItemsIndex]?.page ?? firstPage(meetingLines),
+        proposal_id: null,
+        proposal_title: "Items of Discussion",
+        kind: "discussion_items"
+      }
+    ];
+  }
+
   for (let index = 0; index < meetingLines.length; index += 1) {
     const line = meetingLines[index];
 
-    if (!line || index < 8 || !isLikelyIssueBoundary(line)) {
+    if (!line || index < 8 || !isLikelyLetteredIssueBoundary(line)) {
+      continue;
+    }
+
+    boundaries.push({
+      lineIndex: index,
+      page: line.page,
+      proposal_id: null,
+      proposal_title: collectProposalTitle(meetingLines, index, stripLetteredIssueMarker(line.text)),
+      kind: "lettered_issue"
+    });
+  }
+
+  if (boundaries.length > 0) {
+    return boundaries;
+  }
+
+  for (let index = 0; index < meetingLines.length; index += 1) {
+    const line = meetingLines[index];
+
+    if (!line || index < 8 || !isLikelyIssueBoundary(line) || !hasSectionMarkerBeforeNextNumberedIssue(meetingLines, index)) {
       continue;
     }
 
@@ -320,7 +356,7 @@ function findProposalBoundaries(meetingLines: SourceLine[]) {
       page: line.page,
       proposal_id: null,
       proposal_title: collectProposalTitle(meetingLines, index, stripIssueMarker(line.text)),
-      kind: "issue"
+      kind: "numbered_issue"
     });
   }
 
@@ -341,7 +377,7 @@ function buildFallbackProposalSlices(meetingLines: SourceLine[], contentStartLin
         page: firstPage(contentLines),
         proposal_id: null,
         proposal_title: inferProposalTitle(contentLines),
-        kind: "issue" as const
+        kind: "numbered_issue" as const
       },
       lines: contentLines
     }
@@ -373,10 +409,21 @@ function parseProposalMarker(line: SourceLine) {
 function collectProposalTitle(lines: SourceLine[], startIndex: number, firstLineTitle: string | null) {
   const titleParts = firstLineTitle ? [firstLineTitle] : [];
 
+  if (firstLineTitle && isMostlyUppercase(firstLineTitle)) {
+    return firstLineTitle;
+  }
+
   for (let index = startIndex + 1; index < Math.min(lines.length, startIndex + 5); index += 1) {
     const line = lines[index];
 
-    if (!line || isStructuralLine(line.text) || isProposalBoundary(line) || isLikelyIssueBoundary(line)) {
+    if (
+      !line ||
+      isStructuralLine(line.text) ||
+      parseSectionMarker(line.text) ||
+      isProposalBoundary(line) ||
+      isLikelyIssueBoundary(line) ||
+      isLikelyLetteredIssueBoundary(line)
+    ) {
       break;
     }
 
@@ -611,8 +658,56 @@ function isLikelyIssueBoundary(line: SourceLine) {
   );
 }
 
+function hasSectionMarkerBeforeNextNumberedIssue(lines: SourceLine[], startIndex: number) {
+  for (let index = startIndex + 1; index < lines.length; index += 1) {
+    const line = lines[index];
+
+    if (!line) {
+      continue;
+    }
+
+    if (parseSectionMarker(line.text)) {
+      return true;
+    }
+
+    if (isLikelyIssueBoundary(line)) {
+      return false;
+    }
+
+    if (isProposalBoundary(line) || isLikelyLetteredIssueBoundary(line) || MEETING_TITLE_PATTERNS.some((pattern) => pattern.test(line.text))) {
+      return false;
+    }
+  }
+
+  return false;
+}
+
+function isLikelyLetteredIssueBoundary(line: SourceLine) {
+  if (isStructuralLine(line.text) || isFooterLine(line.text)) {
+    return false;
+  }
+
+  const match = line.text.match(LETTERED_ISSUE_PATTERN);
+
+  if (!match?.[2]) {
+    return false;
+  }
+
+  const title = match[2].trim();
+  return title.length >= 12 && title.length <= 260;
+}
+
+function isMostlyUppercase(text: string) {
+  const letters = text.replace(/[^A-Za-z]/g, "");
+  return letters.length > 0 && [...letters].filter((letter) => letter === letter.toUpperCase()).length / letters.length > 0.75;
+}
+
 function stripIssueMarker(text: string) {
   return text.replace(/^\d+\.\s+/, "").trim();
+}
+
+function stripLetteredIssueMarker(text: string) {
+  return text.replace(/^[A-Z]\.\s+/, "").trim();
 }
 
 function isStructuralLine(text: string) {
@@ -659,7 +754,13 @@ function normalizeLine(line: string) {
 }
 
 function isFooterLine(text: string) {
-  return /^\d{4}\s+TRC\b.*\s+\d+\s*$/.test(text) || /^\d{4}\s+TRCmm\b.*\s+\d+\s*$/.test(text) || /^[IVX]+$/.test(text);
+  return (
+    /^\d{4}\s+TRC\b.*\s+\d+\s*$/.test(text) ||
+    /^\d{4}\s+TRCmm\b.*\s+\d+\s*$/.test(text) ||
+    /^TRC mm\b.*\bPage\s+\d+/i.test(text) ||
+    /^\d{1,2}\/\d{1,2}\/\d{4}$/.test(text) ||
+    /^[IVX]+$/.test(text)
+  );
 }
 
 function firstPage(lines: SourceLine[]) {

@@ -163,12 +163,13 @@ function buildDocumentUnits(parsedDocument: TrcParsedDocument, sourcePdfPath: st
     const unitId = buildUnitId(proposal, meeting);
     const hasResolution = proposal.sections.some((section) => section.section_type === "resolution");
     const wordCount = countWords(proposal.text);
-    const chunks = proposal.chunks.map((chunk, chunkPartIndex): DocumentUnitChunk => ({
+    const displayChunks = buildDisplayChunks(proposal);
+    const chunks = displayChunks.map((chunk, chunkPartIndex): DocumentUnitChunk => ({
       chunkIndex: chunk.chunkIndex,
       chunkText: chunk.text,
       heading: proposal.proposal_title ?? proposal.proposal_id,
       topic: proposal.proposal_title ?? proposal.proposal_id,
-      excerpt: chunk.excerpt,
+      excerpt: createExcerpt(chunk.text),
       metadata: {
         profile: TRC_MEETING_MINUTES_PROFILE,
         source_pdf: sourcePdfPath,
@@ -186,7 +187,7 @@ function buildDocumentUnits(parsedDocument: TrcParsedDocument, sourcePdfPath: st
         page_end: proposal.pageEnd || null,
         section_type: "proposal",
         chunk_part_index: chunkPartIndex,
-        chunk_part_count: proposal.chunks.length
+        chunk_part_count: displayChunks.length
       }
     }));
 
@@ -210,6 +211,72 @@ function buildDocumentUnits(parsedDocument: TrcParsedDocument, sourcePdfPath: st
       chunks
     } satisfies DocumentUnit;
   });
+}
+
+function buildDisplayChunks(proposal: TrcParsedProposal) {
+  const contentSections = proposal.sections.filter((section) => section.section_type !== "proposal");
+  const sourceText =
+    contentSections.length > 0
+      ? contentSections.map((section) => section.text).join("\n")
+      : stripLeadingUnitHeading(proposal.text);
+  const cleanSourceText = sourceText.trim() || proposal.text.trim();
+
+  return splitTextAtWordLimit(cleanSourceText, EXTREMELY_LONG_WORDS).map((text, index) => ({
+    chunkIndex: proposal.chunks[index]?.chunkIndex ?? proposal.chunks[0]?.chunkIndex ?? proposal.proposalIndex,
+    text
+  }));
+}
+
+function stripLeadingUnitHeading(text: string) {
+  const lines = text.split("\n");
+  const firstLine = lines[0]?.trim() ?? "";
+
+  if (
+    /^(?:PROPOSAL|PROPOSRL)\s+TR\s*\d{3}\s*:/i.test(firstLine) ||
+    /^(?:\d+\.\s*)?Proposal\s*#\s*\d+\s*:/i.test(firstLine) ||
+    /^[A-Z]\.\s+/.test(firstLine) ||
+    /^\d+\.\s+/.test(firstLine) ||
+    /^Items of Discussion\s*:/i.test(firstLine)
+  ) {
+    return lines.slice(1).join("\n").trim();
+  }
+
+  return text.trim();
+}
+
+function splitTextAtWordLimit(text: string, maxWords: number) {
+  const words = text.trim().split(/\s+/).filter(Boolean);
+
+  if (words.length <= maxWords) {
+    return [text.trim()];
+  }
+
+  const paragraphs = text
+    .split(/\n\s*\n/g)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
+  const chunks: string[] = [];
+  let currentParagraphs: string[] = [];
+  let currentWordCount = 0;
+
+  for (const paragraph of paragraphs) {
+    const paragraphWordCount = countWords(paragraph);
+
+    if (currentWordCount + paragraphWordCount > maxWords && currentParagraphs.length > 0) {
+      chunks.push(currentParagraphs.join("\n\n"));
+      currentParagraphs = [];
+      currentWordCount = 0;
+    }
+
+    currentParagraphs.push(paragraph);
+    currentWordCount += paragraphWordCount;
+  }
+
+  if (currentParagraphs.length > 0) {
+    chunks.push(currentParagraphs.join("\n\n"));
+  }
+
+  return chunks.length > 0 ? chunks : [text.trim()];
 }
 
 function buildMeetingWarnings(meetings: TrcParsedMeeting[]) {
@@ -342,6 +409,12 @@ function buildUnitId(proposal: TrcParsedProposal, meeting: TrcParsedMeeting | un
 
 function countWords(text: string) {
   return text.trim().split(/\s+/).filter(Boolean).length;
+}
+
+function createExcerpt(text: string) {
+  const words = text.replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
+  const excerpt = words.slice(0, 45).join(" ");
+  return words.length > 45 ? `${excerpt}...` : excerpt;
 }
 
 function slugify(text: string) {

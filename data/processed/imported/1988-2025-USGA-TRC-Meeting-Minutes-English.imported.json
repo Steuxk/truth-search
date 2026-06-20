@@ -1,5 +1,5 @@
 {
-  "importedAt": "2026-06-19T16:30:10.874Z",
+  "importedAt": "2026-06-20T22:59:27.318Z",
   "profile": "trc_meeting_minutes",
   "reviewJsonPath": "data/processed/review/1988-2025-USGA-TRC-Meeting-Minutes-English.review.json",
   "document": {
@@ -10,9 +10,9 @@
   },
   "stats": {
     "meetingsDetected": 26,
-    "proposalsDetected": 251,
-    "resolutionsDetected": 129,
-    "chunksGenerated": 251,
-    "warningCount": 159
+    "proposalsDetected": 153,
+    "resolutionsDetected": 132,
+    "chunksGenerated": 153,
+    "warningCount": 50
   }
 }
