@@ -3,6 +3,7 @@ import Fastify from "fastify";
 import { ZodError } from "zod";
 import {
   chunkDetailResponseSchema,
+  chunkDetailQuerySchema,
   databaseOverviewResponseSchema,
   databaseTableQuerySchema,
   databaseTableResponseSchema,
@@ -141,7 +142,8 @@ export function buildApp() {
 
   app.get("/chunks/:id", async (request): Promise<ChunkDetailResponse> => {
     const params = uuidRouteParamSchema.parse(request.params);
-    const response = await getChunkDetail(params.id);
+    const query = chunkDetailQuerySchema.parse(request.query);
+    const response = await getChunkDetail(params.id, query);
     return chunkDetailResponseSchema.parse(response);
   });
 

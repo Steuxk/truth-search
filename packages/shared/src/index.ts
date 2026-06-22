@@ -105,6 +105,14 @@ export const uuidRouteParamSchema = z.object({
 
 export type UuidRouteParam = z.infer<typeof uuidRouteParamSchema>;
 
+export const chunkDetailQuerySchema = z.object({
+  q: z.string().trim().min(1).max(200).optional(),
+  rank: z.coerce.number().int().min(1).max(50).optional(),
+  limit: z.coerce.number().int().min(1).max(50).default(20)
+});
+
+export type ChunkDetailQuery = z.infer<typeof chunkDetailQuerySchema>;
+
 export const documentSummarySchema = z.object({
   id: z.string().uuid(),
   title: z.string(),
@@ -163,7 +171,17 @@ export const chunkDetailResponseSchema = z.object({
   chunk: chunkContextSchema,
   document: chunkDocumentSchema,
   previousChunk: chunkContextSchema.nullable(),
-  nextChunk: chunkContextSchema.nullable()
+  nextChunk: chunkContextSchema.nullable(),
+  searchContext: z
+    .object({
+      currentResult: searchResultSchema,
+      previousSearchResult: searchResultSchema.nullable(),
+      nextSearchResult: searchResultSchema.nullable(),
+      query: z.string(),
+      resultIndex: z.number().int().positive(),
+      resultCount: z.number().int().nonnegative()
+    })
+    .nullable()
 });
 
 export const databaseTableNameSchema = z.enum(["documents", "chunks"]);

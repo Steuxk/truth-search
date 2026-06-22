@@ -236,6 +236,12 @@ h1 {
   margin: 5px 0 0;
 }
 
+.search-context-line {
+  margin: 8px 0 0;
+  color: #2f665d;
+  font-weight: 700;
+}
+
 .rank {
   flex: 0 0 auto;
   border: 1px solid #d3ddd7;
@@ -267,6 +273,10 @@ h1 {
   flex-wrap: wrap;
   gap: 7px;
   margin: -2px 0 10px;
+}
+
+.score-details.compact {
+  margin: 10px 0;
 }
 
 .score-details span {
@@ -438,6 +448,31 @@ h1 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+}
+
+.related-results {
+  display: grid;
+  gap: 12px;
+  border-top: 1px solid #d9ded8;
+  padding-top: 18px;
+}
+
+.related-results h3 {
+  margin: 0;
+  color: #10231f;
+  font-size: 1.15rem;
+}
+
+.nearby-title {
+  margin: 8px 0 0;
+  color: #10231f;
+  font-weight: 800;
+}
+
+.nearby-card .excerpt {
+  margin: 10px 0;
+  color: #40524c;
+  font-size: 0.92rem;
 }
 
 .nearby-card.empty {

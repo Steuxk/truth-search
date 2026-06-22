@@ -1,5 +1,6 @@
 import { eq, sql } from "drizzle-orm";
 import type {
+  ChunkDetailQuery,
   ChunkDetailResponse,
   ChunkContext,
   DocumentChunkSummary,
@@ -9,6 +10,7 @@ import type {
 } from "@truth-search/shared";
 import { getDatabase } from "../db/client.js";
 import { chunks, documents } from "../db/schema.js";
+import { searchHybridDocuments } from "../search/keywordSearch.js";
 
 type DocumentRow = {
   id: string;
@@ -106,7 +108,7 @@ export async function getDocumentDetail(documentId: string): Promise<DocumentDet
   };
 }
 
-export async function getChunkDetail(chunkId: string): Promise<ChunkDetailResponse> {
+export async function getChunkDetail(chunkId: string, query?: ChunkDetailQuery): Promise<ChunkDetailResponse> {
   const { db } = getDatabase();
 
   const chunkRows = await db
@@ -155,7 +157,34 @@ export async function getChunkDetail(chunkId: string): Promise<ChunkDetailRespon
       updatedAt: document.updatedAt.toISOString()
     },
     previousChunk: currentIndex > 0 ? mapChunkContext(contextRows[currentIndex - 1]) : null,
-    nextChunk: currentIndex >= 0 && currentIndex < contextRows.length - 1 ? mapChunkContext(contextRows[currentIndex + 1]) : null
+    nextChunk: currentIndex >= 0 && currentIndex < contextRows.length - 1 ? mapChunkContext(contextRows[currentIndex + 1]) : null,
+    searchContext: query?.q ? await getSearchContext(chunkId, query) : null
+  };
+}
+
+async function getSearchContext(chunkId: string, query: ChunkDetailQuery): Promise<ChunkDetailResponse["searchContext"]> {
+  if (!query.q) {
+    return null;
+  }
+
+  const searchResponse = await searchHybridDocuments({
+    q: query.q,
+    limit: query.limit
+  });
+  const currentResultIndex = searchResponse.results.findIndex((result) => result.chunkId === chunkId);
+
+  if (currentResultIndex === -1) {
+    return null;
+  }
+
+  return {
+    currentResult: searchResponse.results[currentResultIndex],
+    previousSearchResult: currentResultIndex > 0 ? searchResponse.results[currentResultIndex - 1] : null,
+    nextSearchResult:
+      currentResultIndex < searchResponse.results.length - 1 ? searchResponse.results[currentResultIndex + 1] : null,
+    query: searchResponse.query,
+    resultIndex: currentResultIndex + 1,
+    resultCount: searchResponse.resultCount
   };
 }
 

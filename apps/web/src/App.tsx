@@ -22,6 +22,11 @@ const showDatabaseViewer = import.meta.env.DEV;
 
 type View = "search" | "documents" | "document-detail" | "chunk-detail" | "database";
 type LoadStatus = "idle" | "loading" | "success" | "error";
+type SearchNavigationContext = {
+  query: string;
+  rank: number;
+  limit: number;
+};
 
 export function App() {
   const [view, setView] = useState<View>("search");
@@ -51,6 +56,17 @@ export function App() {
   const [databaseError, setDatabaseError] = useState("");
 
   useEffect(() => {
+    void loadViewFromLocation({ replaceHistory: true });
+
+    function handlePopState() {
+      void loadViewFromLocation({ replaceHistory: true });
+    }
+
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  useEffect(() => {
     if (view === "documents" && documentsStatus === "idle") {
       void loadDocuments();
     }
@@ -67,7 +83,33 @@ export function App() {
     await runSearch(query);
   }
 
-  async function runSearch(nextQuery: string) {
+  async function loadViewFromLocation(options: { replaceHistory?: boolean } = {}) {
+    const location = new URL(window.location.href);
+    const chunkMatch = location.pathname.match(/^\/chunks\/([^/]+)$/);
+
+    if (chunkMatch) {
+      const searchContext = location.searchParams.get("q")
+        ? {
+            query: location.searchParams.get("q") ?? "",
+            rank: parsePositiveInteger(location.searchParams.get("rank"), 1),
+            limit: parsePositiveInteger(location.searchParams.get("limit"), 20)
+          }
+        : undefined;
+
+      await openChunk(chunkMatch[1], searchContext ? "search" : "documents", searchContext, options);
+      return;
+    }
+
+    const urlQuery = location.searchParams.get("q");
+    if ((location.pathname === "/search" || location.pathname === "/") && urlQuery) {
+      await runSearch(urlQuery, options);
+      return;
+    }
+
+    setView("search");
+  }
+
+  async function runSearch(nextQuery: string, options: { replaceHistory?: boolean } = {}) {
     const trimmedQuery = nextQuery.trim();
     setQuery(nextQuery);
 
@@ -82,6 +124,7 @@ export function App() {
     setSearchStatus("loading");
     setSearchError("");
     setView("search");
+    writeLocation(`/search?q=${encodeURIComponent(trimmedQuery)}`, options.replaceHistory);
 
     try {
       const searchUrl = new URL("/search", apiBaseUrl);
@@ -148,15 +191,29 @@ export function App() {
     }
   }
 
-  async function openChunk(chunkId: string, backView: View) {
+  async function openChunk(
+    chunkId: string,
+    backView: View,
+    searchContext?: SearchNavigationContext,
+    options: { replaceHistory?: boolean } = {}
+  ) {
     setChunkBackView(backView);
     setView("chunk-detail");
     setChunkStatus("loading");
     setChunkError("");
     setChunkDetail(null);
+    writeLocation(buildChunkPath(chunkId, searchContext), options.replaceHistory);
 
     try {
-      const response = await fetch(new URL(`/chunks/${chunkId}`, apiBaseUrl));
+      const chunkUrl = new URL(`/chunks/${chunkId}`, apiBaseUrl);
+
+      if (searchContext) {
+        chunkUrl.searchParams.set("q", searchContext.query);
+        chunkUrl.searchParams.set("rank", String(searchContext.rank));
+        chunkUrl.searchParams.set("limit", String(searchContext.limit));
+      }
+
+      const response = await fetch(chunkUrl);
 
       if (!response.ok) {
         throw new Error(`Chunk failed with status ${response.status}`);
@@ -247,7 +304,7 @@ export function App() {
             runSearch={runSearch}
             setQuery={setQuery}
             status={searchStatus}
-            onOpenChunk={(chunkId) => void openChunk(chunkId, "search")}
+            onOpenChunk={(chunkId, searchContext) => void openChunk(chunkId, "search", searchContext)}
           />
         ) : null}
 
@@ -275,9 +332,24 @@ export function App() {
           <ChunkDetailView
             detail={chunkDetail}
             errorMessage={chunkError}
-            onBack={() => setView(chunkBackView)}
+            onBack={() => {
+              if (chunkDetail?.searchContext) {
+                writeLocation(`/search?q=${encodeURIComponent(chunkDetail.searchContext.query)}`);
+                void runSearch(chunkDetail.searchContext.query, { replaceHistory: true });
+                return;
+              }
+
+              setView(chunkBackView);
+            }}
             onOpenDocument={(documentId) => void openDocument(documentId)}
-            onOpenNearby={(chunkId) => void openChunk(chunkId, chunkBackView)}
+            onOpenNearbyDocument={(chunkId) => void openChunk(chunkId, chunkBackView)}
+            onOpenNearbySearch={(result, rank) =>
+              void openChunk(result.chunkId, "search", {
+                query: chunkDetail?.searchContext?.query ?? query,
+                rank,
+                limit: chunkDetail?.searchContext?.resultCount ?? resultCount
+              })
+            }
             status={chunkStatus}
           />
         ) : null}
@@ -306,7 +378,7 @@ type SearchViewProps = {
   runSearch: (query: string) => Promise<void>;
   setQuery: (query: string) => void;
   status: LoadStatus;
-  onOpenChunk: (chunkId: string) => void;
+  onOpenChunk: (chunkId: string, searchContext: SearchNavigationContext) => void;
 };
 
 function SearchView({
@@ -351,6 +423,7 @@ function SearchView({
 
       <SearchResults
         errorMessage={errorMessage}
+        query={query}
         resultCount={resultCount}
         results={results}
         status={status}
@@ -362,13 +435,14 @@ function SearchView({
 
 type SearchResultsProps = {
   errorMessage: string;
+  query: string;
   resultCount: number;
   results: SearchResult[];
   status: LoadStatus;
-  onOpenChunk: (chunkId: string) => void;
+  onOpenChunk: (chunkId: string, searchContext: SearchNavigationContext) => void;
 };
 
-function SearchResults({ errorMessage, resultCount, results, status, onOpenChunk }: SearchResultsProps) {
+function SearchResults({ errorMessage, query, resultCount, results, status, onOpenChunk }: SearchResultsProps) {
   if (status === "idle") {
     return null;
   }
@@ -395,7 +469,7 @@ function SearchResults({ errorMessage, resultCount, results, status, onOpenChunk
       </div>
 
       <div className="result-list">
-        {results.map((result) => (
+        {results.map((result, index) => (
           <article className="result-card" key={result.chunkId}>
             <div className="result-card-header">
               <div>
@@ -422,7 +496,17 @@ function SearchResults({ errorMessage, resultCount, results, status, onOpenChunk
               {result.matchedKeywords.length > 0 ? <span>Matched keywords: {result.matchedKeywords.join(", ")}</span> : null}
             </div>
 
-            <button className="context-button" type="button" onClick={() => onOpenChunk(result.chunkId)}>
+            <button
+              className="context-button"
+              type="button"
+              onClick={() =>
+                onOpenChunk(result.chunkId, {
+                  query,
+                  rank: index + 1,
+                  limit: resultCount || results.length || 20
+                })
+              }
+            >
               Open source context
             </button>
           </article>
@@ -539,14 +623,25 @@ type ChunkDetailViewProps = {
   status: LoadStatus;
   onBack: () => void;
   onOpenDocument: (documentId: string) => void;
-  onOpenNearby: (chunkId: string) => void;
+  onOpenNearbyDocument: (chunkId: string) => void;
+  onOpenNearbySearch: (result: SearchResult, rank: number) => void;
 };
 
-function ChunkDetailView({ detail, errorMessage, status, onBack, onOpenDocument, onOpenNearby }: ChunkDetailViewProps) {
+function ChunkDetailView({
+  detail,
+  errorMessage,
+  status,
+  onBack,
+  onOpenDocument,
+  onOpenNearbyDocument,
+  onOpenNearbySearch
+}: ChunkDetailViewProps) {
+  const searchContext = detail?.searchContext ?? null;
+
   return (
     <section className="stacked-view" aria-label="Chunk context">
       <button className="text-button" type="button" onClick={onBack}>
-        Back
+        {searchContext ? "Back to search results" : "Back"}
       </button>
 
       {status === "loading" ? <p className="notice-state">Loading source context...</p> : null}
@@ -557,6 +652,11 @@ function ChunkDetailView({ detail, errorMessage, status, onBack, onOpenDocument,
           <div className="detail-header">
             <p className="eyebrow">Source material</p>
             <h2>{detail.chunk.heading ?? detail.chunk.topic ?? `Chunk ${detail.chunk.chunkIndex + 1}`}</h2>
+            {searchContext ? (
+              <p className="search-context-line">
+                Result {searchContext.resultIndex} of {searchContext.resultCount} for <strong>{searchContext.query}</strong>
+              </p>
+            ) : null}
             <p className="source-line">
               {detail.document.title}
               {formatMetadata([detail.document.documentType, detail.document.date])}
@@ -575,13 +675,84 @@ function ChunkDetailView({ detail, errorMessage, status, onBack, onOpenDocument,
 
           <ChunkTags chunk={detail.chunk} />
 
-          <div className="nearby-grid">
-            <NearbyChunk label="Previous chunk" chunk={detail.previousChunk} onOpen={onOpenNearby} />
-            <NearbyChunk label="Next chunk" chunk={detail.nextChunk} onOpen={onOpenNearby} />
-          </div>
+          {searchContext ? (
+            <section className="related-results" aria-label="Related search results">
+              <div>
+                <p className="eyebrow">Related search results</p>
+                <h3>Search ranking neighbors</h3>
+              </div>
+              <div className="nearby-grid">
+                <NearbySearchResult
+                  label="Previous search result"
+                  rank={searchContext.resultIndex - 1}
+                  result={searchContext.previousSearchResult}
+                  onOpen={onOpenNearbySearch}
+                />
+                <NearbySearchResult
+                  label="Next search result"
+                  rank={searchContext.resultIndex + 1}
+                  result={searchContext.nextSearchResult}
+                  onOpen={onOpenNearbySearch}
+                />
+              </div>
+            </section>
+          ) : (
+            <section className="related-results" aria-label="Document-order context">
+              <div>
+                <p className="eyebrow">Source document context</p>
+                <h3>Document-order neighbors</h3>
+              </div>
+              <div className="nearby-grid">
+                <NearbyChunk label="Previous in document" chunk={detail.previousChunk} onOpen={onOpenNearbyDocument} />
+                <NearbyChunk label="Next in document" chunk={detail.nextChunk} onOpen={onOpenNearbyDocument} />
+              </div>
+            </section>
+          )}
         </>
       ) : null}
     </section>
+  );
+}
+
+function NearbySearchResult({
+  label,
+  rank,
+  result,
+  onOpen
+}: {
+  label: string;
+  rank: number;
+  result: SearchResult | null;
+  onOpen: (result: SearchResult, rank: number) => void;
+}) {
+  if (!result) {
+    return (
+      <article className="nearby-card empty">
+        <h3>{label}</h3>
+        <p>No ranked search result available.</p>
+      </article>
+    );
+  }
+
+  return (
+    <article className="nearby-card">
+      <h3>{label}</h3>
+      <p className="chunk-index">Result {rank}</p>
+      <p className="nearby-title">{result.heading ?? result.topic ?? "Untitled section"}</p>
+      <p className="source-line">
+        {result.documentTitle}
+        {formatMetadata([result.documentType, result.documentDate])}
+      </p>
+      <HighlightedExcerpt text={result.excerpt} />
+      <div className="score-details compact" aria-label="Score details">
+        <span>{formatMatchSource(result.matchSource)}</span>
+        <span>Score {formatRank(result.rank)}</span>
+      </div>
+      <p className="result-meta">{result.sourceFileName}</p>
+      <button className="context-button" type="button" onClick={() => onOpen(result, rank)}>
+        Open
+      </button>
+    </article>
   );
 }
 
@@ -781,6 +952,40 @@ function formatDatabaseValue(value: unknown) {
   }
 
   return JSON.stringify(value);
+}
+
+function buildChunkPath(chunkId: string, searchContext?: SearchNavigationContext) {
+  const path = `/chunks/${chunkId}`;
+
+  if (!searchContext) {
+    return path;
+  }
+
+  const params = new URLSearchParams({
+    q: searchContext.query,
+    rank: String(searchContext.rank),
+    limit: String(searchContext.limit)
+  });
+
+  return `${path}?${params.toString()}`;
+}
+
+function parsePositiveInteger(value: string | null, fallback: number) {
+  const parsed = Number(value);
+  return Number.isInteger(parsed) && parsed > 0 ? parsed : fallback;
+}
+
+function writeLocation(path: string, replace = false) {
+  if (window.location.pathname + window.location.search === path) {
+    return;
+  }
+
+  if (replace) {
+    window.history.replaceState(null, "", path);
+    return;
+  }
+
+  window.history.pushState(null, "", path);
 }
 
 function formatMetadata(parts: Array<string | null>) {
