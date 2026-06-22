@@ -20,6 +20,7 @@
     "import:approved": "npm run build -w @truth-search/shared && npm run import:approved -w @truth-search/api",
     "import:documents": "npm run build -w @truth-search/shared && npm run import:documents -w @truth-search/api",
     "import:trc-minutes": "npm run build -w @truth-search/shared && npm run import:trc-minutes -w @truth-search/api",
+    "import:tjc-org": "npm run build -w @truth-search/shared && npm run import:tjc-org -w @truth-search/api",
     "parse:trc-minutes": "npm run parse:trc-minutes -w @truth-search/api",
     "reindex:embeddings": "npm run build -w @truth-search/shared && npm run reindex:embeddings -w @truth-search/api",
     "embedding:smoke": "npm run build -w @truth-search/shared && npm run embedding:smoke -w @truth-search/api",

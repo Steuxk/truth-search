@@ -171,17 +171,18 @@ async function getSearchContext(chunkId: string, query: ChunkDetailQuery): Promi
     q: query.q,
     limit: query.limit
   });
-  const currentResultIndex = searchResponse.results.findIndex((result) => result.chunkId === chunkId);
+  const visibleResults = [...searchResponse.featuredResults, ...searchResponse.results];
+  const currentResultIndex = visibleResults.findIndex((result) => result.chunkId === chunkId);
 
   if (currentResultIndex === -1) {
     return null;
   }
 
   return {
-    currentResult: searchResponse.results[currentResultIndex],
-    previousSearchResult: currentResultIndex > 0 ? searchResponse.results[currentResultIndex - 1] : null,
+    currentResult: visibleResults[currentResultIndex],
+    previousSearchResult: currentResultIndex > 0 ? visibleResults[currentResultIndex - 1] : null,
     nextSearchResult:
-      currentResultIndex < searchResponse.results.length - 1 ? searchResponse.results[currentResultIndex + 1] : null,
+      currentResultIndex < visibleResults.length - 1 ? visibleResults[currentResultIndex + 1] : null,
     query: searchResponse.query,
     resultIndex: currentResultIndex + 1,
     resultCount: searchResponse.resultCount

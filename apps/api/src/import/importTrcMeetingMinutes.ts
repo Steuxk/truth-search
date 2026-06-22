@@ -10,6 +10,12 @@ import {
 } from "../ingestion/paths.js";
 import type { DocumentUnitChunk, IngestionReviewArtifact } from "../ingestion/types.js";
 
+const TRC_SOURCE_METADATA = {
+  source_type: "trc_minutes",
+  source_name: "USGA TRC Meeting Minutes",
+  source_priority: "regional_minutes"
+} as const;
+
 type Logger = {
   info?: (message: string) => void;
   log?: (message: string) => void;
@@ -86,7 +92,10 @@ export async function importTrcMeetingMinutes(
           topic: chunk.topic,
           chunkText: chunk.chunkText,
           excerpt: chunk.excerpt,
-          metadata: chunk.metadata
+          metadata: {
+            ...TRC_SOURCE_METADATA,
+            ...chunk.metadata
+          }
         }))
       );
     }

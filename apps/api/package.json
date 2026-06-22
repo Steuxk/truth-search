@@ -12,6 +12,7 @@
     "import:documents": "tsx src/import/runImport.ts",
     "import:approved": "tsx src/import/runImportTrcMeetingMinutes.ts",
     "import:trc-minutes": "tsx src/import/runImportTrcMeetingMinutes.ts",
+    "import:tjc-org": "tsx src/import/runImportTjcOrgArticles.ts",
     "parse:trc-minutes": "tsx src/parsers/runParseTrcMeetingMinutes.ts",
     "reindex:embeddings": "tsx src/embeddings/runReindex.ts",
     "embedding:smoke": "tsx src/embeddings/smokeEmbedding.ts",

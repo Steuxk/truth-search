@@ -14,6 +14,9 @@ type SemanticSearchRow = {
   documentDate: string | null;
   excerpt: string | null;
   sourceFileName: string;
+  sourceType: string | null;
+  sourceName: string | null;
+  sourcePriority: string | null;
   keywords: string[];
   distance: string | number;
 };
@@ -34,6 +37,9 @@ export async function searchSemanticDocuments(query: SearchQuery): Promise<Searc
       d.date::text as "documentDate",
       c.excerpt,
       d.source_file_name as "sourceFileName",
+      c.metadata ->> 'source_type' as "sourceType",
+      c.metadata ->> 'source_name' as "sourceName",
+      c.metadata ->> 'source_priority' as "sourcePriority",
       c.keywords,
       c.embedding <=> ${formatVector(queryEmbedding)}::vector as distance
     from chunks c
@@ -58,6 +64,9 @@ export async function searchSemanticDocuments(query: SearchQuery): Promise<Searc
     documentDate: row.documentDate,
     excerpt: row.excerpt ?? "",
     sourceFileName: row.sourceFileName,
+    sourceType: row.sourceType,
+    sourceName: row.sourceName,
+    sourcePriority: row.sourcePriority,
     matchedKeywords: [],
     rank: 1 - Number(row.distance)
   }));
@@ -65,6 +74,7 @@ export async function searchSemanticDocuments(query: SearchQuery): Promise<Searc
   return {
     query: query.q,
     resultCount: results.length,
+    featuredResults: [],
     results
   };
 }

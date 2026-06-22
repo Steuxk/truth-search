@@ -81,6 +81,9 @@ export const searchResultSchema = z.object({
   documentDate: z.string().nullable(),
   excerpt: z.string(),
   sourceFileName: z.string(),
+  sourceType: z.string().nullable(),
+  sourceName: z.string().nullable(),
+  sourcePriority: z.string().nullable(),
   matchedKeywords: z.array(z.string()),
   rank: z.number(),
   keywordScore: z.number(),
@@ -93,6 +96,7 @@ export const searchResultSchema = z.object({
 export const searchResponseSchema = z.object({
   query: z.string(),
   resultCount: z.number().int().nonnegative(),
+  featuredResults: z.array(searchResultSchema),
   results: z.array(searchResultSchema)
 });
 

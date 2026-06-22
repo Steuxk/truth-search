@@ -202,6 +202,31 @@ h1 {
   margin-top: 18px;
 }
 
+.featured-results {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+  border: 1px solid #b8d6cd;
+  border-radius: 8px;
+  padding: 18px;
+  background: #eef8f4;
+}
+
+.featured-results h2,
+.results-subheading {
+  margin: 0;
+  color: #10231f;
+  font-size: 1.18rem;
+}
+
+.featured-results .result-list {
+  margin-top: 0;
+}
+
+.results-subheading {
+  margin-top: 24px;
+}
+
 .result-card,
 .document-card,
 .chunk-card,
@@ -210,6 +235,10 @@ h1 {
   border-radius: 8px;
   padding: 18px;
   background: #fffdf8;
+}
+
+.featured-card {
+  border-color: #9fcabf;
 }
 
 .result-card-header {
@@ -250,6 +279,17 @@ h1 {
   color: #40524c;
   font-size: 0.78rem;
   font-weight: 700;
+}
+
+.source-badge {
+  display: inline-flex;
+  margin-bottom: 8px;
+  border: 1px solid #2c7667;
+  border-radius: 999px;
+  padding: 3px 8px;
+  color: #2f665d;
+  font-size: 0.78rem;
+  font-weight: 800;
 }
 
 .excerpt {

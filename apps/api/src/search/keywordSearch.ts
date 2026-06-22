@@ -7,6 +7,8 @@ import { formatVector } from "../embeddings/reindexEmbeddings.js";
 const KEYWORD_SCORE_WEIGHT = 0.65;
 const SEMANTIC_SCORE_WEIGHT = 0.35;
 const CANDIDATE_MULTIPLIER = 4;
+const FEATURED_SOURCE_TYPES = new Set(["ia_official", "tjc_org"]);
+const FEATURED_SOURCE_PRIORITIES = new Set(["official"]);
 
 type SearchRow = {
   chunkId: string;
@@ -19,6 +21,9 @@ type SearchRow = {
   excerpt: string | null;
   headline: string | null;
   sourceFileName: string;
+  sourceType: string | null;
+  sourceName: string | null;
+  sourcePriority: string | null;
   keywords: string[];
   keywordScore: string | number;
   semanticScore: string | number;
@@ -32,6 +37,7 @@ export async function searchHybridDocuments(query: SearchQuery): Promise<SearchR
   const queryEmbedding = await embeddingService.embedText(query.q);
   const queryTerms = getSimpleQueryTerms(query.q);
   const candidateLimit = query.limit * CANDIDATE_MULTIPLIER;
+  const rankedLimit = candidateLimit;
 
   const rows = await db.execute<SearchRow>(sql`
     with search_input as (
@@ -54,6 +60,9 @@ export async function searchHybridDocuments(query: SearchQuery): Promise<SearchR
           'StartSel=[[, StopSel=]], MaxWords=34, MinWords=16, ShortWord=3, HighlightAll=false'
         ) as headline,
         d.source_file_name as "sourceFileName",
+        c.metadata ->> 'source_type' as "sourceType",
+        c.metadata ->> 'source_name' as "sourceName",
+        c.metadata ->> 'source_priority' as "sourcePriority",
         c.keywords,
         ts_rank_cd(
           setweight(to_tsvector('english', coalesce(c.heading, '')), 'A') ||
@@ -134,10 +143,10 @@ export async function searchHybridDocuments(query: SearchQuery): Promise<SearchR
       match_source as "matchSource"
     from ranked_chunks
     order by combined_score desc, "documentTitle" asc, "chunkId" asc
-    limit ${query.limit}
+    limit ${rankedLimit}
   `);
 
-  const results = rows.map((row) => ({
+  const rankedResults = rows.map((row) => ({
     chunkId: row.chunkId,
     documentId: row.documentId,
     heading: row.heading,
@@ -147,6 +156,9 @@ export async function searchHybridDocuments(query: SearchQuery): Promise<SearchR
     documentDate: row.documentDate,
     excerpt: cleanExcerpt(row.headline ?? row.excerpt ?? ""),
     sourceFileName: row.sourceFileName,
+    sourceType: row.sourceType,
+    sourceName: row.sourceName,
+    sourcePriority: row.sourcePriority,
     matchedKeywords: getMatchedKeywords(row.keywords, queryTerms),
     rank: Number(row.combinedScore),
     keywordScore: Number(row.keywordScore),
@@ -155,10 +167,16 @@ export async function searchHybridDocuments(query: SearchQuery): Promise<SearchR
     matchSource: row.matchSource,
     scoreExplanation: getScoreExplanation(row)
   }));
+  const featuredResult = rankedResults.find(isRelevantFeaturedResult);
+  const featuredResults = featuredResult ? [featuredResult] : [];
+  const results = rankedResults
+    .filter((result) => !featuredResult || result.chunkId !== featuredResult.chunkId)
+    .slice(0, query.limit);
 
   return {
     query: query.q,
-    resultCount: results.length,
+    resultCount: featuredResults.length + results.length,
+    featuredResults,
     results
   };
 }
@@ -188,6 +206,14 @@ function getMatchedKeywords(keywords: string[], queryTerms: Set<string>) {
 
 function cleanExcerpt(excerpt: string) {
   return excerpt.replace(/\s+/g, " ").trim();
+}
+
+function isRelevantFeaturedResult(result: SearchResponse["results"][number]) {
+  const hasOfficialSource =
+    (result.sourceType ? FEATURED_SOURCE_TYPES.has(result.sourceType) : false) ||
+    (result.sourcePriority ? FEATURED_SOURCE_PRIORITIES.has(result.sourcePriority) : false);
+
+  return hasOfficialSource && result.keywordScore > 0;
 }
 
 function getScoreExplanation(row: SearchRow) {

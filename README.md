@@ -174,6 +174,29 @@ npm run import:approved
 
 The TRC import stores one `documents` row for the original PDF and imports proposal units as searchable chunks. Each chunk keeps proposal text intact by default and stores metadata such as profile, unit id, meeting details, proposal details, page range, and chunk part information. Re-running the import replaces chunks for the same source document instead of duplicating them.
 
+## IA / tjc.org Article Import
+
+Text-like IA website source files can be imported from:
+
+```bash
+data/raw-documents/IA website materials
+```
+
+Supported file types for this profile are Markdown, plain text, and simple HTML:
+
+- `.md`
+- `.txt`
+- `.html`
+- `.htm`
+
+Run the import after Postgres is running and migrations have been applied:
+
+```bash
+npm run import:tjc-org
+```
+
+Set `TJC_ORG_ARTICLES_DIR=/absolute/path/to/articles` to import from another folder. Imported chunks are marked with official source metadata such as `source_type: ia_official`, `source_name: tjc.org`, and `source_priority: official`. Re-running the import replaces chunks for the same source file instead of duplicating them.
+
 Start the backend:
 
 ```bash

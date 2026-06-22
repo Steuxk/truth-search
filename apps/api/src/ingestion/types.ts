@@ -1,4 +1,4 @@
-export type IngestionProfileName = "trc_meeting_minutes";
+export type IngestionProfileName = "trc_meeting_minutes" | "tjc_org_article";
 
 export type IngestionWarningCode =
   | "meeting_missing_date"
@@ -27,6 +27,9 @@ export type DocumentUnitChunk = {
   excerpt: string;
   metadata: {
     profile: IngestionProfileName;
+    source_type?: string;
+    source_name?: string;
+    source_priority?: string;
     source_pdf: string;
     unit_type: string;
     unit_id: string;

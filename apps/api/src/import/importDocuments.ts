@@ -23,6 +23,11 @@ type ImportOptions = {
 };
 
 const SUPPORTED_EXTENSIONS = new Set([".md", ".txt"]);
+const LOCAL_DOCUMENT_SOURCE_METADATA = {
+  source_type: "local_document",
+  source_name: "Local document",
+  source_priority: "local"
+} as const;
 
 export async function importLocalDocuments(options: ImportOptions = {}): Promise<ImportDocumentsResponse> {
   const logger = options.logger;
@@ -86,6 +91,7 @@ export async function importLocalDocuments(options: ImportOptions = {}): Promise
           excerpt: chunk.excerpt,
           metadata: {
             ...chunk.metadata,
+            ...LOCAL_DOCUMENT_SOURCE_METADATA,
             sourceFilePath: sourceFile.relativePath,
             sourceFileName: sourceFile.fileName
           }

@@ -31,6 +31,7 @@ type SearchNavigationContext = {
 export function App() {
   const [view, setView] = useState<View>("search");
   const [query, setQuery] = useState("");
+  const [featuredResults, setFeaturedResults] = useState<SearchResult[]>([]);
   const [results, setResults] = useState<SearchResult[]>([]);
   const [resultCount, setResultCount] = useState(0);
   const [searchStatus, setSearchStatus] = useState<LoadStatus>("idle");
@@ -115,6 +116,7 @@ export function App() {
 
     if (!trimmedQuery) {
       setResults([]);
+      setFeaturedResults([]);
       setResultCount(0);
       setSearchStatus("idle");
       setSearchError("");
@@ -137,10 +139,12 @@ export function App() {
       }
 
       const data = searchResponseSchema.parse(await response.json());
+      setFeaturedResults(data.featuredResults);
       setResults(data.results);
       setResultCount(data.resultCount);
       setSearchStatus("success");
     } catch (error) {
+      setFeaturedResults([]);
       setResults([]);
       setResultCount(0);
       setSearchStatus("error");
@@ -297,6 +301,7 @@ export function App() {
         {view === "search" ? (
           <SearchView
             errorMessage={searchError}
+            featuredResults={featuredResults}
             handleSubmit={handleSubmit}
             query={query}
             resultCount={resultCount}
@@ -371,6 +376,7 @@ export function App() {
 
 type SearchViewProps = {
   errorMessage: string;
+  featuredResults: SearchResult[];
   handleSubmit: (event: FormEvent<HTMLFormElement>) => void;
   query: string;
   resultCount: number;
@@ -383,6 +389,7 @@ type SearchViewProps = {
 
 function SearchView({
   errorMessage,
+  featuredResults,
   handleSubmit,
   query,
   resultCount,
@@ -423,6 +430,7 @@ function SearchView({
 
       <SearchResults
         errorMessage={errorMessage}
+        featuredResults={featuredResults}
         query={query}
         resultCount={resultCount}
         results={results}
@@ -435,6 +443,7 @@ function SearchView({
 
 type SearchResultsProps = {
   errorMessage: string;
+  featuredResults: SearchResult[];
   query: string;
   resultCount: number;
   results: SearchResult[];
@@ -442,7 +451,15 @@ type SearchResultsProps = {
   onOpenChunk: (chunkId: string, searchContext: SearchNavigationContext) => void;
 };
 
-function SearchResults({ errorMessage, query, resultCount, results, status, onOpenChunk }: SearchResultsProps) {
+function SearchResults({
+  errorMessage,
+  featuredResults,
+  query,
+  resultCount,
+  results,
+  status,
+  onOpenChunk
+}: SearchResultsProps) {
   if (status === "idle") {
     return null;
   }
@@ -455,7 +472,7 @@ function SearchResults({ errorMessage, query, resultCount, results, status, onOp
     return <p className="notice-state notice-state-error">Could not search right now. {errorMessage}</p>;
   }
 
-  if (results.length === 0) {
+  if (featuredResults.length === 0 && results.length === 0) {
     return <p className="notice-state">No results found. Try a related word or phrase from the source document.</p>;
   }
 
@@ -468,51 +485,104 @@ function SearchResults({ errorMessage, query, resultCount, results, status, onOp
         <p>Hybrid ranking from imported source chunks</p>
       </div>
 
+      {featuredResults.length > 0 ? (
+        <section className="featured-results" aria-label="Official IA source results">
+          <div>
+            <p className="eyebrow">Official / IA Source</p>
+            <h2>Featured from tjc.org</h2>
+          </div>
+          <div className="result-list">
+            {featuredResults.map((result, index) => (
+              <SearchResultCard
+                key={`featured-${result.chunkId}`}
+                result={result}
+                resultCount={resultCount}
+                resultIndex={index}
+                query={query}
+                onOpenChunk={onOpenChunk}
+                featured
+              />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {featuredResults.length > 0 && results.length > 0 ? <h2 className="results-subheading">Other relevant results</h2> : null}
+
       <div className="result-list">
         {results.map((result, index) => (
-          <article className="result-card" key={result.chunkId}>
-            <div className="result-card-header">
-              <div>
-                <h3>{result.heading ?? result.topic ?? "Untitled section"}</h3>
-                <p className="source-line">
-                  {result.documentTitle}
-                  {formatMetadata([result.documentType, result.documentDate])}
-                </p>
-              </div>
-              <span className="rank">Score {formatRank(result.rank)}</span>
-            </div>
-
-            <HighlightedExcerpt text={result.excerpt} />
-
-            <div className="score-details" aria-label="Score details">
-              <span>{formatMatchSource(result.matchSource)}</span>
-              <span>Keyword {formatScore(result.keywordScore)}</span>
-              <span>Semantic {formatScore(result.semanticScore)}</span>
-            </div>
-            <p className="score-note">{result.scoreExplanation}</p>
-
-            <div className="result-meta">
-              <span>{result.sourceFileName}</span>
-              {result.matchedKeywords.length > 0 ? <span>Matched keywords: {result.matchedKeywords.join(", ")}</span> : null}
-            </div>
-
-            <button
-              className="context-button"
-              type="button"
-              onClick={() =>
-                onOpenChunk(result.chunkId, {
-                  query,
-                  rank: index + 1,
-                  limit: resultCount || results.length || 20
-                })
-              }
-            >
-              Open source context
-            </button>
-          </article>
+          <SearchResultCard
+            key={result.chunkId}
+            result={result}
+            resultCount={resultCount}
+            resultIndex={featuredResults.length + index}
+            query={query}
+            onOpenChunk={onOpenChunk}
+          />
         ))}
       </div>
     </section>
+  );
+}
+
+function SearchResultCard({
+  featured = false,
+  onOpenChunk,
+  query,
+  result,
+  resultCount,
+  resultIndex
+}: {
+  featured?: boolean;
+  onOpenChunk: (chunkId: string, searchContext: SearchNavigationContext) => void;
+  query: string;
+  result: SearchResult;
+  resultCount: number;
+  resultIndex: number;
+}) {
+  return (
+    <article className={featured ? "result-card featured-card" : "result-card"}>
+      <div className="result-card-header">
+        <div>
+          {featured ? <span className="source-badge">Official source</span> : null}
+          <h3>{result.heading ?? result.topic ?? "Untitled section"}</h3>
+          <p className="source-line">
+            {result.documentTitle}
+            {formatMetadata([result.documentType, result.documentDate])}
+          </p>
+        </div>
+        <span className="rank">Score {formatRank(result.rank)}</span>
+      </div>
+
+      <HighlightedExcerpt text={result.excerpt} />
+
+      <div className="score-details" aria-label="Score details">
+        <span>{formatMatchSource(result.matchSource)}</span>
+        <span>Keyword {formatScore(result.keywordScore)}</span>
+        <span>Semantic {formatScore(result.semanticScore)}</span>
+      </div>
+      <p className="score-note">{result.scoreExplanation}</p>
+
+      <div className="result-meta">
+        <span>{result.sourceName ?? result.sourceFileName}</span>
+        <span>{result.sourceFileName}</span>
+        {result.matchedKeywords.length > 0 ? <span>Matched keywords: {result.matchedKeywords.join(", ")}</span> : null}
+      </div>
+
+      <button
+        className="context-button"
+        type="button"
+        onClick={() =>
+          onOpenChunk(result.chunkId, {
+            query,
+            rank: resultIndex + 1,
+            limit: resultCount || 20
+          })
+        }
+      >
+        Open source context
+      </button>
+    </article>
   );
 }
 

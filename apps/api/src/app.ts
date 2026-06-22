@@ -32,6 +32,7 @@ import { getChunkDetail, getDocumentDetail, listDocuments, NotFoundError } from 
 import { reindexChunkEmbeddings } from "./embeddings/reindexEmbeddings.js";
 import { importLocalDocuments } from "./import/importDocuments.js";
 import { searchHybridDocuments } from "./search/keywordSearch.js";
+import { importTjcOrgArticles } from "./import/importTjcOrgArticles.js";
 
 const isDevelopment = process.env.NODE_ENV !== "production";
 
@@ -98,6 +99,11 @@ export function buildApp() {
 
   app.post("/admin/import-documents", async (): Promise<ImportDocumentsResponse> => {
     const response = await importLocalDocuments({ logger: app.log });
+    return importDocumentsResponseSchema.parse(response);
+  });
+
+  app.post("/admin/import-tjc-org", async (): Promise<ImportDocumentsResponse> => {
+    const response = await importTjcOrgArticles({ logger: app.log });
     return importDocumentsResponseSchema.parse(response);
   });
 
