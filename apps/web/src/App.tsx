@@ -1,16 +1,11 @@
 import { FormEvent, useEffect, useState } from "react";
 import {
   chunkDetailResponseSchema,
-  databaseOverviewResponseSchema,
-  databaseTableResponseSchema,
   documentDetailResponseSchema,
   documentsListResponseSchema,
   searchResponseSchema,
   type ChunkContext,
   type ChunkDetailResponse,
-  type DatabaseOverviewResponse,
-  type DatabaseTableName,
-  type DatabaseTableResponse,
   type DocumentDetailResponse,
   type DocumentSummary,
   type SearchResult
@@ -18,9 +13,8 @@ import {
 
 const examples = ["foot washing", "baptism", "Lord's supper", "John 13", "Acts 2:38"];
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:3001";
-const showDatabaseViewer = import.meta.env.DEV;
 
-type View = "search" | "documents" | "document-detail" | "chunk-detail" | "database";
+type View = "search" | "documents" | "document-detail" | "chunk-detail";
 type LoadStatus = "idle" | "loading" | "success" | "error";
 type SearchNavigationContext = {
   query: string;
@@ -50,12 +44,6 @@ export function App() {
   const [chunkError, setChunkError] = useState("");
   const [chunkBackView, setChunkBackView] = useState<View>("search");
 
-  const [databaseOverview, setDatabaseOverview] = useState<DatabaseOverviewResponse | null>(null);
-  const [databaseTable, setDatabaseTable] = useState<DatabaseTableResponse | null>(null);
-  const [selectedDatabaseTable, setSelectedDatabaseTable] = useState<DatabaseTableName>("documents");
-  const [databaseStatus, setDatabaseStatus] = useState<LoadStatus>("idle");
-  const [databaseError, setDatabaseError] = useState("");
-
   useEffect(() => {
     void loadViewFromLocation({ replaceHistory: true });
 
@@ -72,12 +60,6 @@ export function App() {
       void loadDocuments();
     }
   }, [documentsStatus, view]);
-
-  useEffect(() => {
-    if (showDatabaseViewer && view === "database" && databaseStatus === "idle") {
-      void loadDatabaseTable(selectedDatabaseTable, 0);
-    }
-  }, [databaseStatus, selectedDatabaseTable, view]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -232,35 +214,6 @@ export function App() {
     }
   }
 
-  async function loadDatabaseTable(table: DatabaseTableName, offset: number) {
-    setDatabaseStatus("loading");
-    setDatabaseError("");
-    setSelectedDatabaseTable(table);
-
-    try {
-      const [overviewResponse, tableResponse] = await Promise.all([
-        fetch(new URL("/admin/database", apiBaseUrl)),
-        fetch(new URL(`/admin/database/${table}?limit=50&offset=${offset}`, apiBaseUrl))
-      ]);
-
-      if (!overviewResponse.ok) {
-        throw new Error(`Database overview failed with status ${overviewResponse.status}`);
-      }
-
-      if (!tableResponse.ok) {
-        throw new Error(`Database table failed with status ${tableResponse.status}`);
-      }
-
-      setDatabaseOverview(databaseOverviewResponseSchema.parse(await overviewResponse.json()));
-      setDatabaseTable(databaseTableResponseSchema.parse(await tableResponse.json()));
-      setDatabaseStatus("success");
-    } catch (error) {
-      setDatabaseTable(null);
-      setDatabaseStatus("error");
-      setDatabaseError(error instanceof Error ? error.message : "Could not load database");
-    }
-  }
-
   return (
     <main className="app-shell">
       <section className="content-panel" aria-labelledby="page-title">
@@ -290,11 +243,6 @@ export function App() {
             >
               Documents
             </button>
-            {showDatabaseViewer ? (
-              <button className={view === "database" ? "active" : ""} type="button" onClick={() => setView("database")}>
-                Database
-              </button>
-            ) : null}
           </nav>
         </header>
 
@@ -359,16 +307,6 @@ export function App() {
           />
         ) : null}
 
-        {showDatabaseViewer && view === "database" ? (
-          <DatabaseView
-            errorMessage={databaseError}
-            overview={databaseOverview}
-            selectedTable={selectedDatabaseTable}
-            status={databaseStatus}
-            table={databaseTable}
-            onLoadTable={(table, offset) => void loadDatabaseTable(table, offset)}
-          />
-        ) : null}
       </section>
     </main>
   );
@@ -873,110 +811,6 @@ function ChunkTags({ chunk }: { chunk: Pick<ChunkContext, "bibleReferences" | "k
   );
 }
 
-type DatabaseViewProps = {
-  errorMessage: string;
-  overview: DatabaseOverviewResponse | null;
-  selectedTable: DatabaseTableName;
-  status: LoadStatus;
-  table: DatabaseTableResponse | null;
-  onLoadTable: (table: DatabaseTableName, offset: number) => void;
-};
-
-function DatabaseView({ errorMessage, overview, selectedTable, status, table, onLoadTable }: DatabaseViewProps) {
-  const canPageBack = Boolean(table && table.offset > 0);
-  const canPageForward = Boolean(table && table.offset + table.limit < table.totalRows);
-  const tableNames: DatabaseTableName[] = ["documents", "chunks"];
-
-  return (
-    <section className="stacked-view" aria-label="Database viewer">
-      <div className="view-heading">
-        <div>
-          <h2>Database</h2>
-          <p>Read-only view of imported source tables.</p>
-        </div>
-        <button className="secondary-button" type="button" onClick={() => onLoadTable(selectedTable, table?.offset ?? 0)}>
-          Refresh
-        </button>
-      </div>
-
-      <div className="database-table-tabs" aria-label="Database tables">
-        {tableNames.map((tableName) => {
-          const summary = overview?.tables.find((item) => item.name === tableName);
-
-          return (
-            <button
-              className={selectedTable === tableName ? "active" : ""}
-              key={tableName}
-              type="button"
-              onClick={() => onLoadTable(tableName, 0)}
-            >
-              <span>{tableName}</span>
-              <small>{summary ? `${summary.rowCount} rows` : "Table"}</small>
-            </button>
-          );
-        })}
-      </div>
-
-      {status === "loading" ? <p className="notice-state">Loading database rows...</p> : null}
-      {status === "error" ? <p className="notice-state notice-state-error">Could not load database. {errorMessage}</p> : null}
-
-      {table ? (
-        <>
-          <div className="database-toolbar">
-            <p>
-              Showing {table.totalRows === 0 ? 0 : table.offset + 1}-{Math.min(table.offset + table.limit, table.totalRows)} of{" "}
-              {table.totalRows}
-            </p>
-            <div>
-              <button
-                className="text-button"
-                disabled={!canPageBack}
-                type="button"
-                onClick={() => onLoadTable(table.table, Math.max(0, table.offset - table.limit))}
-              >
-                Previous
-              </button>
-              <button
-                className="text-button"
-                disabled={!canPageForward}
-                type="button"
-                onClick={() => onLoadTable(table.table, table.offset + table.limit)}
-              >
-                Next
-              </button>
-            </div>
-          </div>
-
-          <div className="database-table-wrap">
-            <table className="database-table">
-              <thead>
-                <tr>
-                  {table.columns.map((column) => (
-                    <th key={column} scope="col">
-                      {column}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {table.rows.map((row, rowIndex) => (
-                  <tr key={`${table.table}-${table.offset + rowIndex}`}>
-                    {table.columns.map((column) => (
-                      <td key={column}>{formatDatabaseValue(row[column])}</td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {table.rows.length === 0 ? <p className="notice-state">This table has no rows yet.</p> : null}
-        </>
-      ) : null}
-    </section>
-  );
-}
-
 function HighlightedExcerpt({ text }: { text: string }) {
   const parts = text.split(/(\[\[|\]\])/);
   let highlighted = false;
@@ -1002,26 +836,6 @@ function HighlightedExcerpt({ text }: { text: string }) {
       })}
     </p>
   );
-}
-
-function formatDatabaseValue(value: unknown) {
-  if (value === null || value === undefined) {
-    return <span className="muted-cell">null</span>;
-  }
-
-  if (typeof value === "boolean") {
-    return value ? "true" : "false";
-  }
-
-  if (typeof value === "string") {
-    return value.length > 240 ? `${value.slice(0, 240)}...` : value;
-  }
-
-  if (typeof value === "number") {
-    return value;
-  }
-
-  return JSON.stringify(value);
 }
 
 function buildChunkPath(chunkId: string, searchContext?: SearchNavigationContext) {

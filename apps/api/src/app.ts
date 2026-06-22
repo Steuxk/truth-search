@@ -4,9 +4,6 @@ import { ZodError } from "zod";
 import {
   chunkDetailResponseSchema,
   chunkDetailQuerySchema,
-  databaseOverviewResponseSchema,
-  databaseTableQuerySchema,
-  databaseTableResponseSchema,
   documentDetailResponseSchema,
   documentsListResponseSchema,
   healthResponseSchema,
@@ -17,8 +14,6 @@ import {
   searchResponseSchema,
   uuidRouteParamSchema,
   type ChunkDetailResponse,
-  type DatabaseOverviewResponse,
-  type DatabaseTableResponse,
   type DocumentDetailResponse,
   type DocumentsListResponse,
   type HealthResponse,
@@ -27,14 +22,11 @@ import {
   type SearchResponse
 } from "@truth-search/shared";
 import { checkDatabaseConnection, closeDatabaseConnection } from "./db/client.js";
-import { getDatabaseOverview, getDatabaseTableRows } from "./admin/readDatabase.js";
 import { getChunkDetail, getDocumentDetail, listDocuments, NotFoundError } from "./documents/readDocuments.js";
 import { reindexChunkEmbeddings } from "./embeddings/reindexEmbeddings.js";
 import { importLocalDocuments } from "./import/importDocuments.js";
 import { searchHybridDocuments } from "./search/keywordSearch.js";
 import { importTjcOrgArticles } from "./import/importTjcOrgArticles.js";
-
-const isDevelopment = process.env.NODE_ENV !== "production";
 
 export function buildApp() {
   const app = Fastify({
@@ -112,22 +104,6 @@ export function buildApp() {
     const response = await reindexChunkEmbeddings(body);
     return reindexEmbeddingsResponseSchema.parse(response);
   });
-
-  if (isDevelopment) {
-    app.get("/admin/database", async (): Promise<DatabaseOverviewResponse> => {
-      const response = await getDatabaseOverview();
-      return databaseOverviewResponseSchema.parse(response);
-    });
-
-    app.get("/admin/database/:table", async (request): Promise<DatabaseTableResponse> => {
-      const query = databaseTableQuerySchema.parse({
-        ...(request.params as Record<string, unknown>),
-        ...(request.query as Record<string, unknown>)
-      });
-      const response = await getDatabaseTableRows(query);
-      return databaseTableResponseSchema.parse(response);
-    });
-  }
 
   app.get("/search", async (request): Promise<SearchResponse> => {
     const query = searchQuerySchema.parse(request.query);
