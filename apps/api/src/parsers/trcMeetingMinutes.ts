@@ -93,7 +93,7 @@ type ProposalBoundary = {
   page: number;
   proposal_id: string | null;
   proposal_title: string | null;
-  kind: "proposal" | "lettered_issue" | "numbered_issue" | "discussion_items";
+  kind: "proposal" | "lettered_issue" | "numbered_issue" | "roman_issue" | "discussion_items";
 };
 
 type SectionBoundary = {
@@ -114,8 +114,9 @@ const MEETING_TITLE_PATTERNS = [
 
 const TR_PROPOSAL_PATTERN = /^(?:PROPOSAL|PROPOSRL)\s+(TR\s*\d{3})\s*:?\s*(.*)$/i;
 const NUMBERED_PROPOSAL_PATTERN = /^(?:\d+\.\s*)?Proposal\s*#\s*(\d+)\s*:?\s*(.*)$/i;
-const ISSUE_PATTERN = /^(\d+)\.\s+(.+)$/;
+const ISSUE_PATTERN = /^(\d+(?:-\d+)?)\.?\s+(.+)$/;
 const LETTERED_ISSUE_PATTERN = /^([A-Z])\.\s+(.+)$/;
+const ROMAN_ISSUE_PATTERN = /^(I|II|III|IV|V|VI|VII|VIII|IX|X)\.\s+(.+)$/;
 const ITEMS_OF_DISCUSSION_PATTERN = /^Items of Discussion\s*:/i;
 const SECTION_MARKER_PATTERN =
   /^(Discussion and Resolution|Items of Discussion|Resolution|Resolutions|Resolved|Conclusion|Suggestion|Discussion|SPECIAL ISSUE)\s*:/i;
@@ -327,7 +328,7 @@ function findProposalBoundaries(meetingLines: SourceLine[]) {
   for (let index = 0; index < meetingLines.length; index += 1) {
     const line = meetingLines[index];
 
-    if (!line || index < 8 || !isLikelyLetteredIssueBoundary(line)) {
+    if (!line || index < 8 || !isLikelyRomanIssueBoundary(line)) {
       continue;
     }
 
@@ -335,8 +336,8 @@ function findProposalBoundaries(meetingLines: SourceLine[]) {
       lineIndex: index,
       page: line.page,
       proposal_id: null,
-      proposal_title: collectProposalTitle(meetingLines, index, stripLetteredIssueMarker(line.text)),
-      kind: "lettered_issue"
+      proposal_title: collectProposalTitle(meetingLines, index, stripRomanIssueMarker(line.text)),
+      kind: "roman_issue"
     });
   }
 
@@ -357,6 +358,26 @@ function findProposalBoundaries(meetingLines: SourceLine[]) {
       proposal_id: null,
       proposal_title: collectProposalTitle(meetingLines, index, stripIssueMarker(line.text)),
       kind: "numbered_issue"
+    });
+  }
+
+  if (boundaries.length > 0) {
+    return boundaries;
+  }
+
+  for (let index = 0; index < meetingLines.length; index += 1) {
+    const line = meetingLines[index];
+
+    if (!line || index < 8 || !isLikelyLetteredIssueBoundary(line)) {
+      continue;
+    }
+
+    boundaries.push({
+      lineIndex: index,
+      page: line.page,
+      proposal_id: null,
+      proposal_title: collectProposalTitle(meetingLines, index, stripLetteredIssueMarker(line.text)),
+      kind: "lettered_issue"
     });
   }
 
@@ -409,6 +430,10 @@ function parseProposalMarker(line: SourceLine) {
 function collectProposalTitle(lines: SourceLine[], startIndex: number, firstLineTitle: string | null) {
   const titleParts = firstLineTitle ? [firstLineTitle] : [];
 
+  if (firstLineTitle && isLikelyRomanIssueBoundary(lines[startIndex])) {
+    return firstLineTitle;
+  }
+
   if (firstLineTitle && isMostlyUppercase(firstLineTitle)) {
     return firstLineTitle;
   }
@@ -422,6 +447,7 @@ function collectProposalTitle(lines: SourceLine[], startIndex: number, firstLine
       parseSectionMarker(line.text) ||
       isProposalBoundary(line) ||
       isLikelyIssueBoundary(line) ||
+      isLikelyRomanIssueBoundary(line) ||
       isLikelyLetteredIssueBoundary(line)
     ) {
       break;
@@ -434,7 +460,7 @@ function collectProposalTitle(lines: SourceLine[], startIndex: number, firstLine
     titleParts.push(line.text);
   }
 
-  const title = titleParts.join(" ").replace(/\s+/g, " ").trim();
+  const title = normalizeTitle(titleParts.join(" "));
   return title || null;
 }
 
@@ -674,7 +700,12 @@ function hasSectionMarkerBeforeNextNumberedIssue(lines: SourceLine[], startIndex
       return false;
     }
 
-    if (isProposalBoundary(line) || isLikelyLetteredIssueBoundary(line) || MEETING_TITLE_PATTERNS.some((pattern) => pattern.test(line.text))) {
+    if (
+      isProposalBoundary(line) ||
+      isLikelyRomanIssueBoundary(line) ||
+      isLikelyLetteredIssueBoundary(line) ||
+      MEETING_TITLE_PATTERNS.some((pattern) => pattern.test(line.text))
+    ) {
       return false;
     }
   }
@@ -697,17 +728,49 @@ function isLikelyLetteredIssueBoundary(line: SourceLine) {
   return title.length >= 12 && title.length <= 260;
 }
 
+function isLikelyRomanIssueBoundary(line: SourceLine) {
+  if (isStructuralLine(line.text) || isFooterLine(line.text)) {
+    return false;
+  }
+
+  const match = line.text.match(ROMAN_ISSUE_PATTERN);
+
+  if (!match?.[2]) {
+    return false;
+  }
+
+  const title = match[2].trim();
+
+  if (isLikelyServiceProgramLine(title)) {
+    return false;
+  }
+
+  return title.length >= 12 && title.length <= 260;
+}
+
 function isMostlyUppercase(text: string) {
   const letters = text.replace(/[^A-Za-z]/g, "");
   return letters.length > 0 && [...letters].filter((letter) => letter === letter.toUpperCase()).length / letters.length > 0.75;
 }
 
 function stripIssueMarker(text: string) {
-  return text.replace(/^\d+\.\s+/, "").trim();
+  return text.replace(/^\d+(?:-\d+)?\.?\s+/, "").trim();
 }
 
 function stripLetteredIssueMarker(text: string) {
   return text.replace(/^[A-Z]\.\s+/, "").trim();
+}
+
+function stripRomanIssueMarker(text: string) {
+  return text.replace(/^(?:I|II|III|IV|V|VI|VII|VIII|IX|X)\.\s+/, "").trim();
+}
+
+function normalizeTitle(text: string) {
+  return text.replace(/-\s+/g, "-").replace(/\s+/g, " ").trim();
+}
+
+function isLikelyServiceProgramLine(text: string) {
+  return /^(?:service begins|hymn|hymn singing|sing hymn|prayer|sermon|service ends|service concluded|amen\b)/i.test(text);
 }
 
 function isStructuralLine(text: string) {

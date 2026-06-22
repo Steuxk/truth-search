@@ -4,9 +4,9 @@
   "extractedTextPath": "data/processed/cleaned/1988-2025-USGA-TRC-Meeting-Minutes-English.cleaned.txt",
   "stats": {
     "meetingsDetected": 26,
-    "proposalsDetected": 153,
-    "resolutionsDetected": 132,
-    "chunksGenerated": 168
+    "proposalsDetected": 136,
+    "resolutionsDetected": 128,
+    "chunksGenerated": 136
   },
   "meetings": [
     {
@@ -62,7 +62,7 @@
           "proposalIndex": 4,
           "proposalLocalIndex": 4,
           "proposal_id": "TR005",
-          "proposal_title": "Can the marriage ceremony between a Church Member and a non- TJC Christian be held in the chapel of the True Jesus Church.",
+          "proposal_title": "Can the marriage ceremony between a Church Member and a non-TJC Christian be held in the chapel of the True Jesus Church.",
           "pageStart": 9,
           "pageEnd": 9,
           "sectionCount": 2,
@@ -240,7 +240,7 @@
       "meeting_location": "Dallas church",
       "pageStart": 22,
       "pageEnd": 25,
-      "proposalCount": 25,
+      "proposalCount": 6,
       "proposals": [
         {
           "proposalIndex": 18,
@@ -256,9 +256,9 @@
           "proposalIndex": 19,
           "proposalLocalIndex": 1,
           "proposal_id": null,
-          "proposal_title": "Fasting means to abstain from food and drink. Fasting can be one meal, two meals or an all day event, or for a specified number of days. In principle, one must abstain from food and drink during the period of fasting and prayer (Jon. 3:5-7). For example: If you fast in the morning you should skip breakfast until your next meal. If you intend to fast for two meals, you should not eat breakfast and lunch nor drink water. However, if you want",
+          "proposal_title": "The issue of divorce and remarriage",
           "pageStart": 22,
-          "pageEnd": 22,
+          "pageEnd": 23,
           "sectionCount": 1,
           "chunkCount": 1
         },
@@ -266,9 +266,9 @@
           "proposalIndex": 20,
           "proposalLocalIndex": 2,
           "proposal_id": null,
-          "proposal_title": "You may not choose to fast if you have a health problem or due to special circumstances. But you can certainly join in the prayer.",
-          "pageStart": 22,
-          "pageEnd": 22,
+          "proposal_title": "Dealing with the problems of sex before marriage (fornication)",
+          "pageStart": 23,
+          "pageEnd": 24,
           "sectionCount": 1,
           "chunkCount": 1
         },
@@ -276,155 +276,15 @@
           "proposalIndex": 21,
           "proposalLocalIndex": 3,
           "proposal_id": null,
-          "proposal_title": "Fasting is a personal commitment to God, a time of devotion and supplication for God mercy and grace, privately. (Mt. 6:16-18) II. The issue of divorce and remarriage",
-          "pageStart": 22,
-          "pageEnd": 22,
+          "proposal_title": "Dealing with the problems of a believer who is homosexual",
+          "pageStart": 24,
+          "pageEnd": 24,
           "sectionCount": 1,
           "chunkCount": 1
         },
         {
           "proposalIndex": 22,
           "proposalLocalIndex": 4,
-          "proposal_id": null,
-          "proposal_title": "The principle of marriage: Believers must respect and honor their marriage. What God has joined together, let not man separate (Mk. 10:7-9). Husband and wife should live joyfully; husband must love his wife, and wife must submit to her husband (Ecc. 9:9; Eph. 5:22-23, 33). A wife must observe her chaste conduct and be submissive; in the same manner, the husband must live with his wife with understanding, giving honor to",
-          "pageStart": 22,
-          "pageEnd": 22,
-          "sectionCount": 1,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 23,
-          "proposalLocalIndex": 5,
-          "proposal_id": null,
-          "proposal_title": "Husband and wife must be faithful to each other till the end. If they encounter marital problems, they should resort to prayer faithfully seeking God help; meanwhile examining themselves. They should also seek counseling from church ministers, if necessary. Neither of them should initiate separation or divorce proceedings.",
-          "pageStart": 22,
-          "pageEnd": 22,
-          "sectionCount": 1,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 24,
-          "proposalLocalIndex": 6,
-          "proposal_id": null,
-          "proposal_title": "The two conditions permitting divorce are:",
-          "pageStart": 22,
-          "pageEnd": 22,
-          "sectionCount": 1,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 25,
-          "proposalLocalIndex": 7,
-          "proposal_id": null,
-          "proposal_title": "Can a divorcee remarry?",
-          "pageStart": 23,
-          "pageEnd": 23,
-          "sectionCount": 1,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 26,
-          "proposalLocalIndex": 8,
-          "proposal_id": null,
-          "proposal_title": "With the exception of condition II.D, a believing spouse who remarries commits adultery; s(he) who marries the divorcee also commits adultery (Mt. 5:32; 19:9; Mk. 10:7-9).",
-          "pageStart": 23,
-          "pageEnd": 23,
-          "sectionCount": 1,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 27,
-          "proposalLocalIndex": 9,
-          "proposal_id": null,
-          "proposal_title": "The wedding of believers under Condition D is inappropriate to take place in the chapel. However, they may request the church to hold a special service in their homes.",
-          "pageStart": 23,
-          "pageEnd": 23,
-          "sectionCount": 1,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 28,
-          "proposalLocalIndex": 10,
-          "proposal_id": null,
-          "proposal_title": "Believers who are permitted to remarry under Condition II.D, will not be ordained as ministers. For other positions, such as, as board members, sermon leaders, religious teachers, fellowship coordinators, and the like, the church committee may carefully evaluate and consider their qualifications if they have acquired the level of virtues and spirituality.",
-          "pageStart": 23,
-          "pageEnd": 23,
-          "sectionCount": 1,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 29,
-          "proposalLocalIndex": 11,
-          "proposal_id": null,
-          "proposal_title": "The teachings of the Bible:",
-          "pageStart": 23,
-          "pageEnd": 23,
-          "sectionCount": 1,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 30,
-          "proposalLocalIndex": 12,
-          "proposal_id": null,
-          "proposal_title": "Guiding principles: If an act of fornication has taken place, the church should render appropriate counseling to the couple, exhort them to repent and marry each other. The couple are forbidden to hold their wedding in the chapel.",
-          "pageStart": 23,
-          "pageEnd": 23,
-          "sectionCount": 1,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 31,
-          "proposalLocalIndex": 13,
-          "proposal_id": null,
-          "proposal_title": "Sex before engagement:",
-          "pageStart": 23,
-          "pageEnd": 24,
-          "sectionCount": 1,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 32,
-          "proposalLocalIndex": 14,
-          "proposal_id": null,
-          "proposal_title": "Sex after engagement:",
-          "pageStart": 24,
-          "pageEnd": 24,
-          "sectionCount": 1,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 33,
-          "proposalLocalIndex": 15,
-          "proposal_id": null,
-          "proposal_title": "If a believer commits an act of homosexuality, according to Romans 1:26-27 and Leviticus 18:22; 20:13, the church should excommunicate the offender.",
-          "pageStart": 24,
-          "pageEnd": 24,
-          "sectionCount": 1,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 34,
-          "proposalLocalIndex": 16,
-          "proposal_id": null,
-          "proposal_title": "If the offender commits the act out of ignorance, the church will counsel the offender. If the offender continues to sin, the offender will be excommunicated.",
-          "pageStart": 24,
-          "pageEnd": 24,
-          "sectionCount": 1,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 35,
-          "proposalLocalIndex": 17,
-          "proposal_id": null,
-          "proposal_title": "If the problem is purely psychological without sexual activity, s(he) should be counseled.",
-          "pageStart": 24,
-          "pageEnd": 24,
-          "sectionCount": 1,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 36,
-          "proposalLocalIndex": 18,
           "proposal_id": null,
           "proposal_title": "Principles in dealing with church funds",
           "pageStart": 24,
@@ -433,61 +293,11 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 37,
-          "proposalLocalIndex": 19,
+          "proposalIndex": 23,
+          "proposalLocalIndex": 5,
           "proposal_id": null,
-          "proposal_title": "A church is a non-profit organization. Therefore, any investment for the purpose of gains and profits is against church standing.",
+          "proposal_title": "Dealing with believers who become members of other denominations",
           "pageStart": 24,
-          "pageEnd": 24,
-          "sectionCount": 1,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 38,
-          "proposalLocalIndex": 20,
-          "proposal_id": null,
-          "proposal_title": "The collections of the General Assembly are derived from the donations of the churches. The funds are utilized for ministerial and other sacred works. Any surplus should be put into use for helping underdeveloped churches, church construction, hiring permanent staff, or assisting new developing areas.",
-          "pageStart": 24,
-          "pageEnd": 24,
-          "sectionCount": 1,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 39,
-          "proposalLocalIndex": 21,
-          "proposal_id": null,
-          "proposal_title": "Any investments do involve risks. But church funds should be kept in safe custody of institutions that do not involve high risks.",
-          "pageStart": 24,
-          "pageEnd": 24,
-          "sectionCount": 1,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 40,
-          "proposalLocalIndex": 22,
-          "proposal_id": null,
-          "proposal_title": "Church growth is dependent upon the power of God (Ac. 3:6). As the temple of God is called a house of prayer, church growth, therefore, should not be prone to profit and gain (Mt. 21:12-13).",
-          "pageStart": 24,
-          "pageEnd": 24,
-          "sectionCount": 1,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 41,
-          "proposalLocalIndex": 23,
-          "proposal_id": null,
-          "proposal_title": "Past history of mismanagement of funds in similar situations should be a lesson to us. VI. Dealing with believers who become members of other denominations A. Principles: A believer shall be excommunicated if (s)he intentionally shows resistance against the general situation, rebels against the church, creates chaos and becomes a member of",
-          "pageStart": 24,
-          "pageEnd": 25,
-          "sectionCount": 1,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 42,
-          "proposalLocalIndex": 24,
-          "proposal_id": null,
-          "proposal_title": "Handling methods:",
-          "pageStart": 25,
           "pageEnd": 25,
           "sectionCount": 1,
           "chunkCount": 1
@@ -504,7 +314,7 @@
       "proposalCount": 1,
       "proposals": [
         {
-          "proposalIndex": 43,
+          "proposalIndex": 24,
           "proposalLocalIndex": 0,
           "proposal_id": null,
           "proposal_title": "1. Definitions of “Adultery” and Fornication”",
@@ -522,153 +332,63 @@
       "meeting_location": "Elizabeth Church",
       "pageStart": 29,
       "pageEnd": 31,
-      "proposalCount": 15,
+      "proposalCount": 6,
       "proposals": [
         {
-          "proposalIndex": 44,
+          "proposalIndex": 25,
           "proposalLocalIndex": 0,
           "proposal_id": null,
-          "proposal_title": "The principle of marriage: Believers must respect and honor their marriage. What God has joined together, let not man separate (Mk. 10:7-9). Husband and wife should live joyfully; husband must love his wife, and wife must submit to her husband (Ecc. 9:9; Eph. 5:22-23, 33). A wife must observe her chaste conduct and be submissive; in the same manner, the husband must live with his wife with understanding, giving honor to her (1",
-          "pageStart": 29,
-          "pageEnd": 29,
-          "sectionCount": 1,
+          "proposal_title": "Study the impact of ecumenical movement to our church and develop a strategy of awareness and defense (23rd NCC proposal).",
+          "pageStart": 30,
+          "pageEnd": 30,
+          "sectionCount": 2,
           "chunkCount": 1
         },
         {
-          "proposalIndex": 45,
+          "proposalIndex": 26,
           "proposalLocalIndex": 1,
           "proposal_id": null,
-          "proposal_title": "Husband and wife must be faithful to each other till the end. If they encounter marital problems, they should resort to prayer faithfully seeking God help; meanwhile examining themselves. They should also seek counseling from church ministers, if necessary. Neither of them should initiate separation or divorce proceedings.",
-          "pageStart": 29,
-          "pageEnd": 29,
-          "sectionCount": 1,
+          "proposal_title": "The issue of whether believers may hold memorial services on the Sabbath.",
+          "pageStart": 30,
+          "pageEnd": 30,
+          "sectionCount": 2,
           "chunkCount": 1
         },
         {
-          "proposalIndex": 46,
+          "proposalIndex": 27,
           "proposalLocalIndex": 2,
           "proposal_id": null,
-          "proposal_title": "The two conditions permitting divorce are:",
-          "pageStart": 29,
-          "pageEnd": 29,
-          "sectionCount": 1,
+          "proposal_title": "Proposal to include the phrase “justification by faith” in our basic beliefs.",
+          "pageStart": 31,
+          "pageEnd": 31,
+          "sectionCount": 2,
           "chunkCount": 1
         },
         {
-          "proposalIndex": 47,
+          "proposalIndex": 28,
           "proposalLocalIndex": 3,
           "proposal_id": null,
-          "proposal_title": "Can a divorcee remarry?",
-          "pageStart": 29,
-          "pageEnd": 29,
-          "sectionCount": 1,
+          "proposal_title": "Proposal to include the complete explanation of the doctrine of the “one true God” into the first article of our basic beliefs.",
+          "pageStart": 31,
+          "pageEnd": 31,
+          "sectionCount": 2,
           "chunkCount": 1
         },
         {
-          "proposalIndex": 48,
+          "proposalIndex": 29,
           "proposalLocalIndex": 4,
           "proposal_id": null,
-          "proposal_title": "With the exception of condition II.D, a believing spouse who remarries commits adultery; s(he) who marries the divorcee also commits adultery (Mt. 5:32; 19:9; Mk. 10:7-9).",
-          "pageStart": 29,
-          "pageEnd": 29,
-          "sectionCount": 1,
+          "proposal_title": "Based on the biblical teachings and spiritual principles, review the special services and programs relating to any holidays and special days held by a church, for instance: New Year’s Day, Chinese Lunar New Year, Elder’s Day, Mother’s Day, Father’s Day, Birthday, etc. In addition, provide a guideline and include it in the Member’s Guide.",
+          "pageStart": 31,
+          "pageEnd": 31,
+          "sectionCount": 2,
           "chunkCount": 1
         },
         {
-          "proposalIndex": 49,
+          "proposalIndex": 30,
           "proposalLocalIndex": 5,
           "proposal_id": null,
-          "proposal_title": "The wedding of believers under Condition D is inappropriate to take place in the chapel. However, they may request the church to hold a special service in their homes.",
-          "pageStart": 29,
-          "pageEnd": 29,
-          "sectionCount": 1,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 50,
-          "proposalLocalIndex": 6,
-          "proposal_id": null,
-          "proposal_title": "Believers who are permitted to remarry under Condition II.D, will not be ordained as ministers. For other positions, such as, as board members, sermon leaders, religious teachers, fellowship coordinators, and the like, the church committee may carefully evaluate and consider their qualifications if they have acquired the level of virtues and spirituality.",
-          "pageStart": 29,
-          "pageEnd": 30,
-          "sectionCount": 2,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 51,
-          "proposalLocalIndex": 7,
-          "proposal_id": null,
-          "proposal_title": "The basis of the unity of the church is to become one in the Truth: There is only one body of Christ (church) and one Holy Spirit. God is one: one Lord, one faith, one baptism (Eph 4:3~6, 13; 1 Cor 12:4~12).",
-          "pageStart": 30,
-          "pageEnd": 30,
-          "sectionCount": 1,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 52,
-          "proposalLocalIndex": 8,
-          "proposal_id": null,
-          "proposal_title": "Our attitude toward ecumenical movement:",
-          "pageStart": 30,
-          "pageEnd": 30,
-          "sectionCount": 2,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 53,
-          "proposalLocalIndex": 9,
-          "proposal_id": null,
-          "proposal_title": "Therefore, the commemoration of memorial services is to be avoided on the Sabbath. If it is inevitable that the memorial service must be held on a Sabbath, it should be held after all the church activities are completed.",
-          "pageStart": 30,
-          "pageEnd": 31,
-          "sectionCount": 3,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 54,
-          "proposalLocalIndex": 10,
-          "proposal_id": null,
-          "proposal_title": "Suggestion to include the following explanation of the Holy Spirit under the 5th article: “To believe that the Holy Spirit is the Spirit of the Lord Jesus Christ, the one true God. Receiving the Holy Spirit is a guarantee of the heavenly inheritance evidenced by speaking in tongues.”",
-          "pageStart": 31,
-          "pageEnd": 31,
-          "sectionCount": 1,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 55,
-          "proposalLocalIndex": 11,
-          "proposal_id": null,
-          "proposal_title": "The above suggestion should be sent to International Assembly for study and approval.",
-          "pageStart": 31,
-          "pageEnd": 31,
-          "sectionCount": 2,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 56,
-          "proposalLocalIndex": 12,
-          "proposal_id": null,
-          "proposal_title": "In principle, the church does not encourage the engagement of special programs on special holidays. Should there be a need to hold such special events, care should be taken to observe the following few principles:",
-          "pageStart": 31,
-          "pageEnd": 31,
-          "sectionCount": 1,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 57,
-          "proposalLocalIndex": 13,
-          "proposal_id": null,
-          "proposal_title": "Attitude toward birthdays: One should have a heart of thanksgiving and remember the grace of the Lord on his/her birthdays. The church does not encourage members to hold birthday celebrations either for themselves or for others in the church premise, or in open public (Jn 5:44; 1 Cor 10:31; Mt 14:6~12).",
-          "pageStart": 31,
-          "pageEnd": 31,
-          "sectionCount": 1,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 58,
-          "proposalLocalIndex": 14,
-          "proposal_id": null,
-          "proposal_title": "In the next revision of the Member’s Guide, resolutions A and B will be incorporated into the 4th article of chapter 12, and the 5th article of chapter 13 will be revised according to resolution C.",
+          "proposal_title": "Issue of the permissibility of allowing a truth-seeker to join in the church choir and to engage in choir presentation in praise of God during evangelical services.",
           "pageStart": 31,
           "pageEnd": 31,
           "sectionCount": 2,
@@ -686,7 +406,7 @@
       "proposalCount": 9,
       "proposals": [
         {
-          "proposalIndex": 59,
+          "proposalIndex": 31,
           "proposalLocalIndex": 0,
           "proposal_id": null,
           "proposal_title": "The permissibility of a truth-seeker joining the church choir and/or participating in a formal choir presentation during evangelical services. (Unresolved Issue from previous TRC meeting.)",
@@ -696,7 +416,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 60,
+          "proposalIndex": 32,
           "proposalLocalIndex": 1,
           "proposal_id": null,
           "proposal_title": "Study the differences between the IA and the USGA English versions of the Basic Beliefs, and suggest to the IA to adopt the version closest to the meanings of the original Chinese text, for worldwide use. (24th NCC proposal)",
@@ -706,17 +426,17 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 61,
+          "proposalIndex": 33,
           "proposalLocalIndex": 2,
           "proposal_id": null,
-          "proposal_title": "Age requirement of sixty years for a widow to become a deaconess. (Local church By- laws, Chapter 2, Article 25, Section 2b) (24th NCC)",
+          "proposal_title": "Age requirement of sixty years for a widow to become a deaconess. (Local church By-laws, Chapter 2, Article 25, Section 2b) (24th NCC)",
           "pageStart": 33,
           "pageEnd": 34,
           "sectionCount": 2,
           "chunkCount": 1
         },
         {
-          "proposalIndex": 62,
+          "proposalIndex": 34,
           "proposalLocalIndex": 3,
           "proposal_id": null,
           "proposal_title": "Can the kind of water baptism be considered biblically correct, efficacious in cleansing sins, and acceptable to the Lord, when an ordained minister, without receiving the Holy Spirit, administered the baptism?",
@@ -726,7 +446,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 63,
+          "proposalIndex": 35,
           "proposalLocalIndex": 4,
           "proposal_id": null,
           "proposal_title": "Romans 8:9 states that, \"if anyone does not have the Spirit of Christ, he does not belong to Christ.\" Therefore, if a person has been baptized but has not received the Holy Spirit, is this member considered as belonging to Christ?",
@@ -736,7 +456,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 64,
+          "proposalIndex": 36,
           "proposalLocalIndex": 5,
           "proposal_id": null,
           "proposal_title": "If a church has not experienced the downpour of the Holy Spirit for more than 20 years, and no one in that church has ever received the Holy Spirit, can this church be considered the body of Christ, belonging to the Lord Jesus Christ?",
@@ -746,7 +466,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 65,
+          "proposalIndex": 37,
           "proposalLocalIndex": 6,
           "proposal_id": null,
           "proposal_title": "Matthew 7:21-23 states that many may prophesy or cast out demons in the Lord’s name, yet the Lord will say to them, \"I never knew you. Away from me, you evildoers.” But Matthew 12:26 says: \"If Satan drives out Satan, he is divided against himself. How then can his kingdom stand?” How do you explain?",
@@ -756,7 +476,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 66,
+          "proposalIndex": 38,
           "proposalLocalIndex": 7,
           "proposal_id": null,
           "proposal_title": "Reevaluate the voting procedures. Since the church is the household of God, its affairs should be managed according to the guidance of the Holy Spirit, not according to man’s will. In particular to those undecided voters, oftentimes they abstain from voting because they are unclear about God’s will. Therefore, in carrying out the voting proceedings, the undecided votes should not be ignored. If the undecided votes are",
@@ -766,7 +486,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 67,
+          "proposalIndex": 39,
           "proposalLocalIndex": 8,
           "proposal_id": null,
           "proposal_title": "Clarify the functions of the USGA TRC and the IA TRC. When a local church voices contrasting views to a resolution made by the USGA TRC, should the issue be resurrected for further discussion? For example, the Singapore church members held a different view against the first decision made by USGA TRC in 1998 regarding a divorce issue on the grounds of non-consummation of marriage. If one of the parties",
@@ -787,7 +507,7 @@
       "proposalCount": 12,
       "proposals": [
         {
-          "proposalIndex": 68,
+          "proposalIndex": 40,
           "proposalLocalIndex": 0,
           "proposal_id": null,
           "proposal_title": "According to I John 3:9 and 5:18, any one born of God does not continue to sin; he cannot go on sinning. Nevertheless, some ministers do continue sinning. Aren't they born of God before they are ordained as ministers? What does \"born of God\" really mean? (C.K. Hsieh)",
@@ -797,7 +517,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 69,
+          "proposalIndex": 41,
           "proposalLocalIndex": 1,
           "proposal_id": null,
           "proposal_title": "Please distinguish the difference between \"spirit\" and \"soul\". According to my previous studies, \"Man's spirit returns to God who gave it.\" (Ecc 12:7) Man's spirit will not be judged but his soul. Only man's soul needs to be saved. Is this conclusion correct? (C.K. Hsieh)",
@@ -807,7 +527,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 70,
+          "proposalIndex": 42,
           "proposalLocalIndex": 2,
           "proposal_id": null,
           "proposal_title": "What is the stance of our church regarding legal weddings or marriages officiated by a justice of the peace? Is there a purpose in conducting a church wedding for those members who have married before the justice of the peace and are already living together? Is it proper for our church to do so? (Luke Loh)",
@@ -817,7 +537,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 71,
+          "proposalIndex": 43,
           "proposalLocalIndex": 3,
           "proposal_id": null,
           "proposal_title": "Is the ordination of a deaconess biblically derived? Through the Internet, our Church has received several valid reasoning in disagreement of this practice. Please allow the issue to be reconsidered and restudied. (L. Loh)",
@@ -827,7 +547,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 72,
+          "proposalIndex": 44,
           "proposalLocalIndex": 4,
           "proposal_id": null,
           "proposal_title": "Does the wife of a deacon have any formal post or duty in the Church? If so, when her husband is nominated to be ordained as a minister, should her qualifications in spirituality be considered as well? (L. Loh)",
@@ -837,7 +557,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 73,
+          "proposalIndex": 45,
           "proposalLocalIndex": 5,
           "proposal_id": null,
           "proposal_title": "Pacifica Church’s Proposal: “Do away with the tradition of using “pastors,” “deacons,” and “elders” as title when greeting ministers in church. Instead, educate our members to address one another as simply brothers and sisters regardless of their ministerial function. In the Scriptures, we do not see believers of the early church use “apostles,” “pastors,” “prophets,” “evangelists,” “deacons,” and “elders” as proper nouns.” (Please refers to the",
@@ -847,7 +567,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 74,
+          "proposalIndex": 46,
           "proposalLocalIndex": 6,
           "proposal_id": null,
           "proposal_title": "Based on the Biblical teachings, determine whether the following actions in a service are proper. Examples of those actions are: clapping hands after a choir presentation, taking picture, and any other actions which could disturb a service (K.M. Huang)",
@@ -857,7 +577,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 75,
+          "proposalIndex": 47,
           "proposalLocalIndex": 7,
           "proposal_id": null,
           "proposal_title": "In the Apostolic Church era, when the church council with seven members were elected they had prayed and Apostles laid hands on them. (Acts 6:1-6). In our church, after we elect the church council we don't lay hands on them. Is this against the teaching of the bible? In our church when we ordain a lay minister or approve a member to be a full-time minister we do lay hands on them. Don't we think the church council members are just as important as a",
@@ -867,7 +587,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 76,
+          "proposalIndex": 48,
           "proposalLocalIndex": 8,
           "proposal_id": null,
           "proposal_title": "In the year 2000 IA EXCO meeting, many of the full-time ministers said that the person performing the water baptism is sent by the church. Therefore, as long as the church sending the baptizer has Holy Spirit, the person commissioned to perform the water baptism does not have to have Holy Spirit. Is this correct? If it is, then the Basic Beliefs in the current Bylaws need to be revised. (James Wu)",
@@ -877,7 +597,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 77,
+          "proposalIndex": 49,
           "proposalLocalIndex": 9,
           "proposal_id": null,
           "proposal_title": "What are the standpoints and spirit for evaluating and rewarding church workers?",
@@ -887,7 +607,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 78,
+          "proposalIndex": 50,
           "proposalLocalIndex": 10,
           "proposal_id": null,
           "proposal_title": "Please study how to pronounce the holy name of Jesus. It should be pronounced as “IESU” not “Jesus”. Otherwise, we are using God’s name in vain. (San Jose Church)",
@@ -897,7 +617,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 79,
+          "proposalIndex": 51,
           "proposalLocalIndex": 11,
           "proposal_id": null,
           "proposal_title": "What is “mortal sins”? According to the past, when members have committed adultery and/or have worshiped idols, we ex-communicated them. Should this be re-studied? (Elder Hsieh)",
@@ -918,7 +638,7 @@
       "proposalCount": 13,
       "proposals": [
         {
-          "proposalIndex": 80,
+          "proposalIndex": 52,
           "proposalLocalIndex": 0,
           "proposal_id": null,
           "proposal_title": "Please distinguish the difference between \"spirit\" and \"soul\". According to my previous studies, \"Man's spirit returns to God who gave it.\" (Ecc 12:7) Man's spirit will not be judged but his soul. Only man's soul needs to be saved. Is this conclusion correct? (C.K. Hsieh)",
@@ -928,7 +648,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 81,
+          "proposalIndex": 53,
           "proposalLocalIndex": 1,
           "proposal_id": null,
           "proposal_title": "What are the duties of elders and deacons in a local church? (TRC, Unresolved Issue from Previous TRC Meeting)",
@@ -938,7 +658,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 82,
+          "proposalIndex": 54,
           "proposalLocalIndex": 2,
           "proposal_id": null,
           "proposal_title": "Please study how to pronounce the holy name of Jesus. It should be pronounced as “IESU” not “Jesus”. Otherwise, we are using God’s name in vain. (San Jose Church, Unresolved Issue from Previous TRC Meeting)",
@@ -948,7 +668,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 83,
+          "proposalIndex": 55,
           "proposalLocalIndex": 3,
           "proposal_id": null,
           "proposal_title": "What is “mortal sins”? According to the past, when members have committed adultery and/or have worshiped idols, we ex-communicated them. Should this be re-studied? (C.K. Hsieh, Unresolved Issue from Previous TRC Meeting)",
@@ -958,7 +678,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 84,
+          "proposalIndex": 56,
           "proposalLocalIndex": 4,
           "proposal_id": null,
           "proposal_title": "To examine the current practice of having full-time ministers serve in administrative roles is appropriate. (The 26th NCC Proposal O-7 Resolution)",
@@ -968,7 +688,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 85,
+          "proposalIndex": 57,
           "proposalLocalIndex": 5,
           "proposal_id": null,
           "proposal_title": "Based on the Biblical teachings, determine whether the following actions in a service are proper. Examples of those actions are: clapping hands after a choir presentation, taking picture, and any other actions which could disturb a service (K.M. Huang, Unresolved Issue from Previous TRC Meeting)",
@@ -978,7 +698,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 86,
+          "proposalIndex": 58,
           "proposalLocalIndex": 6,
           "proposal_id": null,
           "proposal_title": "Who should prepare the grape juice and bread for the Holy Communion? Are the sacred workers of the local churches (i.e.: church council members) qualified to do the preparation of the Holy Communion?",
@@ -988,7 +708,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 87,
+          "proposalIndex": 59,
           "proposalLocalIndex": 7,
           "proposal_id": null,
           "proposal_title": "Please provide a more clearer and unified stance on the topic of tongues. (Richard Solgot)",
@@ -998,7 +718,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 88,
+          "proposalIndex": 60,
           "proposalLocalIndex": 8,
           "proposal_id": null,
           "proposal_title": "In the 5th article of the Ten Basic Beliefs of TJC, current version stated: Believe that receiving the Holy Spirit is the guarantee of the heavenly inheritance. And speaking in tongues is the evidence of receiving the Holy Spirit. Proposed version: Believe that the Holy Spirit is the guarantee of the heavenly inheritance, and speaking in tongues is the required evidence of receiving the Spirit. For those who received the",
@@ -1008,7 +728,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 89,
+          "proposalIndex": 61,
           "proposalLocalIndex": 9,
           "proposal_id": null,
           "proposal_title": "Please study the issue of whether women are allowed to preach. (James Wu)",
@@ -1018,17 +738,17 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 90,
+          "proposalIndex": 62,
           "proposalLocalIndex": 10,
           "proposal_id": null,
-          "proposal_title": "How should ministers show concern toward weddings of members who are marrying non- members? Please clarify the meanings of “blessing” and “officiating the matrimony”",
+          "proposal_title": "How should ministers show concern toward weddings of members who are marrying non-members? Please clarify the meanings of “blessing” and “officiating the matrimony”",
           "pageStart": 45,
           "pageEnd": 45,
           "sectionCount": 2,
           "chunkCount": 1
         },
         {
-          "proposalIndex": 91,
+          "proposalIndex": 63,
           "proposalLocalIndex": 11,
           "proposal_id": null,
           "proposal_title": "Can USGA hire none True Jesus Church’s members to be its full-time staff? (USGA Standing Committee)",
@@ -1038,7 +758,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 92,
+          "proposalIndex": 64,
           "proposalLocalIndex": 12,
           "proposal_id": null,
           "proposal_title": "Review of the Ten Basic Beliefs of TJC compiled by Deacon John Lin, which is a revised version based on the UKGA's and Sabah GA's.",
@@ -1056,10 +776,10 @@
       "meeting_location": "Philadelphia Church, Pennsylvania",
       "pageStart": 47,
       "pageEnd": 54,
-      "proposalCount": 11,
+      "proposalCount": 16,
       "proposals": [
         {
-          "proposalIndex": 93,
+          "proposalIndex": 65,
           "proposalLocalIndex": 0,
           "proposal_id": null,
           "proposal_title": "Please distinguish the difference between \"spirit\" and \"soul\". According to my previous studies, \"Man's spirit returns to God who gave it.\" (Eccl 12:7) Man's spirit will not be judged but his soul. Only man's soul needs to be saved. Is this conclusion correct? (C.K. Hsieh, Unresolved Issue from Previous TRC Meeting)",
@@ -1069,7 +789,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 94,
+          "proposalIndex": 66,
           "proposalLocalIndex": 1,
           "proposal_id": null,
           "proposal_title": "What is “mortal sins”? According to the past, when members have committed adultery and/or have worshiped idols, we ex-communicated them. Should this be re-studied? (C.K. Hsieh, Unresolved Issue from Previous TRC Meeting)",
@@ -1079,7 +799,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 95,
+          "proposalIndex": 67,
           "proposalLocalIndex": 2,
           "proposal_id": null,
           "proposal_title": "Please provide a more clearer and unified stance on the topic of tongues. Many of my discussions via the Internet have revealed that there are many people who are confused as to the difference between prayer in tongues and speaking/prophesying in tongues. I was merely suggesting that in our future publications that we avoid the term \"speaking in tongues\" and instead try to focus more on \"prayer in tongues\". It was Pr. Liang who suggested that the TRC provide a more clearer and unified stance on the topic of tongues. I",
@@ -1089,28 +809,58 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 96,
+          "proposalIndex": 68,
           "proposalLocalIndex": 3,
           "proposal_id": null,
           "proposal_title": "In the 5th article of the Ten Basic Beliefs of TJC, current version stated: Believe that receiving the Holy Spirit is the guarantee of the heavenly inheritance. And speaking in tongues is the evidence of receiving the Holy Spirit. Proposed version: Believe that the Holy Spirit is the guarantee of the heavenly inheritance, and speaking in tongues is the required evidence of receiving the Spirit. For those who received the Spirit should submit themselves to the Spirit, do the will of God and bear the fruit of the",
           "pageStart": 49,
-          "pageEnd": 50,
-          "sectionCount": 5,
+          "pageEnd": 49,
+          "sectionCount": 2,
           "chunkCount": 1
         },
         {
-          "proposalIndex": 97,
+          "proposalIndex": 69,
           "proposalLocalIndex": 4,
           "proposal_id": null,
-          "proposal_title": "In a church wedding, the bride and the bridegroom are entering a marriage vow between themselves in the presence of God and the congregation (Mal 2:14). But a marriage between a member and a non-member is not in accordance with the will of God (1 Cor 7:39; 2 Cor 6:14). Therefore, it is inappropriate for our minister to solemnize the wedding and pronounce the man and woman as husband and wife. For this reason:",
+          "proposal_title": "Please study the issue of whether women are allowed to preach. (James Wu)",
+          "pageStart": 49,
+          "pageEnd": 49,
+          "sectionCount": 2,
+          "chunkCount": 1
+        },
+        {
+          "proposalIndex": 70,
+          "proposalLocalIndex": 5,
+          "proposal_id": null,
+          "proposal_title": "Can a woman be a chairperson of the church council. Please research this issue from the perspectives of the Bible. (USGA)",
+          "pageStart": 49,
+          "pageEnd": 49,
+          "sectionCount": 2,
+          "chunkCount": 1
+        },
+        {
+          "proposalIndex": 71,
+          "proposalLocalIndex": 6,
+          "proposal_id": null,
+          "proposal_title": "How should ministers show concern toward weddings of members who are marrying non-members? Please clarify the meanings of “blessing” and “officiating the matrimony”? (John Lin)",
+          "pageStart": 50,
+          "pageEnd": 50,
+          "sectionCount": 2,
+          "chunkCount": 1
+        },
+        {
+          "proposalIndex": 72,
+          "proposalLocalIndex": 7,
+          "proposal_id": null,
+          "proposal_title": "Under what kind of situation(s) in the following that a member cannot be allowed to marry in church? a. One of the spouses has died and the other spouse wants to remarry? b. A betrothed member committed fornication (but not adultery) and the church has knowledge of it? c. A betrothed member who has committed fornication (but not adultery) and kept this matter in secret, yet makes a formal application for a church wedding?",
           "pageStart": 50,
           "pageEnd": 51,
           "sectionCount": 2,
           "chunkCount": 1
         },
         {
-          "proposalIndex": 98,
-          "proposalLocalIndex": 5,
+          "proposalIndex": 73,
+          "proposalLocalIndex": 8,
           "proposal_id": null,
           "proposal_title": "Please study whether it is biblical to celebrate Thanksgiving. (TJC in Canada)",
           "pageStart": 51,
@@ -1119,8 +869,8 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 99,
-          "proposalLocalIndex": 6,
+          "proposalIndex": 74,
+          "proposalLocalIndex": 9,
           "proposal_id": null,
           "proposal_title": "Please study whether the church needs to emphasize the importance of prayer in understanding and to require using prayer in understanding in all kinds of services for the edification of the participants. (The 27th NCC Proposal, M-2. For more details, please refer to the original proposal.)",
           "pageStart": 52,
@@ -1129,18 +879,38 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 100,
-          "proposalLocalIndex": 7,
+          "proposalIndex": 75,
+          "proposalLocalIndex": 10,
           "proposal_id": null,
           "proposal_title": "Please study whether it is mandatory to conduct the Holy Communion once a month based on the Scriptures.（The 27th NCC Proposal, M-6. Please refer to the original proposal.）",
           "pageStart": 52,
-          "pageEnd": 53,
-          "sectionCount": 4,
+          "pageEnd": 52,
+          "sectionCount": 2,
           "chunkCount": 1
         },
         {
-          "proposalIndex": 101,
-          "proposalLocalIndex": 8,
+          "proposalIndex": 76,
+          "proposalLocalIndex": 11,
+          "proposal_id": null,
+          "proposal_title": "Please study whether it is necessary to restrict members, based on biblical teachings, from sending out invitations for weddings or funerals and to include such restrictions as guidelines in the Members’ Guide for all the churches to adhere to. (The 27th NCC Proposal, O-2. Please see original proposal for details.)",
+          "pageStart": 53,
+          "pageEnd": 53,
+          "sectionCount": 2,
+          "chunkCount": 1
+        },
+        {
+          "proposalIndex": 77,
+          "proposalLocalIndex": 12,
+          "proposal_id": null,
+          "proposal_title": "Please review “Religious Matrimonial Ceremony Guidelines, Draft 1of the General Assembly of the True Jesus Church In the United States of America” and “Funeral Service Guidelines, Draft 1” that recommended by Brother John Yeh. (Proposed by USGA Council)",
+          "pageStart": 53,
+          "pageEnd": 53,
+          "sectionCount": 2,
+          "chunkCount": 1
+        },
+        {
+          "proposalIndex": 78,
+          "proposalLocalIndex": 13,
           "proposal_id": null,
           "proposal_title": "Please discuss the procedure for worship services. For example, whether the congregations should stand or kneel when singing the concluding chorus, or how to maintain godliness during service. (GA Proposal)",
           "pageStart": 53,
@@ -1149,8 +919,8 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 102,
-          "proposalLocalIndex": 9,
+          "proposalIndex": 79,
+          "proposalLocalIndex": 14,
           "proposal_id": null,
           "proposal_title": "The practice of avoiding the term “Jehovah” among the Churches in the USA has become a dilemma for some local churches because it is not consistently practiced by the other general assemblies. Please discuss this matter and provide a solution. (Council of Northern California District) Note: In the year 2003, the Truth Research Committee of the International Assembly finds that using the terminology “Jehovah” does not constitute blasphemy against God’s name. The Committee also",
           "pageStart": 53,
@@ -1159,8 +929,8 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 103,
-          "proposalLocalIndex": 10,
+          "proposalIndex": 80,
+          "proposalLocalIndex": 15,
           "proposal_id": null,
           "proposal_title": "Please discuss whether to compile and publish all the past findings of the Truth Research Committee. (A suggestion from the attendees of Northern California Church Council Member Workshop, Proposed by Jonathan Chou)",
           "pageStart": 54,
@@ -1180,7 +950,7 @@
       "proposalCount": 13,
       "proposals": [
         {
-          "proposalIndex": 104,
+          "proposalIndex": 81,
           "proposalLocalIndex": 0,
           "proposal_id": null,
           "proposal_title": "Please distinguish the difference between \"spirit\" and \"soul\". According to my previous studies, \"Man's spirit returns to God who gave it.\" (Eccl 12:7) Man's spirit will not be judged but his soul. Only man's soul needs to be saved. Is this conclusion correct? (C.K. Hsieh, Unresolved Issue from Previous TRC Meeting)",
@@ -1190,7 +960,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 105,
+          "proposalIndex": 82,
           "proposalLocalIndex": 1,
           "proposal_id": null,
           "proposal_title": "The GA coordinates with the International Assembly and jointly announces to all churches details of their deliberations on the issue of using “Ye-he-hua” as the name of God. (Cerritos Church's proposal, forwarded from the USGA)",
@@ -1200,7 +970,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 106,
+          "proposalIndex": 83,
           "proposalLocalIndex": 2,
           "proposal_id": null,
           "proposal_title": "The Truth Research Committee studies the efficacy of water baptism(s) performed by a minister during the time when he committed serious sins. An effective water baptism should be witnessed by the Holy Spirit. It remains questionable as to whether the Holy Spirit is present during the water baptism he performs while he was committing the alleged sins. (Cerritos Church's proposal, forwarded from the USGA)",
@@ -1210,7 +980,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 107,
+          "proposalIndex": 84,
           "proposalLocalIndex": 3,
           "proposal_id": null,
           "proposal_title": "Is it biblical to take from members’ offerings to set up interest-free loans to assist members in emergency (this does not refer to special charitable funds)? Please give scriptural support. (Luke Loh)",
@@ -1220,7 +990,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 108,
+          "proposalIndex": 85,
           "proposalLocalIndex": 4,
           "proposal_id": null,
           "proposal_title": "Is it true that premarital sexual behavior makes a couple husband and wife? Please reconsider the resolution of the Truth Research Committee meeting on Nov 26, 1997, item III A.2 regarding whether premarital sexual behavior makes a couple husband and wife (1Cor 6:16). (Luke Loh)",
@@ -1230,7 +1000,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 109,
+          "proposalIndex": 86,
           "proposalLocalIndex": 5,
           "proposal_id": null,
           "proposal_title": "The resolution of the 2003 Truth Research Committee meeting, item 6-2, contains statements such as “must keep their holiness before their wedding day” and “if their holiness has been brought to question…” How is “holiness” defined? Different local churches may handle matters differently because of various personal interpretations. For example, some may consider holding hands with a member of the opposite sex “unholy”, and some consider being unholy to mean",
@@ -1240,7 +1010,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 110,
+          "proposalIndex": 87,
           "proposalLocalIndex": 6,
           "proposal_id": null,
           "proposal_title": "Please study the Scriptures to determine whether wedding vows spoken during wedding ceremonies constitute “swearing”. (USGA Standing Committee)",
@@ -1250,7 +1020,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 111,
+          "proposalIndex": 88,
           "proposalLocalIndex": 7,
           "proposal_id": null,
           "proposal_title": "Please study the doctrine of “predestination.” According to Elder Ezra Hsieh’s view in his book, “The Doctrine of Predestination,” a person’s salvation is predetermined by God. But the Scripture records that “God is not willing that any should perish but that all should come to repentance” (2 Pet 3:9b); and that God “desires all men to be saved and to come to the knowledge of the truth” (1Tim 2:4). If God had indeed predetermined some people to perish,",
@@ -1260,7 +1030,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 112,
+          "proposalIndex": 89,
           "proposalLocalIndex": 8,
           "proposal_id": null,
           "proposal_title": "Please revisit item 2 of the previous meeting resolutions, concerning sins leading to death.",
@@ -1270,7 +1040,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 113,
+          "proposalIndex": 90,
           "proposalLocalIndex": 9,
           "proposal_id": null,
           "proposal_title": "Please revisit item 5 of the previous meeting resolutions, concerning whether women may deliver sermons. Suggestion: remove inappropriate Scriptural references such as 1Cor 11:4; 1Pet 3:10. (C.K. Hsieh)",
@@ -1280,7 +1050,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 114,
+          "proposalIndex": 91,
           "proposalLocalIndex": 10,
           "proposal_id": null,
           "proposal_title": "Please revisit item 8 of the previous meeting resolutions, concerning the importance of prayer in understanding.",
@@ -1290,7 +1060,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 115,
+          "proposalIndex": 92,
           "proposalLocalIndex": 11,
           "proposal_id": null,
           "proposal_title": "Please study whether members who have been excommunicated can be addressed as “brother” or “sister.” (Cerritos Church)",
@@ -1300,7 +1070,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 116,
+          "proposalIndex": 93,
           "proposalLocalIndex": 12,
           "proposal_id": null,
           "proposal_title": "This is in regards to the issues of “Church Administrative Organization” and “Methods of Ordaining Elders and Deacons” which the IA has requested the Truth Research Committees of individual countries to study. The 5th Meeting of 8th Truth Research Committee resolves: In order to dispel disputes in the future, it is necessary to unify the True Jesus Church’s administrative organization as well as the",
@@ -1318,37 +1088,147 @@
       "meeting_location": "Elizabeth Church, New Jersey",
       "pageStart": 59,
       "pageEnd": 67,
-      "proposalCount": 3,
+      "proposalCount": 14,
       "proposals": [
         {
-          "proposalIndex": 117,
+          "proposalIndex": 94,
           "proposalLocalIndex": 0,
           "proposal_id": null,
-          "proposal_title": "Wedding vows are not “swearing” and must not contain elements of swearing. In order to avoid misunderstanding, preferably, use “wedding promises” on wedding programs instead of “wedding vows.”",
-          "pageStart": 61,
-          "pageEnd": 61,
-          "sectionCount": 1,
+          "proposal_title": "Please research the following issues from the perspectives of the Bible: a. Can TJC conduct \"Yard/Garage Sales\" at its church's premises for evangelical outreach purpose? (Hillsborough Church) b. Can TJC lease its property to commercial entities for constructing cell phone transmission tower? (Irvine Church)",
+          "pageStart": 59,
+          "pageEnd": 60,
+          "sectionCount": 2,
           "chunkCount": 1
         },
         {
-          "proposalIndex": 118,
+          "proposalIndex": 95,
           "proposalLocalIndex": 1,
           "proposal_id": null,
-          "proposal_title": "When “wedding promises” is used, the following procedures are prescribed for adoption: a. While the bride and groom are standing, the minister enunciates the wedding promises to each of them. Form # 1 Minister addresses Groom:",
-          "pageStart": 61,
-          "pageEnd": 63,
-          "sectionCount": 1,
+          "proposal_title": "Can TJC use on-line purchase fundraising to collect funds? Please research this issue from the perspectives of the Bible. (USGA Standing Committee)",
+          "pageStart": 60,
+          "pageEnd": 60,
+          "sectionCount": 2,
           "chunkCount": 1
         },
         {
-          "proposalIndex": 119,
+          "proposalIndex": 96,
           "proposalLocalIndex": 2,
           "proposal_id": null,
-          "proposal_title": "When “wedding promises” is not used, the minister performs the ring ceremony and the pronouncement ceremony. In the pronouncement ceremony, the minister asks the bride and groom to join their right hands. While holding their hands with his right hand from the top, the minister pronounces: Form # 1",
-          "pageStart": 63,
+          "proposal_title": "Please clarify what kind of Sabbath worship is acceptable by the Lord from the perspectives of the Bible. (USGA Standing Committee)",
+          "pageStart": 60,
+          "pageEnd": 61,
+          "sectionCount": 2,
+          "chunkCount": 1
+        },
+        {
+          "proposalIndex": 97,
+          "proposalLocalIndex": 3,
+          "proposal_id": null,
+          "proposal_title": "Please study the Scriptures to determine whether wedding vows spoken during wedding ceremonies constitute “swearing”. (USGA Standing Committee, Unresolved Issue from Previous TRC Meeting)",
+          "pageStart": 61,
+          "pageEnd": 63,
+          "sectionCount": 2,
+          "chunkCount": 1
+        },
+        {
+          "proposalIndex": 98,
+          "proposalLocalIndex": 4,
+          "proposal_id": null,
+          "proposal_title": "Please study the doctrine of “predestination.” According to Elder Ezra Hsieh’s view in his book, “The Doctrine of Predestination,” a person’s salvation is predetermined by God. But the Scripture records that “God is not willing that any should perish but that all should come to repentance” (2Pet 3:9b); and that God “desires all men to be saved and to come to the knowledge of the truth” (1Tim 2:4). If God had indeed predetermined some people to perish, would this not contradict with the",
+          "pageStart": 64,
+          "pageEnd": 64,
+          "sectionCount": 2,
+          "chunkCount": 1
+        },
+        {
+          "proposalIndex": 99,
+          "proposalLocalIndex": 5,
+          "proposal_id": null,
+          "proposal_title": "Please revisit item 2 of the previous meeting resolutions, concerning sins leading to death.",
+          "pageStart": 64,
+          "pageEnd": 64,
+          "sectionCount": 3,
+          "chunkCount": 1
+        },
+        {
+          "proposalIndex": 100,
+          "proposalLocalIndex": 6,
+          "proposal_id": null,
+          "proposal_title": "Please revisit item 8 of the previous meeting resolutions, concerning the importance of prayer in understanding. (C.K. Hsieh, Unresolved Issue from Previous TRC Meeting)",
+          "pageStart": 64,
+          "pageEnd": 64,
+          "sectionCount": 2,
+          "chunkCount": 1
+        },
+        {
+          "proposalIndex": 101,
+          "proposalLocalIndex": 7,
+          "proposal_id": null,
+          "proposal_title": "Please study whether or not members are allowable to break off their marital engagements? Is a matrimonial ceremony allowed to be held in the church for a member who has broken off a marital engagement? (USGA Standing Committee)",
+          "pageStart": 65,
+          "pageEnd": 65,
+          "sectionCount": 2,
+          "chunkCount": 1
+        },
+        {
+          "proposalIndex": 102,
+          "proposalLocalIndex": 8,
+          "proposal_id": null,
+          "proposal_title": "What is the position of the USGA in carrying out the resolution of the 9th WDC regarding Church administrative Principle? (USGA Standing Committee)",
+          "pageStart": 65,
+          "pageEnd": 65,
+          "sectionCount": 2,
+          "chunkCount": 1
+        },
+        {
+          "proposalIndex": 103,
+          "proposalLocalIndex": 9,
+          "proposal_id": null,
+          "proposal_title": "Please study whether or not oral sex is considered sexual immorality. (USGA Standing Committee)",
+          "pageStart": 66,
+          "pageEnd": 66,
+          "sectionCount": 2,
+          "chunkCount": 1
+        },
+        {
+          "proposalIndex": 104,
+          "proposalLocalIndex": 10,
+          "proposal_id": null,
+          "proposal_title": "If a person is in coma and defined by doctor(s) as brain death or in vegetative state, can the person’s family agree to remove the life supporting equipment from the patient? (Houston Church)",
+          "pageStart": 66,
+          "pageEnd": 66,
+          "sectionCount": 2,
+          "chunkCount": 1
+        },
+        {
+          "proposalIndex": 105,
+          "proposalLocalIndex": 11,
+          "proposal_id": null,
+          "proposal_title": "Please study the Scriptures to determine whether or not it is prohibited to place a coffin (corpse) in chapel during a memorial service. (K.M. Huang)",
+          "pageStart": 66,
+          "pageEnd": 66,
+          "sectionCount": 2,
+          "chunkCount": 1
+        },
+        {
+          "proposalIndex": 106,
+          "proposalLocalIndex": 12,
+          "proposal_id": null,
+          "proposal_title": "Can sisters be ordained as pastors? (Boston House of Prayer)",
+          "pageStart": 67,
           "pageEnd": 67,
-          "sectionCount": 12,
-          "chunkCount": 12
+          "sectionCount": 2,
+          "chunkCount": 1
+        },
+        {
+          "proposalIndex": 107,
+          "proposalLocalIndex": 13,
+          "proposal_id": null,
+          "proposal_title": "Please study whether current full time ministers should be ordained as elders and the necessity of ordaining all GA standing committee members to be ministers. (Sacramento House of Prayer)",
+          "pageStart": 67,
+          "pageEnd": 67,
+          "sectionCount": 2,
+          "chunkCount": 1
         }
       ]
     },
@@ -1359,106 +1239,16 @@
       "meeting_location": "Garden Grove Church, California",
       "pageStart": 68,
       "pageEnd": 71,
-      "proposalCount": 10,
+      "proposalCount": 1,
       "proposals": [
         {
-          "proposalIndex": 120,
+          "proposalIndex": 108,
           "proposalLocalIndex": 0,
-          "proposal_id": null,
-          "proposal_title": "If a person is in a coma and the doctor defines that he is brain dead or in a vegetative state, can the person’s family agree to have the patient’s life supporting equipment removed? (Houston Church)",
-          "pageStart": 68,
-          "pageEnd": 68,
-          "sectionCount": 2,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 121,
-          "proposalLocalIndex": 1,
-          "proposal_id": null,
-          "proposal_title": "Please study the Scriptures to determine whether or not it is prohibited to place a coffin and corpse in chapel during a memorial service. (K.M. Huang)",
-          "pageStart": 68,
-          "pageEnd": 69,
-          "sectionCount": 2,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 122,
-          "proposalLocalIndex": 2,
-          "proposal_id": null,
-          "proposal_title": "Please study whether (a) current full time ministers should be ordained as elders and (b) there is a necessity of ordaining all GA Standing Committee members to be elders. (Sacramento House of Prayer/A proposal of the 30the NCC)",
-          "pageStart": 69,
-          "pageEnd": 69,
-          "sectionCount": 2,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 123,
-          "proposalLocalIndex": 3,
-          "proposal_id": null,
-          "proposal_title": "Please further clarify the resolution pertaining to “whether or not TJC can conduct ‘Yard/Garage Sales’ at its church premises for evangelical outreach purpose.” (Dallas Church). [Note: Reference 2005 TRC minutes, Issue No: 1]",
-          "pageStart": 69,
-          "pageEnd": 70,
-          "sectionCount": 2,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 124,
-          "proposalLocalIndex": 4,
-          "proposal_id": null,
-          "proposal_title": "Review the proposed resolution by Elder Lin whether or not wedding vows are swearing.",
-          "pageStart": 70,
-          "pageEnd": 70,
-          "sectionCount": 2,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 125,
-          "proposalLocalIndex": 5,
-          "proposal_id": null,
-          "proposal_title": "Please study the amended Rules and Regulations of the US TRC.",
-          "pageStart": 70,
-          "pageEnd": 70,
-          "sectionCount": 2,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 126,
-          "proposalLocalIndex": 6,
-          "proposal_id": null,
-          "proposal_title": "TRC to study the proper methods of offering tithes that would not violet the principles of the Bible. Tithing should be reasonable and easy to calculate so that the members would be giving, not reluctantly, but from a willing heart. (Luke Loh)",
-          "pageStart": 70,
-          "pageEnd": 70,
-          "sectionCount": 2,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 127,
-          "proposalLocalIndex": 7,
-          "proposal_id": null,
-          "proposal_title": "Please clarify the resolution pertaining to TRC Issue No. 4 of 2004 whether funds for relief should be disbursed from the church general fund or special relief fund. (Luke Loh)",
-          "pageStart": 70,
-          "pageEnd": 71,
-          "sectionCount": 2,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 128,
-          "proposalLocalIndex": 8,
           "proposal_id": null,
           "proposal_title": "Study the duties and the offices of elders, deacons, and preachers as proposed by IA.",
           "pageStart": 71,
           "pageEnd": 71,
-          "sectionCount": 2,
-          "chunkCount": 1
-        },
-        {
-          "proposalIndex": 129,
-          "proposalLocalIndex": 9,
-          "proposal_id": null,
-          "proposal_title": "We know that the Church is taking the stand of encouraging members, who have committed fornication, to marry each other and should not marry a third party. But what is the Church’s stand in regard to members who have committed oral sex? (Queens Church)",
-          "pageStart": 71,
-          "pageEnd": 71,
-          "sectionCount": 2,
+          "sectionCount": 3,
           "chunkCount": 1
         }
       ]
@@ -1473,7 +1263,7 @@
       "proposalCount": 5,
       "proposals": [
         {
-          "proposalIndex": 130,
+          "proposalIndex": 109,
           "proposalLocalIndex": 0,
           "proposal_id": null,
           "proposal_title": "Please revise the current 10 articles of faith for the True Jesus Church to reflect a more complete representation of the truth of the gospel. (Dallas Church)",
@@ -1483,7 +1273,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 131,
+          "proposalIndex": 110,
           "proposalLocalIndex": 1,
           "proposal_id": null,
           "proposal_title": "Please study the Scriptures to determine whether or not church can divide full time ministers into stationary pastor and traveling evangelist. (32nd NCC, 2007)",
@@ -1493,7 +1283,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 132,
+          "proposalIndex": 111,
           "proposalLocalIndex": 2,
           "proposal_id": null,
           "proposal_title": "Please study the Scriptures to determine whether or not church can pay tribute to our church’s elderly members in the chapel. If this event falls on the Chinese New Year, can we give them each a red envelop (money envelop) as a gift? (Baldwin Park Church)",
@@ -1503,7 +1293,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 133,
+          "proposalIndex": 112,
           "proposalLocalIndex": 3,
           "proposal_id": null,
           "proposal_title": "Please study whether or not it is appropriate to perform classical music at chapel since the pieces played was not religious Music? (Garden Grove Church)",
@@ -1513,7 +1303,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 134,
+          "proposalIndex": 113,
           "proposalLocalIndex": 4,
           "proposal_id": null,
           "proposal_title": "Can we use Dove symbol as our TJC logo? Is it violated the ten commandment? (Houston Church)",
@@ -1534,7 +1324,7 @@
       "proposalCount": 2,
       "proposals": [
         {
-          "proposalIndex": 135,
+          "proposalIndex": 114,
           "proposalLocalIndex": 0,
           "proposal_id": null,
           "proposal_title": "When a believer has committed a serious sin but deeply repented of his sin and later received the Holy Spirit, could he be allowed to participate in holy works? And what kinds of holy work is he permitted to participate? (2008 Minister Workshop)",
@@ -1544,7 +1334,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 136,
+          "proposalIndex": 115,
           "proposalLocalIndex": 1,
           "proposal_id": null,
           "proposal_title": "What kinds of holy work can a believer undertake before receiving the Holy Spirit? (2008 Minister Workshop)",
@@ -1565,7 +1355,7 @@
       "proposalCount": 5,
       "proposals": [
         {
-          "proposalIndex": 137,
+          "proposalIndex": 116,
           "proposalLocalIndex": 0,
           "proposal_id": null,
           "proposal_title": "Please study for biblical soundness of the revised Chapter 3 of the Religious Education Teachers Manual (USGA) and formulate principles for implementation. (2010 USGA Council)",
@@ -1575,7 +1365,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 138,
+          "proposalIndex": 117,
           "proposalLocalIndex": 1,
           "proposal_id": null,
           "proposal_title": "Request that IA TRC to study again the computation of Sabbath time. (East Bay House of Prayer)",
@@ -1585,7 +1375,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 139,
+          "proposalIndex": 118,
           "proposalLocalIndex": 2,
           "proposal_id": null,
           "proposal_title": "Request to recognize the evolution of the English name “Jesus” over the period of four hundred years. (East Bay House of Prayer)",
@@ -1595,7 +1385,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 140,
+          "proposalIndex": 119,
           "proposalLocalIndex": 3,
           "proposal_id": null,
           "proposal_title": "Establish biblical guidelines regarding how to handle church member(s) who committed sexual misconduct, such as, fornication or adultery, and later asserted that they have repented and been forgiven. Are these members qualified to serve as RE teachers, church council members or speak on pulpit to guide the congregation?",
@@ -1605,7 +1395,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 141,
+          "proposalIndex": 120,
           "proposalLocalIndex": 4,
           "proposal_id": null,
           "proposal_title": "Replace the term “holy work” with the term “service” to describe doing the works of the church. (Elizabeth Church)",
@@ -1623,17 +1413,47 @@
       "meeting_location": null,
       "pageStart": 77,
       "pageEnd": 79,
-      "proposalCount": 1,
+      "proposalCount": 4,
       "proposals": [
         {
-          "proposalIndex": 142,
+          "proposalIndex": 121,
           "proposalLocalIndex": 0,
           "proposal_id": null,
-          "proposal_title": "Please make corrections to the historical portions in “The Essential Doctrines” as well as “Q & A on Biblical Truths” on how Sabbath Day was changed [from Saturday to Sunday]. (Cerrito Church)",
+          "proposal_title": "Please make corrections to the historical portions in “The Essential Doctrines” as well as “Q & A on",
           "pageStart": 77,
+          "pageEnd": 77,
+          "sectionCount": 2,
+          "chunkCount": 1
+        },
+        {
+          "proposalIndex": 122,
+          "proposalLocalIndex": 1,
+          "proposal_id": null,
+          "proposal_title": "To study if the benediction/blessing by the officiating minister may be given in a setting other than the",
+          "pageStart": 77,
+          "pageEnd": 78,
+          "sectionCount": 2,
+          "chunkCount": 1
+        },
+        {
+          "proposalIndex": 123,
+          "proposalLocalIndex": 2,
+          "proposal_id": null,
+          "proposal_title": "In the NT times, to be filled with the Holy Spirit is evidenced by the speaking of tongues. (Hwang,",
+          "pageStart": 78,
           "pageEnd": 79,
-          "sectionCount": 5,
-          "chunkCount": 5
+          "sectionCount": 2,
+          "chunkCount": 1
+        },
+        {
+          "proposalIndex": 124,
+          "proposalLocalIndex": 3,
+          "proposal_id": null,
+          "proposal_title": "Please study the two issues presented by Brother Tseng, Yau-Jeng. (Chou, Chun-Hung)",
+          "pageStart": 79,
+          "pageEnd": 79,
+          "sectionCount": 2,
+          "chunkCount": 1
         }
       ]
     },
@@ -1647,10 +1467,10 @@
       "proposalCount": 1,
       "proposals": [
         {
-          "proposalIndex": 143,
+          "proposalIndex": 125,
           "proposalLocalIndex": 0,
           "proposal_id": null,
-          "proposal_title": "Is it in line with the teachings of the Bible to follow family traditions such as setting up a Christmas tree during the Christmas holiday and eating moon cakes or zhongzi (sticky rice wrapped in leaves) (such practices are generally viewed as associated with myths or other religions)? Please share Biblical teachings that pertain to the above two scenarios (Elizabeth Church).",
+          "proposal_title": "Is it in line with the teachings of the Bible to follow family traditions such as setting up a Christmas tree",
           "pageStart": 80,
           "pageEnd": 80,
           "sectionCount": 2,
@@ -1665,16 +1485,26 @@
       "meeting_location": null,
       "pageStart": 81,
       "pageEnd": 81,
-      "proposalCount": 1,
+      "proposalCount": 2,
       "proposals": [
         {
-          "proposalIndex": 144,
+          "proposalIndex": 126,
           "proposalLocalIndex": 0,
           "proposal_id": null,
-          "proposal_title": "When a church member marries his/her yet-to-believe fiancée/fiancé, the church shall offer to send a Preacher or minister to preside over their matrimony service and bless the newly-wedded couple. (Irvine Church)",
+          "proposal_title": "When a church member marries his/her yet-to-believe fiancée/fiancé, the church shall offer to send a",
           "pageStart": 81,
           "pageEnd": 81,
-          "sectionCount": 3,
+          "sectionCount": 2,
+          "chunkCount": 1
+        },
+        {
+          "proposalIndex": 127,
+          "proposalLocalIndex": 1,
+          "proposal_id": null,
+          "proposal_title": "Lord Jesus’ body was buried on Wednesday and not on Friday of the Passion Week. (Irvine Church)",
+          "pageStart": 81,
+          "pageEnd": 81,
+          "sectionCount": 2,
           "chunkCount": 1
         }
       ]
@@ -1689,7 +1519,7 @@
       "proposalCount": 1,
       "proposals": [
         {
-          "proposalIndex": 145,
+          "proposalIndex": 128,
           "proposalLocalIndex": 0,
           "proposal_id": null,
           "proposal_title": "1. Length of Creation Week",
@@ -1710,7 +1540,7 @@
       "proposalCount": 1,
       "proposals": [
         {
-          "proposalIndex": 146,
+          "proposalIndex": 129,
           "proposalLocalIndex": 0,
           "proposal_id": null,
           "proposal_title": "Committee Attendees: Chun-Hung Chou, Gien-Hung Chen, Enoch Hou, Jason Hu, Steve Hwang,",
@@ -1731,7 +1561,7 @@
       "proposalCount": 1,
       "proposals": [
         {
-          "proposalIndex": 147,
+          "proposalIndex": 130,
           "proposalLocalIndex": 0,
           "proposal_id": null,
           "proposal_title": "1. The churches in the US consist of members of various ethnic groups. For the unity of the",
@@ -1752,7 +1582,7 @@
       "proposalCount": 3,
       "proposals": [
         {
-          "proposalIndex": 148,
+          "proposalIndex": 131,
           "proposalLocalIndex": 0,
           "proposal_id": "Proposal #1",
           "proposal_title": "If a divorced member, who was the innocent party in their previous marriage, can remarry in the chapel or not.",
@@ -1762,7 +1592,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 149,
+          "proposalIndex": 132,
           "proposalLocalIndex": 1,
           "proposal_id": "Proposal #2",
           "proposal_title": "Biblical view of tattoo",
@@ -1772,7 +1602,7 @@
           "chunkCount": 1
         },
         {
-          "proposalIndex": 150,
+          "proposalIndex": 133,
           "proposalLocalIndex": 2,
           "proposal_id": "Proposal #3",
           "proposal_title": "Can Holy communion be prepared in previous night?",
@@ -1793,7 +1623,7 @@
       "proposalCount": 1,
       "proposals": [
         {
-          "proposalIndex": 151,
+          "proposalIndex": 134,
           "proposalLocalIndex": 0,
           "proposal_id": "Proposal #1",
           "proposal_title": "Please clarify whether the following two statements conflict with the content of the Bible according to the basic principles of the Bible: (1) People can be forgiven by God under circumstance of unknowing it; (2) Man can be forgiven only through repentance towards God, but one must forgive others unconditionally and no repentance is required.",
@@ -1814,7 +1644,7 @@
       "proposalCount": 1,
       "proposals": [
         {
-          "proposalIndex": 152,
+          "proposalIndex": 135,
           "proposalLocalIndex": 0,
           "proposal_id": null,
           "proposal_title": "Does the age of a believer who committed Cybersex affect the church's handling principles? If a minor makes a mistake, will they receive more lenient treatment than an adult, and can they still serve in leadership roles, such as sermon speaking, interpretation, piano accompaniment, or hymnal worship, and potentially receive marriage introductions and get married in the church after repentance?",

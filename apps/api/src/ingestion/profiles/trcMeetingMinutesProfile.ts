@@ -159,6 +159,7 @@ export function formatTrcReviewMarkdown(review: IngestionReviewArtifact) {
 function buildDocumentUnits(parsedDocument: TrcParsedDocument, sourcePdfPath: string) {
   return parsedDocument.proposals.map((proposal) => {
     const meeting = parsedDocument.meetings[proposal.meetingIndex];
+    const displayTitle = buildDisplayTitle(proposal);
     const warnings = buildProposalWarnings(proposal, meeting);
     const unitId = buildUnitId(proposal, meeting);
     const hasResolution = proposal.sections.some((section) => section.section_type === "resolution");
@@ -167,8 +168,8 @@ function buildDocumentUnits(parsedDocument: TrcParsedDocument, sourcePdfPath: st
     const chunks = displayChunks.map((chunk, chunkPartIndex): DocumentUnitChunk => ({
       chunkIndex: chunk.chunkIndex,
       chunkText: chunk.text,
-      heading: proposal.proposal_title ?? proposal.proposal_id,
-      topic: proposal.proposal_title ?? proposal.proposal_id,
+      heading: displayTitle ?? proposal.proposal_id,
+      topic: displayTitle ?? proposal.proposal_id,
       excerpt: createExcerpt(chunk.text),
       metadata: {
         profile: TRC_MEETING_MINUTES_PROFILE,
@@ -182,7 +183,7 @@ function buildDocumentUnits(parsedDocument: TrcParsedDocument, sourcePdfPath: st
         proposal_index: proposal.proposalIndex,
         proposal_local_index: proposal.proposalLocalIndex,
         proposal_id: proposal.proposal_id,
-        proposal_title: proposal.proposal_title,
+        proposal_title: displayTitle,
         page_start: proposal.pageStart || null,
         page_end: proposal.pageEnd || null,
         section_type: "proposal",
@@ -198,7 +199,7 @@ function buildDocumentUnits(parsedDocument: TrcParsedDocument, sourcePdfPath: st
       proposalIndex: proposal.proposalIndex,
       proposalLocalIndex: proposal.proposalLocalIndex,
       proposal_id: proposal.proposal_id,
-      proposal_title: proposal.proposal_title,
+      proposal_title: displayTitle,
       meeting_title: meeting?.meeting_title ?? "",
       meeting_date: meeting?.meeting_date ?? null,
       meeting_location: meeting?.meeting_location ?? null,
@@ -214,17 +215,93 @@ function buildDocumentUnits(parsedDocument: TrcParsedDocument, sourcePdfPath: st
 }
 
 function buildDisplayChunks(proposal: TrcParsedProposal) {
-  const contentSections = proposal.sections.filter((section) => section.section_type !== "proposal");
-  const sourceText =
-    contentSections.length > 0
-      ? contentSections.map((section) => section.text).join("\n")
-      : stripLeadingUnitHeading(proposal.text);
+  const sourceText = buildDisplaySourceText(proposal);
   const cleanSourceText = sourceText.trim() || proposal.text.trim();
 
   return splitTextAtWordLimit(cleanSourceText, EXTREMELY_LONG_WORDS).map((text, index) => ({
     chunkIndex: proposal.chunks[index]?.chunkIndex ?? proposal.chunks[0]?.chunkIndex ?? proposal.proposalIndex,
     text
   }));
+}
+
+function buildDisplayTitle(proposal: TrcParsedProposal) {
+  if (isItemsOfDiscussionProposal(proposal)) {
+    return extractItemsOfDiscussionTitle(proposal.text) ?? proposal.proposal_title;
+  }
+
+  return proposal.proposal_title;
+}
+
+function buildDisplaySourceText(proposal: TrcParsedProposal) {
+  if (isItemsOfDiscussionProposal(proposal)) {
+    return stripItemsOfDiscussionHeading(proposal.text);
+  }
+
+  const contentSections = proposal.sections.filter((section) => section.section_type !== "proposal");
+
+  if (contentSections.length > 0) {
+    return contentSections.map((section) => section.text).join("\n");
+  }
+
+  return stripLeadingUnitHeading(proposal.text);
+}
+
+function isItemsOfDiscussionProposal(proposal: TrcParsedProposal) {
+  return /^Items of Discussion$/i.test(proposal.proposal_title ?? "") || /^Items of Discussion\s*:/i.test(proposal.text);
+}
+
+function extractItemsOfDiscussionTitle(text: string) {
+  const lines = text.split("\n").map((line) => line.trim());
+  const items: string[] = [];
+  let currentItem: string[] = [];
+  let inItems = false;
+
+  for (const line of lines) {
+    if (/^Items of Discussion\s*:/i.test(line)) {
+      inItems = true;
+      continue;
+    }
+
+    if (!inItems) {
+      continue;
+    }
+
+    if (/^(?:Discussion and Resolution|Resolution|Resolutions)\s*:/i.test(line)) {
+      break;
+    }
+
+    const itemMatch = line.match(/^\d+\.\s*(.+)$/);
+
+    if (itemMatch?.[1]) {
+      if (currentItem.length > 0) {
+        items.push(currentItem.join(" ").replace(/\s+/g, " ").trim());
+      }
+
+      currentItem = [itemMatch[1].trim()];
+      continue;
+    }
+
+    if (currentItem.length > 0 && line) {
+      currentItem.push(line);
+    }
+  }
+
+  if (currentItem.length > 0) {
+    items.push(currentItem.join(" ").replace(/\s+/g, " ").trim());
+  }
+
+  return items.length > 0 ? items.join("\n") : null;
+}
+
+function stripItemsOfDiscussionHeading(text: string) {
+  const lines = text.split("\n");
+  const contentStart = lines.findIndex((line) => /^(?:Discussion and Resolution|Resolution|Resolutions)\s*:/i.test(line.trim()));
+
+  if (contentStart !== -1) {
+    return lines.slice(contentStart).join("\n").trim();
+  }
+
+  return stripLeadingUnitHeading(text);
 }
 
 function stripLeadingUnitHeading(text: string) {
@@ -234,6 +311,7 @@ function stripLeadingUnitHeading(text: string) {
   if (
     /^(?:PROPOSAL|PROPOSRL)\s+TR\s*\d{3}\s*:/i.test(firstLine) ||
     /^(?:\d+\.\s*)?Proposal\s*#\s*\d+\s*:/i.test(firstLine) ||
+    /^(?:I|II|III|IV|V|VI|VII|VIII|IX|X)\.\s+/i.test(firstLine) ||
     /^[A-Z]\.\s+/.test(firstLine) ||
     /^\d+\.\s+/.test(firstLine) ||
     /^Items of Discussion\s*:/i.test(firstLine)
