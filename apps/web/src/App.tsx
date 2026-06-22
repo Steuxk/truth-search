@@ -11,7 +11,18 @@ import {
   type SearchResult
 } from "@truth-search/shared";
 
-const examples = ["foot washing", "baptism", "Lord's supper", "John 13", "Acts 2:38"];
+const basicBeliefs = [
+  "One True God",
+  "Bible",
+  "Church",
+  "Baptism",
+  "Holy Spirit",
+  "Footwashing",
+  "Holy Communion",
+  "Sabbath",
+  "Salvation",
+  "Coming of Christ"
+];
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:3001";
 
 type View = "search" | "documents" | "document-detail" | "chunk-detail";
@@ -337,6 +348,8 @@ function SearchView({
   status,
   onOpenChunk
 }: SearchViewProps) {
+  const hasActiveSearch = status !== "idle";
+
   return (
     <>
       <p className="intro">
@@ -358,13 +371,7 @@ function SearchView({
         </div>
       </form>
 
-      <div className="examples" aria-label="Example searches">
-        {examples.map((example) => (
-          <button key={example} type="button" onClick={() => void runSearch(example)}>
-            {example}
-          </button>
-        ))}
-      </div>
+      {!hasActiveSearch ? <BasicBeliefs onSelect={(belief) => void runSearch(belief)} /> : null}
 
       <SearchResults
         errorMessage={errorMessage}
@@ -375,7 +382,27 @@ function SearchView({
         status={status}
         onOpenChunk={onOpenChunk}
       />
+
+      {hasActiveSearch ? <BasicBeliefs onSelect={(belief) => void runSearch(belief)} /> : null}
     </>
+  );
+}
+
+function BasicBeliefs({ onSelect }: { onSelect: (belief: string) => void }) {
+  return (
+    <section className="basic-beliefs" aria-labelledby="basic-beliefs-title">
+      <div>
+        <p className="eyebrow">Browse by doctrine</p>
+        <h2 id="basic-beliefs-title">Basic Beliefs</h2>
+      </div>
+      <div className="belief-grid">
+        {basicBeliefs.map((belief) => (
+          <button key={belief} type="button" onClick={() => onSelect(belief)}>
+            {belief}
+          </button>
+        ))}
+      </div>
+    </section>
   );
 }
 
