@@ -36,8 +36,9 @@ export type TjcOrgArticle = {
 
 export function parseTjcOrgArticleProfile(source: TjcOrgArticleSource): TjcOrgArticle {
   const articleText = normalizeSourceText(source.rawText, source.extension);
-  const chunks = chunkText(articleText);
-  const title = inferArticleTitle(articleText, chunks, source);
+  const questionAnswerChunks = parseQuestionAnswerChunks(articleText);
+  const chunks = questionAnswerChunks.length > 0 ? [] : chunkText(articleText);
+  const title = questionAnswerChunks.length > 0 ? "IA website materials" : inferArticleTitle(articleText, chunks, source);
 
   return {
     profile: TJC_ORG_ARTICLE_PROFILE,
@@ -45,7 +46,10 @@ export function parseTjcOrgArticleProfile(source: TjcOrgArticleSource): TjcOrgAr
     documentType: "article",
     sourceFileName: source.sourceFileName,
     sourceFilePath: source.sourceFilePath,
-    chunks: chunks.map((chunk) => mapArticleChunk(chunk, source, title))
+    chunks:
+      questionAnswerChunks.length > 0
+        ? questionAnswerChunks.map((chunk, index) => mapQuestionAnswerChunk(chunk, index, source, title))
+        : chunks.map((chunk) => mapArticleChunk(chunk, source, title))
   };
 }
 
@@ -114,6 +118,110 @@ function mapArticleChunk(chunk: TextChunk, source: TjcOrgArticleSource, title: s
       ...(chunk.metadata.headingLevel ? { heading_level: chunk.metadata.headingLevel } : {})
     }
   };
+}
+
+type QuestionAnswerBlock = {
+  question: string;
+  answer: string;
+};
+
+function parseQuestionAnswerChunks(articleText: string): QuestionAnswerBlock[] {
+  if (!/q(?:uesti?on|uesion)\s+\d+\s*:/i.test(articleText)) {
+    return [];
+  }
+
+  const blocks: QuestionAnswerBlock[] = [];
+  const questionPattern = /^\s*(Q(?:uesti?on|uesion)\s+\d+\s*:\s*.+?)\s*$/gim;
+  const matches = [...articleText.matchAll(questionPattern)];
+
+  for (let index = 0; index < matches.length; index += 1) {
+    const match = matches[index];
+    const nextMatch = matches[index + 1];
+    const question = normalizeQuestion(match[1] ?? "");
+    const blockStart = (match.index ?? 0) + match[0].length;
+    const blockEnd = nextMatch?.index ?? articleText.length;
+    const blockText = articleText.slice(blockStart, blockEnd);
+    const answer = extractAnswerText(blockText);
+
+    if (!question || !answer) {
+      continue;
+    }
+
+    blocks.push({
+      question,
+      answer
+    });
+  }
+
+  if (blocks.length === 0) {
+    return [];
+  }
+
+  return blocks.map((block) => ({
+    question: block.question,
+    answer: block.answer
+  }));
+}
+
+function mapQuestionAnswerChunk(
+  block: QuestionAnswerBlock,
+  chunkIndex: number,
+  source: TjcOrgArticleSource,
+  title: string
+): TjcOrgArticleChunk {
+  return {
+    chunkIndex,
+    chunkText: block.answer,
+    heading: block.question,
+    topic: block.question,
+    excerpt: createExcerpt(block.answer),
+    metadata: {
+      profile: TJC_ORG_ARTICLE_PROFILE,
+      ...TJC_ORG_SOURCE_METADATA,
+      source_file_path: source.sourceFilePath,
+      source_file_name: source.sourceFileName,
+      article_title: title,
+      article_format: source.extension.slice(1),
+      section_type: "resolution",
+      unit_type: "question_answer",
+      unit_id: buildUnitId(block.question, chunkIndex),
+      question: block.question,
+      chunk_part_index: 0,
+      chunk_part_count: 1,
+      word_count: countWords(block.answer),
+      paragraph_count: block.answer.split(/\n\s*\n/g).filter((paragraph) => paragraph.trim().length > 0).length
+    }
+  };
+}
+
+function normalizeQuestion(question: string) {
+  return question.replace(/^Quesion/i, "Question").replace(/^Queston/i, "Question").replace(/\s+/g, " ").trim();
+}
+
+function extractAnswerText(blockText: string) {
+  const answerMatch = blockText.match(/^\s*An?sw?ser\s*:\s*([\s\S]*)$/im) ?? blockText.match(/^\s*Answer\s*:\s*([\s\S]*)$/im);
+  const answerText = answerMatch?.[1] ?? blockText;
+
+  return answerText
+    .replace(/^\s*An?sw?ser\s*:\s*/i, "")
+    .replace(/^\s*Answer\s*:\s*/i, "")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+function buildUnitId(question: string, fallbackIndex: number) {
+  const questionNumber = question.match(/^Question\s+(\d+)/i)?.[1];
+  return questionNumber ? `question-${questionNumber}` : `question-${fallbackIndex + 1}`;
+}
+
+function createExcerpt(text: string) {
+  const words = text.replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
+  const excerpt = words.slice(0, 45).join(" ");
+  return words.length > 45 ? `${excerpt}...` : excerpt;
+}
+
+function countWords(text: string) {
+  return text.trim().split(/\s+/).filter(Boolean).length;
 }
 
 function titleFromFileName(fileName: string) {
