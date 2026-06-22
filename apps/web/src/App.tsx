@@ -516,17 +516,10 @@ function SearchResultCard({
             {formatMetadata([result.documentType, result.documentDate])}
           </p>
         </div>
-        <span className="rank">Score {formatRank(result.rank)}</span>
+        <ScoreInfo result={result} />
       </div>
 
       <HighlightedExcerpt text={result.excerpt} />
-
-      <div className="score-details" aria-label="Score details">
-        <span>{formatMatchSource(result.matchSource)}</span>
-        <span>Keyword {formatScore(result.keywordScore)}</span>
-        <span>Semantic {formatScore(result.semanticScore)}</span>
-      </div>
-      <p className="score-note">{result.scoreExplanation}</p>
 
       <div className="result-meta">
         <span>{result.sourceName ?? result.sourceFileName}</span>
@@ -779,15 +772,35 @@ function NearbySearchResult({
         {formatMetadata([result.documentType, result.documentDate])}
       </p>
       <HighlightedExcerpt text={result.excerpt} />
-      <div className="score-details compact" aria-label="Score details">
-        <span>{formatMatchSource(result.matchSource)}</span>
-        <span>Score {formatRank(result.rank)}</span>
-      </div>
+      <ScoreInfo result={result} compact />
       <p className="result-meta">{result.sourceFileName}</p>
       <button className="context-button" type="button" onClick={() => onOpen(result, rank)}>
         Open
       </button>
     </article>
+  );
+}
+
+function ScoreInfo({ compact = false, result }: { compact?: boolean; result: SearchResult }) {
+  const scoreParts = getScoreParts(result);
+
+  return (
+    <details className={compact ? "score-info compact" : "score-info"}>
+      <summary aria-label="Show why this result appears">i</summary>
+      <div className="score-popover">
+        <p className="score-popover-title">Why this result appears</p>
+        <p>{getScoreReason(result)}</p>
+        {scoreParts.length > 0 ? (
+          <div className="score-details" aria-label="Score details">
+            {scoreParts.map((part) => (
+              <span key={part.label}>
+                {part.label} {part.value}
+              </span>
+            ))}
+          </div>
+        ) : null}
+      </div>
+    </details>
   );
 }
 
@@ -904,22 +917,45 @@ function formatMetadata(parts: Array<string | null>) {
   return presentParts.length > 0 ? ` - ${presentParts.join(" - ")}` : "";
 }
 
-function formatRank(rank: number) {
-  return rank.toFixed(3).replace(/0+$/, "").replace(/\.$/, "");
-}
-
 function formatScore(score: number) {
   return score.toFixed(2);
 }
 
-function formatMatchSource(matchSource: SearchResult["matchSource"]) {
-  if (matchSource === "hybrid") {
-    return "Keyword + semantic";
+function getScoreParts(result: SearchResult) {
+  const parts: Array<{ label: string; value: string }> = [];
+
+  if (result.keywordScore > 0) {
+    parts.push({
+      label: "Keyword",
+      value: formatScore(result.keywordScore)
+    });
   }
 
-  if (matchSource === "semantic") {
-    return "Semantic";
+  if (result.semanticScore > 0) {
+    parts.push({
+      label: "Semantic",
+      value: formatScore(result.semanticScore)
+    });
   }
 
-  return "Keyword";
+  return parts;
+}
+
+function getScoreReason(result: SearchResult) {
+  const hasKeywordScore = result.keywordScore > 0;
+  const hasSemanticScore = result.semanticScore > 0;
+
+  if (hasKeywordScore && hasSemanticScore) {
+    return "This source matched words from your search and was also close in stored meaning, so both signals helped rank it.";
+  }
+
+  if (hasKeywordScore) {
+    return "This source matched words from your search in its title, headings, keywords, or text.";
+  }
+
+  if (hasSemanticScore) {
+    return "This source did not directly match the words, but the stored similarity data considered it related.";
+  }
+
+  return "This source was returned by the search ranking, but no separate score details were available.";
 }

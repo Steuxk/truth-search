@@ -289,16 +289,6 @@ h1 {
   font-weight: 700;
 }
 
-.rank {
-  flex: 0 0 auto;
-  border: 1px solid #d3ddd7;
-  border-radius: 999px;
-  padding: 4px 9px;
-  color: #40524c;
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-
 .source-badge {
   display: inline-flex;
   margin-bottom: 8px;
@@ -330,10 +320,6 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
-  margin: -2px 0 10px;
-}
-
-.score-details.compact {
   margin: 10px 0;
 }
 
@@ -347,16 +333,63 @@ h1 {
   font-weight: 700;
 }
 
-.score-note {
-  margin: -2px 0 12px;
-  color: #60716b;
-  font-size: 0.88rem;
-}
-
 .result-meta {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 14px;
+}
+
+.score-info {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.score-info summary {
+  display: inline-grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid #d3ddd7;
+  border-radius: 999px;
+  background: #fffdf8;
+  color: #40524c;
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 900;
+  list-style: none;
+}
+
+.score-info summary::-webkit-details-marker {
+  display: none;
+}
+
+.score-info summary:hover {
+  border-color: #2c7667;
+  color: #2f665d;
+}
+
+.score-popover {
+  position: absolute;
+  top: 38px;
+  right: 0;
+  z-index: 2;
+  width: min(280px, calc(100vw - 48px));
+  border: 1px solid #cad5cf;
+  border-radius: 8px;
+  padding: 12px;
+  background: #fffdf8;
+  box-shadow: 0 12px 28px rgb(16 35 31 / 14%);
+  color: #40524c;
+  font-size: 0.88rem;
+}
+
+.score-popover p {
+  margin: 0;
+}
+
+.score-popover-title {
+  color: #10231f;
+  font-weight: 800;
 }
 
 .context-button,
@@ -566,7 +599,7 @@ h1 {
     display: block;
   }
 
-  .rank {
+  .score-info {
     display: inline-block;
     margin-top: 10px;
   }
