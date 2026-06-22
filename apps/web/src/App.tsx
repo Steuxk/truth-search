@@ -522,8 +522,9 @@ function SearchResultCard({
       <HighlightedExcerpt text={result.excerpt} />
 
       <div className="result-meta">
-        <span>{result.sourceName ?? result.sourceFileName}</span>
-        <span>{result.sourceFileName}</span>
+        {getResultSourceLabels(result).map((label) => (
+          <span key={label}>{label}</span>
+        ))}
         {result.matchedKeywords.length > 0 ? <span>Matched keywords: {result.matchedKeywords.join(", ")}</span> : null}
       </div>
 
@@ -915,6 +916,11 @@ function writeLocation(path: string, replace = false) {
 function formatMetadata(parts: Array<string | null>) {
   const presentParts = parts.filter((part): part is string => Boolean(part));
   return presentParts.length > 0 ? ` - ${presentParts.join(" - ")}` : "";
+}
+
+function getResultSourceLabels(result: SearchResult) {
+  const labels = [result.sourceName, result.sourceFileName].filter((label): label is string => Boolean(label));
+  return [...new Set(labels)];
 }
 
 function formatScore(score: number) {
