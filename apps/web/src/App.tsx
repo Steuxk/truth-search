@@ -352,11 +352,6 @@ function SearchView({
 
   return (
     <>
-      <p className="intro">
-        Search private research documents by source and context. Results are source material from imported document
-        chunks, not generated answers.
-      </p>
-
       <form className="search-form" onSubmit={handleSubmit}>
         <label htmlFor="search-query">Search documents</label>
         <div className="search-row">
