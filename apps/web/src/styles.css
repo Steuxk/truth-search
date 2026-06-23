@@ -313,6 +313,11 @@ h1 {
 }
 
 .excerpt {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   margin: 14px 0;
   color: #263631;
 }
