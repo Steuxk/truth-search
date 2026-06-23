@@ -326,6 +326,11 @@ h1 {
   color: #40524c;
 }
 
+.result-card .excerpt {
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
 .excerpt mark {
   border-radius: 4px;
   padding: 0 2px;
