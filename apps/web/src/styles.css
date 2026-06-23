@@ -177,6 +177,18 @@ h1 {
   background: #eef8f4;
 }
 
+.search-footer {
+  margin-top: 34px;
+  border-top: 1px solid #d9ded8;
+  padding-top: 16px;
+  color: #60716b;
+  font-size: 0.9rem;
+}
+
+.search-footer p {
+  margin: 0;
+}
+
 .notice-state {
   margin-top: 28px;
   border-left: 4px solid #2c7667;
@@ -444,8 +456,7 @@ h1 {
 }
 
 .view-heading p,
-.description,
-.source-note {
+.description {
   margin: 6px 0 0;
   color: #4b5b55;
 }

@@ -379,7 +379,17 @@ function SearchView({
       />
 
       {hasActiveSearch ? <BasicBeliefs onSelect={(belief) => void runSearch(belief)} /> : null}
+
+      <SearchFooter />
     </>
+  );
+}
+
+function SearchFooter() {
+  return (
+    <footer className="search-footer">
+      <p>Search results are imported source content, not generated commentary.</p>
+    </footer>
   );
 }
 
@@ -516,13 +526,6 @@ function SearchResultCard({
 
       <HighlightedExcerpt text={result.excerpt} />
 
-      <div className="result-meta">
-        {getResultSourceLabels(result).map((label) => (
-          <span key={label}>{label}</span>
-        ))}
-        {result.matchedKeywords.length > 0 ? <span>Matched keywords: {result.matchedKeywords.join(", ")}</span> : null}
-      </div>
-
       <button
         className="context-button"
         type="button"
@@ -534,7 +537,7 @@ function SearchResultCard({
           })
         }
       >
-        Open source context
+        View details
       </button>
     </article>
   );
@@ -630,7 +633,7 @@ function DocumentDetailView({ detail, errorMessage, status, onBack, onOpenChunk 
                 {chunk.excerpt ? <p className="excerpt plain">{chunk.excerpt}</p> : null}
                 <ChunkTags chunk={chunk} />
                 <button className="context-button" type="button" onClick={() => onOpenChunk(chunk.id)}>
-                  Open source context
+                  View details
                 </button>
               </article>
             ))}
@@ -685,7 +688,6 @@ function ChunkDetailView({
               {detail.document.title}
               {formatMetadata([detail.document.documentType, detail.document.date])}
             </p>
-            <p className="source-note">The text below is imported source content, not generated commentary.</p>
             <button className="secondary-button" type="button" onClick={() => onOpenDocument(detail.document.id)}>
               Open document
             </button>
@@ -911,11 +913,6 @@ function writeLocation(path: string, replace = false) {
 function formatMetadata(parts: Array<string | null>) {
   const presentParts = parts.filter((part): part is string => Boolean(part));
   return presentParts.length > 0 ? ` - ${presentParts.join(" - ")}` : "";
-}
-
-function getResultSourceLabels(result: SearchResult) {
-  const labels = [result.sourceName, result.sourceFileName].filter((label): label is string => Boolean(label));
-  return [...new Set(labels)];
 }
 
 function formatScore(score: number) {
