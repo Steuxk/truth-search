@@ -710,13 +710,13 @@ function ChunkDetailView({
               <div className="nearby-grid">
                 <NearbySearchResult
                   label="Previous search result"
-                  rank={searchContext.resultIndex - 1}
+                  rank={getPreviousSearchResultRank(searchContext)}
                   result={searchContext.previousSearchResult}
                   onOpen={onOpenNearbySearch}
                 />
                 <NearbySearchResult
                   label="Next search result"
-                  rank={searchContext.resultIndex + 1}
+                  rank={getNextSearchResultRank(searchContext)}
                   result={searchContext.nextSearchResult}
                   onOpen={onOpenNearbySearch}
                 />
@@ -777,6 +777,14 @@ function NearbySearchResult({
       </button>
     </article>
   );
+}
+
+function getPreviousSearchResultRank(searchContext: NonNullable<ChunkDetailResponse["searchContext"]>) {
+  return searchContext.resultIndex > 1 ? searchContext.resultIndex - 1 : searchContext.resultCount;
+}
+
+function getNextSearchResultRank(searchContext: NonNullable<ChunkDetailResponse["searchContext"]>) {
+  return searchContext.resultIndex < searchContext.resultCount ? searchContext.resultIndex + 1 : 1;
 }
 
 function ScoreInfo({ compact = false, result }: { compact?: boolean; result: SearchResult }) {

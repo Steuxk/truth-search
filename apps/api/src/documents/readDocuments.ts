@@ -178,11 +178,15 @@ async function getSearchContext(chunkId: string, query: ChunkDetailQuery): Promi
     return null;
   }
 
+  const hasSearchNeighbors = visibleResults.length > 1;
+
   return {
     currentResult: visibleResults[currentResultIndex],
-    previousSearchResult: currentResultIndex > 0 ? visibleResults[currentResultIndex - 1] : null,
+    previousSearchResult: hasSearchNeighbors
+      ? visibleResults[currentResultIndex > 0 ? currentResultIndex - 1 : visibleResults.length - 1]
+      : null,
     nextSearchResult:
-      currentResultIndex < visibleResults.length - 1 ? visibleResults[currentResultIndex + 1] : null,
+      hasSearchNeighbors ? visibleResults[currentResultIndex < visibleResults.length - 1 ? currentResultIndex + 1 : 0] : null,
     query: searchResponse.query,
     resultIndex: currentResultIndex + 1,
     resultCount: searchResponse.resultCount
