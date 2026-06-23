@@ -524,7 +524,7 @@ function SearchResultCard({
         <ScoreInfo result={result} />
       </div>
 
-      <HighlightedExcerpt text={result.excerpt} />
+      <HighlightedExcerpt maxCharacters={420} text={result.excerpt} />
 
       <button
         className="context-button"
@@ -630,7 +630,7 @@ function DocumentDetailView({ detail, errorMessage, status, onBack, onOpenChunk 
               <article className="chunk-card" key={chunk.id}>
                 <p className="chunk-index">Chunk {chunk.chunkIndex + 1}</p>
                 <h3>{chunk.heading ?? chunk.topic ?? "Untitled section"}</h3>
-                {chunk.excerpt ? <p className="excerpt plain">{chunk.excerpt}</p> : null}
+                {chunk.excerpt ? <p className="excerpt plain">{truncateText(chunk.excerpt, 360)}</p> : null}
                 <ChunkTags chunk={chunk} />
                 <button className="context-button" type="button" onClick={() => onOpenChunk(chunk.id)}>
                   View details
@@ -769,7 +769,7 @@ function NearbySearchResult({
         {result.documentTitle}
         {formatMetadata([result.documentType, result.documentDate])}
       </p>
-      <HighlightedExcerpt text={result.excerpt} />
+      <HighlightedExcerpt maxCharacters={320} text={result.excerpt} />
       <ScoreInfo result={result} compact />
       <p className="result-meta">{result.sourceFileName}</p>
       <button className="context-button" type="button" onClick={() => onOpen(result, rank)}>
@@ -849,31 +849,74 @@ function ChunkTags({ chunk }: { chunk: Pick<ChunkContext, "bibleReferences" | "k
   );
 }
 
-function HighlightedExcerpt({ text }: { text: string }) {
-  const parts = text.split(/(\[\[|\]\])/);
-  let highlighted = false;
+function HighlightedExcerpt({ maxCharacters = 320, text }: { maxCharacters?: number; text: string }) {
+  const { segments, truncated } = truncateHighlightedText(text, maxCharacters);
 
   return (
     <p className="excerpt">
-      {parts.map((part, index) => {
-        if (part === "[[") {
-          highlighted = true;
-          return null;
-        }
-
-        if (part === "]]") {
-          highlighted = false;
-          return null;
-        }
-
-        return highlighted ? (
-          <mark key={`${part}-${index}`}>{part}</mark>
+      {segments.map((segment, index) =>
+        segment.highlighted ? (
+          <mark key={`${segment.text}-${index}`}>{segment.text}</mark>
         ) : (
-          <span key={`${part}-${index}`}>{part}</span>
-        );
-      })}
+          <span key={`${segment.text}-${index}`}>{segment.text}</span>
+        )
+      )}
+      {truncated ? <span>...</span> : null}
     </p>
   );
+}
+
+function truncateHighlightedText(text: string, maxCharacters: number) {
+  const parts = text.split(/(\[\[|\]\])/);
+  const segments: Array<{ highlighted: boolean; text: string }> = [];
+  let highlighted = false;
+  let remainingCharacters = maxCharacters;
+
+  for (const part of parts) {
+    if (part === "[[") {
+      highlighted = true;
+      continue;
+    }
+
+    if (part === "]]") {
+      highlighted = false;
+      continue;
+    }
+
+    if (!part) {
+      continue;
+    }
+
+    if (remainingCharacters <= 0) {
+      return { segments, truncated: true };
+    }
+
+    if (part.length <= remainingCharacters) {
+      segments.push({ highlighted, text: part });
+      remainingCharacters -= part.length;
+      continue;
+    }
+
+    segments.push({
+      highlighted,
+      text: trimTrailingPunctuation(part.slice(0, remainingCharacters))
+    });
+    return { segments, truncated: true };
+  }
+
+  return { segments, truncated: false };
+}
+
+function truncateText(text: string, maxCharacters: number) {
+  if (text.length <= maxCharacters) {
+    return text;
+  }
+
+  return `${trimTrailingPunctuation(text.slice(0, maxCharacters))}...`;
+}
+
+function trimTrailingPunctuation(text: string) {
+  return text.replace(/\s+/g, " ").replace(/[\s,;:.]+$/, "").trim();
 }
 
 function buildChunkPath(chunkId: string, searchContext?: SearchNavigationContext) {

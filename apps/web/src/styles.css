@@ -327,8 +327,8 @@ h1 {
 }
 
 .result-card .excerpt {
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
 }
 
 .excerpt mark {

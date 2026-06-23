@@ -57,7 +57,7 @@ export async function searchHybridDocuments(query: SearchQuery): Promise<SearchR
           'english',
           c.chunk_text,
           search_input.query,
-          'StartSel=[[, StopSel=]], MaxWords=34, MinWords=16, ShortWord=3, HighlightAll=false'
+          'StartSel=[[, StopSel=]], MaxWords=72, MinWords=28, ShortWord=3, HighlightAll=false'
         ) as headline,
         d.source_file_name as "sourceFileName",
         c.metadata ->> 'source_type' as "sourceType",
