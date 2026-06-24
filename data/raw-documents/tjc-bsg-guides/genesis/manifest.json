@@ -1,0 +1,423 @@
+{
+  "source": "tjc_bsg",
+  "guideTitle": "Genesis",
+  "guideUrl": "https://bsg.tjc.org/tjc_bsg_guide/genesis/",
+  "downloadedAt": "2026-06-24T20:16:21.456Z",
+  "outputDirectory": "data/raw-documents/tjc-bsg-guides/genesis",
+  "pageCount": 59,
+  "pages": [
+    {
+      "order": 1,
+      "title": "Suggestions for Bible Study",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/genesis/?type=suggest",
+      "fileName": "001-suggestions-for-bible-study.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/001-suggestions-for-bible-study.html"
+    },
+    {
+      "order": 2,
+      "title": "Using This Guide",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/genesis/?type=using",
+      "fileName": "002-using-this-guide.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/002-using-this-guide.html"
+    },
+    {
+      "order": 3,
+      "title": "The Everlasting Inheritance",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/genesis/?type=intro",
+      "fileName": "003-the-everlasting-inheritance.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/003-the-everlasting-inheritance.html"
+    },
+    {
+      "order": 4,
+      "title": "The Beginning",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-2/?guide_id=793",
+      "fileName": "004-the-beginning.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/004-the-beginning.html"
+    },
+    {
+      "order": 5,
+      "title": "The Beginning (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-3/?guide_id=793",
+      "fileName": "005-the-beginning-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/005-the-beginning-2.html"
+    },
+    {
+      "order": 6,
+      "title": "The Creation of Man and Woman",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-4/?guide_id=793",
+      "fileName": "006-the-creation-of-man-and-woman.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/006-the-creation-of-man-and-woman.html"
+    },
+    {
+      "order": 7,
+      "title": "The Fall of Man",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-5/?guide_id=793",
+      "fileName": "007-the-fall-of-man.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/007-the-fall-of-man.html"
+    },
+    {
+      "order": 8,
+      "title": "The Two Brothers",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-6/?guide_id=793",
+      "fileName": "008-the-two-brothers.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/008-the-two-brothers.html"
+    },
+    {
+      "order": 9,
+      "title": "The Two Legacies",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-7/?guide_id=793",
+      "fileName": "009-the-two-legacies.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/009-the-two-legacies.html"
+    },
+    {
+      "order": 10,
+      "title": "The Great Wickedness",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-8/?guide_id=793",
+      "fileName": "010-the-great-wickedness.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/010-the-great-wickedness.html"
+    },
+    {
+      "order": 11,
+      "title": "The Great Flood",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-9/?guide_id=793",
+      "fileName": "011-the-great-flood.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/011-the-great-flood.html"
+    },
+    {
+      "order": 12,
+      "title": "The Earth Was Dried",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-10/?guide_id=793",
+      "fileName": "012-the-earth-was-dried.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/012-the-earth-was-dried.html"
+    },
+    {
+      "order": 13,
+      "title": "God's Covenant With Noah",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-11/?guide_id=793",
+      "fileName": "013-gods-covenant-with-noah.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/013-gods-covenant-with-noah.html"
+    },
+    {
+      "order": 14,
+      "title": "The Descendants of Noah",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-12/?guide_id=793",
+      "fileName": "014-the-descendants-of-noah.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/014-the-descendants-of-noah.html"
+    },
+    {
+      "order": 15,
+      "title": "The Calling of Abram",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-13/?guide_id=793",
+      "fileName": "015-the-calling-of-abram.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/015-the-calling-of-abram.html"
+    },
+    {
+      "order": 16,
+      "title": "From Egypt to the South",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-14/?guide_id=793",
+      "fileName": "016-from-egypt-to-the-south.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/016-from-egypt-to-the-south.html"
+    },
+    {
+      "order": 17,
+      "title": "The Battle of the Kings",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-15/?guide_id=793",
+      "fileName": "017-the-battle-of-the-kings.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/017-the-battle-of-the-kings.html"
+    },
+    {
+      "order": 18,
+      "title": "God's Covenant With Abram",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-16/?guide_id=793",
+      "fileName": "018-gods-covenant-with-abram.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/018-gods-covenant-with-abram.html"
+    },
+    {
+      "order": 19,
+      "title": "The Maid-Servant and Her Son",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-17/?guide_id=793",
+      "fileName": "019-the-maid-servant-and-her-son.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/019-the-maid-servant-and-her-son.html"
+    },
+    {
+      "order": 20,
+      "title": "The Sign of the Covenant",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-18/?guide_id=793",
+      "fileName": "020-the-sign-of-the-covenant.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/020-the-sign-of-the-covenant.html"
+    },
+    {
+      "order": 21,
+      "title": "Hospitality and Intercession",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-19/?guide_id=793",
+      "fileName": "021-hospitality-and-intercession.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/021-hospitality-and-intercession.html"
+    },
+    {
+      "order": 22,
+      "title": "Punishment and Deliverance",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-20/?guide_id=793",
+      "fileName": "022-punishment-and-deliverance.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/022-punishment-and-deliverance.html"
+    },
+    {
+      "order": 23,
+      "title": "The King and the Prophet",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-21/?guide_id=793",
+      "fileName": "023-the-king-and-the-prophet.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/023-the-king-and-the-prophet.html"
+    },
+    {
+      "order": 24,
+      "title": "The Promised Heir",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-22/?guide_id=793",
+      "fileName": "024-the-promised-heir.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/024-the-promised-heir.html"
+    },
+    {
+      "order": 25,
+      "title": "The Test of Abraham",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-23/?guide_id=793",
+      "fileName": "025-the-test-of-abraham.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/025-the-test-of-abraham.html"
+    },
+    {
+      "order": 26,
+      "title": "The Purchased Land",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-24/?guide_id=793",
+      "fileName": "026-the-purchased-land.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/026-the-purchased-land.html"
+    },
+    {
+      "order": 27,
+      "title": "The Appointed One (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-25/?guide_id=793",
+      "fileName": "027-the-appointed-one-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/027-the-appointed-one-1.html"
+    },
+    {
+      "order": 28,
+      "title": "The Appointed One (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-26/?guide_id=793",
+      "fileName": "028-the-appointed-one-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/028-the-appointed-one-2.html"
+    },
+    {
+      "order": 29,
+      "title": "The Birth of the Two Nations",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-27/?guide_id=793",
+      "fileName": "029-the-birth-of-the-two-nations.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/029-the-birth-of-the-two-nations.html"
+    },
+    {
+      "order": 30,
+      "title": "The Enmity in Gerar",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-28/?guide_id=793",
+      "fileName": "030-the-enmity-in-gerar.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/030-the-enmity-in-gerar.html"
+    },
+    {
+      "order": 31,
+      "title": "Blessings and Anti-Blessings",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-29/?guide_id=793",
+      "fileName": "031-blessings-and-anti-blessings.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/031-blessings-and-anti-blessings.html"
+    },
+    {
+      "order": 32,
+      "title": "The Dream At Bethel",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-30/?guide_id=793",
+      "fileName": "032-the-dream-at-bethel.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/032-the-dream-at-bethel.html"
+    },
+    {
+      "order": 33,
+      "title": "Servitude Out of Love",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-31/?guide_id=793",
+      "fileName": "033-servitude-out-of-love.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/033-servitude-out-of-love.html"
+    },
+    {
+      "order": 34,
+      "title": "The Wrestlings of Two Sisters",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-32/?guide_id=793",
+      "fileName": "034-the-wrestlings-of-two-sisters.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/034-the-wrestlings-of-two-sisters.html"
+    },
+    {
+      "order": 35,
+      "title": "The Calling of Jacob",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-33/?guide_id=793",
+      "fileName": "035-the-calling-of-jacob.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/035-the-calling-of-jacob.html"
+    },
+    {
+      "order": 36,
+      "title": "The Covenant of Witness",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-34/?guide_id=793",
+      "fileName": "036-the-covenant-of-witness.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/036-the-covenant-of-witness.html"
+    },
+    {
+      "order": 37,
+      "title": "The Wrestling With God",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-35/?guide_id=793",
+      "fileName": "037-the-wrestling-with-god.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/037-the-wrestling-with-god.html"
+    },
+    {
+      "order": 38,
+      "title": "The Meeting of Two Brothers",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-36/?guide_id=793",
+      "fileName": "038-the-meeting-of-two-brothers.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/038-the-meeting-of-two-brothers.html"
+    },
+    {
+      "order": 39,
+      "title": "Violation and Vengeance",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-37/?guide_id=793",
+      "fileName": "039-violation-and-vengeance.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/039-violation-and-vengeance.html"
+    },
+    {
+      "order": 40,
+      "title": "The Return To Bethel",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-38/?guide_id=793",
+      "fileName": "040-the-return-to-bethel.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/040-the-return-to-bethel.html"
+    },
+    {
+      "order": 41,
+      "title": "The Lineage of Esau",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-39/?guide_id=793",
+      "fileName": "041-the-lineage-of-esau.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/041-the-lineage-of-esau.html"
+    },
+    {
+      "order": 42,
+      "title": "The Master of Dreams (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-40/?guide_id=793",
+      "fileName": "042-the-master-of-dreams-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/042-the-master-of-dreams-1.html"
+    },
+    {
+      "order": 43,
+      "title": "The Master of Dreams (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-41/?guide_id=793",
+      "fileName": "043-the-master-of-dreams-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/043-the-master-of-dreams-2.html"
+    },
+    {
+      "order": 44,
+      "title": "The Righteous One",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/lesson-42/?guide_id=793",
+      "fileName": "044-the-righteous-one.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/044-the-righteous-one.html"
+    },
+    {
+      "order": 45,
+      "title": "The Overseer and the Seductress",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/lesson-43/?guide_id=793",
+      "fileName": "045-the-overseer-and-the-seductress.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/045-the-overseer-and-the-seductress.html"
+    },
+    {
+      "order": 46,
+      "title": "The Interpreter of Dreams",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-44/?guide_id=793",
+      "fileName": "046-the-interpreter-of-dreams.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/046-the-interpreter-of-dreams.html"
+    },
+    {
+      "order": 47,
+      "title": "The Dreams of Pharaoh",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/lesson-45/?guide_id=793",
+      "fileName": "047-the-dreams-of-pharaoh.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/047-the-dreams-of-pharaoh.html"
+    },
+    {
+      "order": 48,
+      "title": "The Overseer of Egypt",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/lesson-46/?guide_id=793",
+      "fileName": "048-the-overseer-of-egypt.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/048-the-overseer-of-egypt.html"
+    },
+    {
+      "order": 49,
+      "title": "The Guilty Brothers",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/lesson-47/?guide_id=793",
+      "fileName": "049-the-guilty-brothers.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/049-the-guilty-brothers.html"
+    },
+    {
+      "order": 50,
+      "title": "The Troubled Brothers",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/lesson-48/?guide_id=793",
+      "fileName": "050-the-troubled-brothers.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/050-the-troubled-brothers.html"
+    },
+    {
+      "order": 51,
+      "title": "The Intercession of A Brother",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/lesson-49/?guide_id=793",
+      "fileName": "051-the-intercession-of-a-brother.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/051-the-intercession-of-a-brother.html"
+    },
+    {
+      "order": 52,
+      "title": "The Revelation of the Lost Son",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/lesson-50/?guide_id=793",
+      "fileName": "052-the-revelation-of-the-lost-son.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/052-the-revelation-of-the-lost-son.html"
+    },
+    {
+      "order": 53,
+      "title": "The Migration To Egypt",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/lesson-51/?guide_id=793",
+      "fileName": "053-the-migration-to-egypt.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/053-the-migration-to-egypt.html"
+    },
+    {
+      "order": 54,
+      "title": "The Overseer and His Family",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-52/?guide_id=793",
+      "fileName": "054-the-overseer-and-his-family.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/054-the-overseer-and-his-family.html"
+    },
+    {
+      "order": 55,
+      "title": "The Blessing of Jacob",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-53/?guide_id=793",
+      "fileName": "055-the-blessing-of-jacob.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/055-the-blessing-of-jacob.html"
+    },
+    {
+      "order": 56,
+      "title": "The Prophesies of Jacob (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-54/?guide_id=793",
+      "fileName": "056-the-prophesies-of-jacob-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/056-the-prophesies-of-jacob-1.html"
+    },
+    {
+      "order": 57,
+      "title": "The Prophesies of Jacob (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-55/?guide_id=793",
+      "fileName": "057-the-prophesies-of-jacob-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/057-the-prophesies-of-jacob-2.html"
+    },
+    {
+      "order": 58,
+      "title": "The Promise Holders (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-56/?guide_id=793",
+      "fileName": "058-the-promise-holders-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/058-the-promise-holders-1.html"
+    },
+    {
+      "order": 59,
+      "title": "The Promise Holders (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/genesis-57/?guide_id=793",
+      "fileName": "059-the-promise-holders-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/genesis/059-the-promise-holders-2.html"
+    }
+  ]
+}

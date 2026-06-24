@@ -218,6 +218,23 @@ Run the import after Postgres is running and migrations have been applied:
 npm run import:tjc-org
 ```
 
+## Download TJC Bible Study Guide HTML
+
+TJC Bible Study Guide table-of-contents pages can be downloaded into raw documents for a later HTML-to-Markdown processing step:
+
+```bash
+npm run download:bsg-guide -- --guide genesis
+npm run download:bsg-guide -- --guide matthew
+```
+
+By default, files are written to:
+
+```bash
+data/raw-documents/tjc-bsg-guides/<guide-slug>
+```
+
+Each guide folder includes ordered HTML files and a `manifest.json` with the original URL, title, order, and source filename for every downloaded page. Use `--dry-run` to preview the TOC links without writing files.
+
 Set `TJC_ORG_ARTICLES_DIR=/absolute/path/to/articles` to import from another folder. Imported chunks are marked with official source metadata such as `source_type: ia_official`, `source_name: tjc.org`, and `source_priority: official`. Re-running the import replaces chunks for the same source file instead of duplicating them.
 
 Start the backend:
