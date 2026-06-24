@@ -1,0 +1,18 @@
+{
+  "importedAt": "2026-06-24T10:05:12.951Z",
+  "profile": "ia_trc_resolutions",
+  "reviewJsonPath": "data/processed/review/IA-TRC-Resolutions-English-2025-Edition.review.json",
+  "document": {
+    "id": "bef063f3-5bec-4d43-b46c-a00a82aee313",
+    "title": "IA TRC Resolutions (English) - 2025 Edition",
+    "sourceFilePath": "data/raw-documents/IA TRC Resolutions (English) - 2025 Edition.pdf",
+    "sourceFileName": "IA TRC Resolutions (English) - 2025 Edition.pdf"
+  },
+  "stats": {
+    "meetingsDetected": 6,
+    "proposalsDetected": 68,
+    "resolutionsDetected": 68,
+    "chunksGenerated": 68,
+    "warningCount": 4
+  }
+}

@@ -225,14 +225,25 @@ export function App() {
     }
   }
 
+  function returnHome() {
+    setQuery("");
+    setFeaturedResults([]);
+    setResults([]);
+    setResultCount(0);
+    setSearchStatus("idle");
+    setSearchError("");
+    setView("search");
+    writeLocation("/");
+  }
+
   return (
     <main className="app-shell">
-      <section className="content-panel" aria-labelledby="page-title">
+      <section className="content-panel" aria-label="Truth Search">
         <header className="app-header">
-          <div>
-            <p className="eyebrow">Local source library</p>
-            <h1 id="page-title">Truth Search</h1>
-          </div>
+          <button className="site-mark" type="button" onClick={returnHome} aria-label="Go to Truth Search home">
+            <span>Truth Search</span>
+            <p>Local source library</p>
+          </button>
           <nav className="view-tabs" aria-label="Primary views">
             <button
               className={view === "search" || (view === "chunk-detail" && chunkBackView === "search") ? "active" : ""}
@@ -352,15 +363,19 @@ function SearchView({
 
   return (
     <>
+      <section className="hero-area" aria-label="Truth Search">
+        <img src="/hero-banner.png" alt="Hand-drawn church community gathered in front of a chapel" />
+      </section>
+
       <form className="search-form" onSubmit={handleSubmit}>
-        <label htmlFor="search-query">Search documents</label>
+        <label htmlFor="search-query">Search the truth archive</label>
         <div className="search-row">
           <input
             id="search-query"
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Try foot washing"
+            placeholder="Try foot washing, baptism, or Sabbath"
           />
           <button type="submit">Search</button>
         </div>
@@ -395,10 +410,9 @@ function SearchFooter() {
 
 function BasicBeliefs({ onSelect }: { onSelect: (belief: string) => void }) {
   return (
-    <section className="basic-beliefs" aria-labelledby="basic-beliefs-title">
+    <section className="basic-beliefs" aria-label="Browse by doctrine">
       <div>
         <p className="eyebrow">Browse by doctrine</p>
-        <h2 id="basic-beliefs-title">Basic Beliefs</h2>
       </div>
       <div className="belief-grid">
         {basicBeliefs.map((belief) => (
@@ -518,7 +532,7 @@ function SearchResultCard({
           <h3>{result.heading ?? result.topic ?? "Untitled section"}</h3>
           <p className="source-line">
             {result.documentTitle}
-            {formatMetadata([result.documentType, result.documentDate])}
+            {formatMetadata([result.documentType, result.meetingDate, result.documentDate])}
           </p>
         </div>
         <ScoreInfo result={result} />
@@ -767,7 +781,7 @@ function NearbySearchResult({
       <p className="nearby-title">{result.heading ?? result.topic ?? "Untitled section"}</p>
       <p className="source-line">
         {result.documentTitle}
-        {formatMetadata([result.documentType, result.documentDate])}
+        {formatMetadata([result.documentType, result.meetingDate, result.documentDate])}
       </p>
       <HighlightedExcerpt maxCharacters={320} text={result.excerpt} />
       <ScoreInfo result={result} compact />

@@ -18,6 +18,7 @@ type SearchRow = {
   documentTitle: string;
   documentType: string | null;
   documentDate: string | null;
+  meetingDate: string | null;
   excerpt: string | null;
   headline: string | null;
   sourceFileName: string;
@@ -52,6 +53,7 @@ export async function searchHybridDocuments(query: SearchQuery): Promise<SearchR
         d.title as "documentTitle",
         d.document_type as "documentType",
         d.date::text as "documentDate",
+        c.metadata ->> 'meeting_date' as "meetingDate",
         c.excerpt,
         ts_headline(
           'english',
@@ -133,6 +135,7 @@ export async function searchHybridDocuments(query: SearchQuery): Promise<SearchR
       "documentTitle",
       "documentType",
       "documentDate",
+      "meetingDate",
       excerpt,
       headline,
       "sourceFileName",
@@ -157,6 +160,7 @@ export async function searchHybridDocuments(query: SearchQuery): Promise<SearchR
     documentTitle: row.documentTitle,
     documentType: row.documentType,
     documentDate: row.documentDate,
+    meetingDate: row.meetingDate,
     excerpt: cleanExcerpt(row.headline ?? row.excerpt ?? ""),
     sourceFileName: row.sourceFileName,
     sourceType: row.sourceType,

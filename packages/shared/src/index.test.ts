@@ -20,6 +20,7 @@ describe("shared API contracts", () => {
           documentTitle: "Study Notes",
           documentType: "markdown",
           documentDate: null,
+          meetingDate: "April 2, 2006",
           excerpt: "A source excerpt with [[foot washing]] highlighted.",
           sourceFileName: "study.md",
           sourceType: null,
@@ -38,6 +39,7 @@ describe("shared API contracts", () => {
 
     assert.equal(parsed.results[0].documentTitle, "Study Notes");
     assert.equal(parsed.results[0].sourceFileName, "study.md");
+    assert.equal(parsed.results[0].meetingDate, "April 2, 2006");
   });
 
   it("coerces and bounds public query parameters", () => {

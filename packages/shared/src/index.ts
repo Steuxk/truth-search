@@ -79,6 +79,7 @@ export const searchResultSchema = z.object({
   documentTitle: z.string(),
   documentType: z.string().nullable(),
   documentDate: z.string().nullable(),
+  meetingDate: z.string().nullable(),
   excerpt: z.string(),
   sourceFileName: z.string(),
   sourceType: z.string().nullable(),

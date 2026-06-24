@@ -12,6 +12,7 @@ type SemanticSearchRow = {
   documentTitle: string;
   documentType: string | null;
   documentDate: string | null;
+  meetingDate: string | null;
   excerpt: string | null;
   sourceFileName: string;
   sourceType: string | null;
@@ -35,6 +36,7 @@ export async function searchSemanticDocuments(query: SearchQuery): Promise<Searc
       d.title as "documentTitle",
       d.document_type as "documentType",
       d.date::text as "documentDate",
+      c.metadata ->> 'meeting_date' as "meetingDate",
       c.excerpt,
       d.source_file_name as "sourceFileName",
       c.metadata ->> 'source_type' as "sourceType",
@@ -62,6 +64,7 @@ export async function searchSemanticDocuments(query: SearchQuery): Promise<Searc
     documentTitle: row.documentTitle,
     documentType: row.documentType,
     documentDate: row.documentDate,
+    meetingDate: row.meetingDate,
     excerpt: row.excerpt ?? "",
     sourceFileName: row.sourceFileName,
     sourceType: row.sourceType,
