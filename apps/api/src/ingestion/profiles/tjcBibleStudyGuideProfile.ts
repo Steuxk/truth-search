@@ -1,0 +1,505 @@
+import path from "node:path";
+
+export const TJC_BIBLE_STUDY_GUIDE_PROFILE = "tjc_bible_study_guide" as const;
+
+export const TJC_BIBLE_STUDY_GUIDE_SOURCE_METADATA = {
+  source_type: "tjc_bible_study_guide",
+  source_name: "TJC Bible Study Guide",
+  source_priority: "official"
+} as const;
+
+type ContentType = "qa" | "fact";
+
+export type TjcBibleStudyGuideSource = {
+  rawHtml: string;
+  sourceFilePath: string;
+  sourceFileName: string;
+  sourceUrl?: string | null;
+  guideTitle?: string | null;
+  order?: number | null;
+};
+
+export type TjcBibleStudyGuideChunk = {
+  chunkIndex: number;
+  chunkText: string;
+  heading: string | null;
+  topic: string | null;
+  excerpt: string;
+  metadata: Record<string, unknown>;
+};
+
+export type TjcBibleStudyGuideDocument = {
+  profile: typeof TJC_BIBLE_STUDY_GUIDE_PROFILE;
+  title: string;
+  documentType: "bible_study_guide";
+  sourceFileName: string;
+  sourceFilePath: string;
+  sourceUrl: string | null;
+  guideTitle: string | null;
+  bibleBook: string | null;
+  passageReference: string | null;
+  sourceLabel: string;
+  chunks: TjcBibleStudyGuideChunk[];
+};
+
+type ParsedUnit = {
+  contentType: ContentType;
+  sectionHeading: string | null;
+  subsectionHeading: string | null;
+  header: string;
+  question: string | null;
+  answer: string | null;
+  content: string;
+  orderIndex: number;
+};
+
+export function parseTjcBibleStudyGuideProfile(source: TjcBibleStudyGuideSource): TjcBibleStudyGuideDocument {
+  const title = extractLessonTitle(source.rawHtml) ?? titleFromFileName(source.sourceFileName);
+  const guideTitle = normalizeText(source.guideTitle ?? extractGuideTitle(source.rawHtml) ?? "");
+  const bibleBook = fullBibleBookName(extractBibleBook(source.rawHtml) ?? guideTitle);
+  const passageReference = extractBiblePassage(source.rawHtml, bibleBook);
+  const sourceUrl = source.sourceUrl ?? extractSourceUrl(source.rawHtml);
+  const sourceLabel = generateSourceLabel(passageReference);
+  const metadataBase = {
+    profile: TJC_BIBLE_STUDY_GUIDE_PROFILE,
+    ...TJC_BIBLE_STUDY_GUIDE_SOURCE_METADATA,
+    source_file_path: source.sourceFilePath,
+    source_file_name: source.sourceFileName,
+    source_url: sourceUrl,
+    source_label: sourceLabel,
+    guide_title: guideTitle || null,
+    bible_book: bibleBook,
+    passage_reference: passageReference,
+    lesson_title: title,
+    document_order: source.order ?? null
+  };
+  const units = [...extractFactUnits(source.rawHtml), ...extractQuestionAnswerUnits(source.rawHtml)].sort(
+    (left, right) => left.orderIndex - right.orderIndex
+  );
+  const chunks = dedupeUnits(units)
+    .filter((unit) => unit.content.trim().length > 0)
+    .map((unit, chunkIndex): TjcBibleStudyGuideChunk => {
+      const unitId = generateStableUnitId(source.sourceFilePath, unit, chunkIndex);
+      const searchText = createSearchText({
+        guideTitle,
+        passageReference,
+        sectionHeading: unit.sectionHeading,
+        subsectionHeading: unit.subsectionHeading,
+        question: unit.question,
+        content: unit.answer ?? unit.content
+      });
+
+      return {
+        chunkIndex,
+        chunkText: unit.answer ?? unit.content,
+        heading: unit.header,
+        topic: unit.sectionHeading ?? unit.header,
+        excerpt: createExcerpt(unit.answer ?? unit.content),
+        metadata: {
+          ...metadataBase,
+          content_type: unit.contentType,
+          unit_type: unit.contentType === "qa" ? "question_answer" : "fact",
+          unit_id: unitId,
+          stable_chunk_id: unitId,
+          section_heading: unit.sectionHeading,
+          subsection_heading: unit.subsectionHeading,
+          header: unit.header,
+          question: unit.question,
+          answer: unit.answer,
+          content: unit.content,
+          order_index: unit.orderIndex,
+          chunk_part_index: 0,
+          chunk_part_count: 1,
+          search_text: searchText,
+          word_count: countWords(unit.answer ?? unit.content),
+          paragraph_count: countParagraphs(unit.answer ?? unit.content)
+        }
+      };
+    });
+
+  return {
+    profile: TJC_BIBLE_STUDY_GUIDE_PROFILE,
+    title,
+    documentType: "bible_study_guide",
+    sourceFileName: source.sourceFileName,
+    sourceFilePath: source.sourceFilePath,
+    sourceUrl,
+    guideTitle: guideTitle || null,
+    bibleBook,
+    passageReference,
+    sourceLabel,
+    chunks
+  };
+}
+
+export function isIgnoredBibleStudyGuideSectionHeading(heading: string) {
+  const normalized = normalizeHeadingKey(heading);
+  return normalized === "keywordsphrases" || normalized === "keyverse" || normalized === "setting";
+}
+
+export function generateSourceLabel(passageReference: string | null) {
+  return passageReference ? `Bible study guide, ${passageReference}` : "Bible study guide";
+}
+
+export function normalizeBiblePassageReference(reference: string, bibleBook: string | null) {
+  const normalizedReference = normalizeText(reference)
+    .replace(/\bGen\./gi, "Gen")
+    .replace(/\s*[-–]\s*/g, "–")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  if (!normalizedReference) {
+    return null;
+  }
+
+  const book = fullBibleBookName(bibleBook ?? "");
+  const withoutDuplicateBook = book
+    ? normalizedReference.replace(new RegExp(`^${escapeRegExp(book)}\\s+${escapeRegExp(book)}\\s+`, "i"), `${book} `)
+    : normalizedReference;
+
+  if (!book) {
+    return withoutDuplicateBook;
+  }
+
+  if (new RegExp(`^${escapeRegExp(book)}\\b`, "i").test(withoutDuplicateBook)) {
+    return withoutDuplicateBook.replace(new RegExp(`^${escapeRegExp(book)}\\b`, "i"), book);
+  }
+
+  const shortBook = shortBibleBookName(book);
+  if (shortBook && new RegExp(`^${escapeRegExp(shortBook)}\\b`, "i").test(withoutDuplicateBook)) {
+    return withoutDuplicateBook.replace(new RegExp(`^${escapeRegExp(shortBook)}\\b`, "i"), book);
+  }
+
+  return `${book} ${withoutDuplicateBook}`;
+}
+
+function extractFactUnits(html: string): ParsedUnit[] {
+  const section = extractSectionHtml(html, "lesson-did-you-know");
+  if (!section) {
+    return [];
+  }
+
+  const sectionHeading = normalizeDisplayHeading(htmlToPlainText(extractFirstTag(section, "h3") ?? "Did You Know?"));
+  if (isIgnoredBibleStudyGuideSectionHeading(sectionHeading)) {
+    return [];
+  }
+
+  const units: ParsedUnit[] = [];
+  const listItemPattern = /<li\b[^>]*>([\s\S]*?)<\/li>/gi;
+
+  for (const match of section.matchAll(listItemPattern)) {
+    const content = htmlToPlainText(match[1] ?? "");
+
+    if (!isMeaningfulText(content)) {
+      continue;
+    }
+
+    units.push({
+      contentType: "fact",
+      sectionHeading,
+      subsectionHeading: null,
+      header: sectionHeading,
+      question: null,
+      answer: null,
+      content,
+      orderIndex: match.index ?? 0
+    });
+  }
+
+  return units;
+}
+
+function extractQuestionAnswerUnits(html: string): ParsedUnit[] {
+  const contentHtml = extractContentHtml(html);
+  const units: ParsedUnit[] = [];
+  const questionPattern =
+    /<p\b[^>]*class=["'][^"']*\blesson-question\b[^"']*["'][^>]*>([\s\S]*?)<\/p>[\s\S]*?<div\b[^>]*class=["'][^"']*\blesson-answer\b[^"']*\banswer\b[^"']*["'][^>]*>([\s\S]*?)<a\b[^>]*class=["'][^"']*\bhide-answer\b[^"']*["']/gi;
+
+  for (const match of contentHtml.matchAll(questionPattern)) {
+    const question = normalizeQuestion(htmlToPlainText(match[1] ?? ""));
+    const answer = htmlToPlainText(match[2] ?? "");
+
+    if (!question || !answer) {
+      continue;
+    }
+
+    const orderIndex = match.index ?? 0;
+    const sectionHeading = findNearestHeading(contentHtml, orderIndex, "h3");
+    const subsectionHeading = findNearestHeading(contentHtml, orderIndex, "h4");
+    const usableSectionHeading =
+      sectionHeading && !isIgnoredBibleStudyGuideSectionHeading(sectionHeading) ? sectionHeading : null;
+
+    units.push({
+      contentType: "qa",
+      sectionHeading: usableSectionHeading,
+      subsectionHeading,
+      header: question,
+      question,
+      answer,
+      content: answer,
+      orderIndex
+    });
+  }
+
+  return units;
+}
+
+function extractContentHtml(html: string) {
+  const entryContent = html.match(/<div\b[^>]*class=["'][^"']*\bentry-content\b[^"']*["'][^>]*>([\s\S]*?)<\/article>/i)?.[1];
+  return entryContent ?? html;
+}
+
+function extractSectionHtml(html: string, sectionId: string) {
+  const startPattern = new RegExp(`<div\\b[^>]*id=["']${escapeRegExp(sectionId)}["'][^>]*>`, "i");
+  const startMatch = html.match(startPattern);
+
+  if (!startMatch || startMatch.index === undefined) {
+    return null;
+  }
+
+  const start = startMatch.index;
+  const nextSection = html.slice(start + startMatch[0].length).search(/<div\b[^>]*class=["'][^"']*\bbsg-section\b/i);
+  const end = nextSection === -1 ? html.length : start + startMatch[0].length + nextSection;
+  return html.slice(start, end);
+}
+
+function findNearestHeading(html: string, beforeIndex: number, tagName: "h3" | "h4") {
+  const headingPattern = new RegExp(`<${tagName}\\b[^>]*>([\\s\\S]*?)<\\/${tagName}>`, "gi");
+  let nearestHeading: string | null = null;
+
+  for (const match of html.matchAll(headingPattern)) {
+    if ((match.index ?? 0) > beforeIndex) {
+      break;
+    }
+
+    const heading = normalizeDisplayHeading(htmlToPlainText(match[1] ?? ""));
+    if (heading) {
+      nearestHeading = heading;
+    }
+  }
+
+  return nearestHeading;
+}
+
+function extractLessonTitle(html: string) {
+  const titleHtml = html.match(/<h2\b[^>]*class=["'][^"']*\bcpt-title\b[^"']*["'][^>]*>([\s\S]*?)<\/h2>/i)?.[1];
+  if (!titleHtml) {
+    return null;
+  }
+
+  return normalizeText(
+    htmlToPlainText(titleHtml)
+      .replace(/^\d+\s+/, "")
+      .replace(/\s+/g, " ")
+  );
+}
+
+function extractGuideTitle(html: string) {
+  const guideHtml =
+    html.match(/<a\b[^>]*class=["'][^"']*\btoc-item\b[^"']*\btitle\b[^"']*["'][^>]*>[\s\S]*?<span\b[^>]*class=["'][^"']*\bitem-label\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/i)?.[1] ??
+    html.match(/<title>([\s\S]*?)<\/title>/i)?.[1];
+
+  const guideTitle = guideHtml ? htmlToPlainText(guideHtml).replace(/\s+[–-]\s+\d+\s+[–-].*$/i, "") : "";
+  return normalizeText(guideTitle);
+}
+
+function extractBibleBook(html: string) {
+  const bookHtml = html.match(/<div\b[^>]*class=["'][^"']*\bbook\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i)?.[1];
+  return bookHtml ? htmlToPlainText(bookHtml) : null;
+}
+
+function extractBiblePassage(html: string, bibleBook: string | null) {
+  const titleReference = html.match(/<div\b[^>]*class=["'][^"']*\bbook-verses-wrapper\b[^"']*["'][^>]*title=["']([^"']+)["']/i)?.[1];
+  if (titleReference) {
+    return normalizeBiblePassageReference(decodeHtmlEntities(titleReference), bibleBook);
+  }
+
+  const versesHtml = html.match(/<div\b[^>]*class=["'][^"']*\bverses\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i)?.[1];
+  if (versesHtml) {
+    return normalizeBiblePassageReference(htmlToPlainText(versesHtml), bibleBook);
+  }
+
+  return null;
+}
+
+function extractSourceUrl(html: string) {
+  const canonical = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)?.[1];
+  return canonical ? decodeHtmlEntities(canonical) : null;
+}
+
+function extractFirstTag(html: string, tagName: string) {
+  return html.match(new RegExp(`<${tagName}\\b[^>]*>([\\s\\S]*?)<\\/${tagName}>`, "i"))?.[1] ?? null;
+}
+
+function htmlToPlainText(html: string) {
+  return normalizeText(
+    decodeHtmlEntities(
+      html
+        .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
+        .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "")
+        .replace(/<sup\b[^>]*class=["'][^"']*\bbsg-ref\b[^"']*["'][^>]*>[\s\S]*?<\/sup>/gi, "")
+        .replace(/<i\b[^>]*class=["'][^"']*\blesson-question-type\b[^"']*["'][^>]*>[\s\S]*?<\/i>/gi, "")
+        .replace(/<a\b[^>]*class=["'][^"']*\b(?:show-answer|hide-answer)\b[^"']*["'][^>]*>[\s\S]*?<\/a>/gi, "")
+        .replace(/<br\s*\/?>/gi, "\n")
+        .replace(/<\/(?:p|div|li|h[1-6]|tr|table|ol|ul)>/gi, "\n")
+        .replace(/<[^>]+>/g, "")
+    )
+  );
+}
+
+function decodeHtmlEntities(text: string) {
+  return text
+    .replace(/&#(\d+);/g, (_, codePoint: string) => String.fromCodePoint(Number(codePoint)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, codePoint: string) => String.fromCodePoint(Number.parseInt(codePoint, 16)))
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&apos;/gi, "'")
+    .replace(/&#39;/gi, "'")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&ndash;/gi, "–")
+    .replace(/&mdash;/gi, "—")
+    .replace(/&hellip;/gi, "...")
+    .replace(/&rsquo;/gi, "’")
+    .replace(/&lsquo;/gi, "‘")
+    .replace(/&rdquo;/gi, "”")
+    .replace(/&ldquo;/gi, "“");
+}
+
+function normalizeText(text: string) {
+  return text
+    .replace(/\r\n/g, "\n")
+    .replace(/\r/g, "\n")
+    .replace(/\u00a0/g, " ")
+    .replace(/[ \t]+\n/g, "\n")
+    .replace(/\n[ \t]+/g, "\n")
+    .replace(/[ \t]{2,}/g, " ")
+    .replace(/\n{3,}/g, "\n\n")
+    .replace(/[ \t]+([,.;:!?])/g, "$1")
+    .trim();
+}
+
+function normalizeDisplayHeading(heading: string) {
+  const normalized = normalizeText(heading).replace(/\.+\?*$/, "?");
+  return normalizeHeadingKey(normalized) === "didyouknow" ? "Did You Know?" : normalized;
+}
+
+function normalizeHeadingKey(heading: string) {
+  return heading.toLowerCase().replace(/[^a-z0-9]+/g, "");
+}
+
+function normalizeQuestion(question: string) {
+  const withoutIcons = normalizeText(question).replace(/\s+/g, " ");
+  const repaired = withoutIcons.replace(/:\s+([A-Z][a-z])/g, (_, firstWordStart: string) => `, ${firstWordStart.toLowerCase()}`);
+  if (/^(how|what|why|when|where|who|whom|which|describe|contrast|explain|list|compare)\b/i.test(repaired)) {
+    return `${repaired.replace(/[.?!]+$/, "")}?`;
+  }
+
+  return /[?.!]$/.test(repaired) ? repaired : `${repaired}?`;
+}
+
+function isMeaningfulText(text: string) {
+  return countWords(text) >= 3;
+}
+
+function dedupeUnits(units: ParsedUnit[]) {
+  const seen = new Set<string>();
+  const deduped: ParsedUnit[] = [];
+
+  for (const unit of units) {
+    const key = `${unit.contentType}:${unit.header}:${unit.content}`.toLowerCase();
+    if (seen.has(key)) {
+      continue;
+    }
+
+    seen.add(key);
+    deduped.push(unit);
+  }
+
+  return deduped;
+}
+
+function generateStableUnitId(sourceFilePath: string, unit: ParsedUnit, fallbackIndex: number) {
+  const base = `${path.basename(sourceFilePath, path.extname(sourceFilePath))}-${unit.contentType}-${unit.header}-${fallbackIndex}`;
+  return slugify(base).slice(0, 160);
+}
+
+function createSearchText(fields: {
+  guideTitle: string | null;
+  passageReference: string | null;
+  sectionHeading: string | null;
+  subsectionHeading: string | null;
+  question: string | null;
+  content: string;
+}) {
+  return [
+    fields.guideTitle,
+    fields.passageReference,
+    fields.sectionHeading,
+    fields.subsectionHeading,
+    fields.question,
+    fields.content
+  ]
+    .filter((field): field is string => Boolean(field && field.trim()))
+    .join("\n");
+}
+
+function createExcerpt(text: string) {
+  const words = text.replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
+  const excerpt = words.slice(0, 45).join(" ");
+  return words.length > 45 ? `${excerpt}...` : excerpt;
+}
+
+function countWords(text: string) {
+  return text.trim().split(/\s+/).filter(Boolean).length;
+}
+
+function countParagraphs(text: string) {
+  return text.split(/\n\s*\n/g).filter((paragraph) => paragraph.trim().length > 0).length;
+}
+
+function titleFromFileName(fileName: string) {
+  return path
+    .basename(fileName, path.extname(fileName))
+    .replace(/^\d+[-_]+/, "")
+    .split(/[-_]+/)
+    .filter(Boolean)
+    .map((part) => `${part.slice(0, 1).toUpperCase()}${part.slice(1)}`)
+    .join(" ");
+}
+
+function fullBibleBookName(book: string | null) {
+  const normalized = normalizeText(book ?? "").replace(/\.$/, "");
+  const map: Record<string, string> = {
+    gen: "Genesis",
+    genesis: "Genesis",
+    ex: "Exodus",
+    exod: "Exodus",
+    exodus: "Exodus",
+    matt: "Matthew",
+    mt: "Matthew",
+    matthew: "Matthew"
+  };
+  return map[normalized.toLowerCase()] ?? (normalized || null);
+}
+
+function shortBibleBookName(book: string) {
+  const map: Record<string, string> = {
+    Genesis: "Gen",
+    Exodus: "Exod",
+    Matthew: "Matt"
+  };
+  return map[book] ?? null;
+}
+
+function slugify(text: string) {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function escapeRegExp(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}

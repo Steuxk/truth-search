@@ -31,7 +31,7 @@ export async function reindexChunkEmbeddings(
       break;
     }
 
-    const embeddings = await embeddingService.embedBatch(chunkBatch.map((chunk) => chunk.chunkText));
+    const embeddings = await embeddingService.embedBatch(chunkBatch.map((chunk) => chunk.searchText ?? chunk.chunkText));
 
     for (const [index, chunk] of chunkBatch.entries()) {
       const embedding = embeddings[index];
@@ -73,26 +73,46 @@ async function findChunksForEmbedding(options: { all: boolean; limit: number; of
   const { db } = getDatabase();
 
   if (options.all) {
-    return db
+    const rows = await db
       .select({
         id: chunks.id,
-        chunkText: chunks.chunkText
+        chunkText: chunks.chunkText,
+        metadata: chunks.metadata
       })
       .from(chunks)
       .orderBy(chunks.id)
       .offset(options.offset)
       .limit(options.limit);
+
+    return rows.map((row) => ({
+      id: row.id,
+      chunkText: row.chunkText,
+      searchText: getSearchText(row.metadata)
+    }));
   }
 
-  return db
+  const rows = await db
     .select({
       id: chunks.id,
-      chunkText: chunks.chunkText
+      chunkText: chunks.chunkText,
+      metadata: chunks.metadata
     })
     .from(chunks)
     .where(isNull(chunks.embedding))
     .orderBy(chunks.id)
     .limit(options.limit);
+
+  return rows.map((row) => ({
+    id: row.id,
+    chunkText: row.chunkText,
+    searchText: getSearchText(row.metadata)
+  }));
+}
+
+function getSearchText(metadata: Record<string, unknown>) {
+  return typeof metadata.search_text === "string" && metadata.search_text.trim().length > 0
+    ? metadata.search_text
+    : null;
 }
 
 function validateEmbeddingDimensions(embedding: number[], dimensions: number) {

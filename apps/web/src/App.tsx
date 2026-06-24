@@ -530,10 +530,7 @@ function SearchResultCard({
         <div>
           {featured ? <span className="source-badge">Official source</span> : null}
           <h3>{result.heading ?? result.topic ?? "Untitled section"}</h3>
-          <p className="source-line">
-            {result.documentTitle}
-            {formatMetadata([result.documentType, result.meetingDate, result.documentDate])}
-          </p>
+          <p className="source-line">{formatSearchResultSourceLine(result)}</p>
         </div>
         <ScoreInfo result={result} />
       </div>
@@ -699,8 +696,7 @@ function ChunkDetailView({
               </p>
             ) : null}
             <p className="source-line">
-              {detail.document.title}
-              {formatMetadata([detail.document.documentType, detail.document.date])}
+              {formatChunkSourceLine(detail.chunk, detail.document.title, [detail.document.documentType, detail.document.date])}
             </p>
             <button className="secondary-button" type="button" onClick={() => onOpenDocument(detail.document.id)}>
               Open document
@@ -780,8 +776,7 @@ function NearbySearchResult({
       <p className="chunk-index">Result {rank}</p>
       <p className="nearby-title">{result.heading ?? result.topic ?? "Untitled section"}</p>
       <p className="source-line">
-        {result.documentTitle}
-        {formatMetadata([result.documentType, result.meetingDate, result.documentDate])}
+        {formatSearchResultSourceLine(result)}
       </p>
       <HighlightedExcerpt maxCharacters={320} text={result.excerpt} />
       <ScoreInfo result={result} compact />
@@ -978,6 +973,20 @@ function writeLocation(path: string, replace = false) {
 function formatMetadata(parts: Array<string | null>) {
   const presentParts = parts.filter((part): part is string => Boolean(part));
   return presentParts.length > 0 ? ` - ${presentParts.join(" - ")}` : "";
+}
+
+function formatSearchResultSourceLine(result: SearchResult) {
+  return result.sourceLabel ?? `${result.documentTitle}${formatMetadata([result.documentType, result.meetingDate, result.documentDate])}`;
+}
+
+function formatChunkSourceLine(chunk: ChunkContext, fallbackTitle: string, metadataParts: Array<string | null>) {
+  const sourceLabel = getStringMetadata(chunk.metadata, "source_label");
+  return sourceLabel ?? `${fallbackTitle}${formatMetadata(metadataParts)}`;
+}
+
+function getStringMetadata(metadata: Record<string, unknown>, key: string) {
+  const value = metadata[key];
+  return typeof value === "string" && value.trim().length > 0 ? value : null;
 }
 
 function formatScore(score: number) {

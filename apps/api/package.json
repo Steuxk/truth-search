@@ -17,6 +17,7 @@
     "import:approved": "tsx src/import/runImportTrcMeetingMinutes.ts",
     "import:trc-minutes": "tsx src/import/runImportTrcMeetingMinutes.ts",
     "import:tjc-org": "tsx src/import/runImportTjcOrgArticles.ts",
+    "import:tjc-bsg": "tsx src/import/runImportTjcBibleStudyGuides.ts",
     "download:bsg-guide": "tsx src/download/runDownloadBsgGuide.ts",
     "parse:trc-minutes": "tsx src/parsers/runParseTrcMeetingMinutes.ts",
     "reindex:embeddings": "tsx src/embeddings/runReindex.ts",

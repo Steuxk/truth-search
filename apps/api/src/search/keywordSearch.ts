@@ -25,6 +25,8 @@ type SearchRow = {
   sourceType: string | null;
   sourceName: string | null;
   sourcePriority: string | null;
+  sourceLabel: string | null;
+  sourceUrl: string | null;
   keywords: string[];
   keywordScore: string | number;
   semanticScore: string | number;
@@ -65,6 +67,8 @@ export async function searchHybridDocuments(query: SearchQuery): Promise<SearchR
         c.metadata ->> 'source_type' as "sourceType",
         c.metadata ->> 'source_name' as "sourceName",
         c.metadata ->> 'source_priority' as "sourcePriority",
+        c.metadata ->> 'source_label' as "sourceLabel",
+        c.metadata ->> 'source_url' as "sourceUrl",
         c.keywords,
         ts_rank_cd(
           setweight(to_tsvector('english', coalesce(c.heading, '')), 'A') ||
@@ -142,6 +146,8 @@ export async function searchHybridDocuments(query: SearchQuery): Promise<SearchR
       "sourceType",
       "sourceName",
       "sourcePriority",
+      "sourceLabel",
+      "sourceUrl",
       keywords,
       keyword_score as "keywordScore",
       semantic_score as "semanticScore",
@@ -166,6 +172,8 @@ export async function searchHybridDocuments(query: SearchQuery): Promise<SearchR
     sourceType: row.sourceType,
     sourceName: row.sourceName,
     sourcePriority: row.sourcePriority,
+    sourceLabel: row.sourceLabel,
+    sourceUrl: row.sourceUrl,
     matchedKeywords: getMatchedKeywords(row.keywords, queryTerms),
     rank: Number(row.combinedScore),
     keywordScore: Number(row.keywordScore),

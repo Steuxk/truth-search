@@ -85,6 +85,8 @@ export const searchResultSchema = z.object({
   sourceType: z.string().nullable(),
   sourceName: z.string().nullable(),
   sourcePriority: z.string().nullable(),
+  sourceLabel: z.string().nullable(),
+  sourceUrl: z.string().nullable(),
   matchedKeywords: z.array(z.string()),
   rank: z.number(),
   keywordScore: z.number(),

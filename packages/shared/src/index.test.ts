@@ -26,6 +26,8 @@ describe("shared API contracts", () => {
           sourceType: null,
           sourceName: null,
           sourcePriority: null,
+          sourceLabel: null,
+          sourceUrl: null,
           matchedKeywords: ["foot washing"],
           rank: 0.75,
           keywordScore: 0.8,
