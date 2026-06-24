@@ -479,7 +479,9 @@ function fullBibleBookName(book: string | null) {
     exodus: "Exodus",
     matt: "Matthew",
     mt: "Matthew",
-    matthew: "Matthew"
+    matthew: "Matthew",
+    rev: "Revelation",
+    revelation: "Revelation"
   };
   return map[normalized.toLowerCase()] ?? (normalized || null);
 }
@@ -488,7 +490,8 @@ function shortBibleBookName(book: string) {
   const map: Record<string, string> = {
     Genesis: "Gen",
     Exodus: "Exod",
-    Matthew: "Matt"
+    Matthew: "Matt",
+    Revelation: "Rev"
   };
   return map[book] ?? null;
 }

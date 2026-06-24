@@ -97,6 +97,7 @@ describe("parseTjcBibleStudyGuideProfile", () => {
 
   it("normalizes passage-reference punctuation and source labels", () => {
     assert.equal(normalizeBiblePassageReference("Gen 49:29-50:14", "Genesis"), "Genesis 49:29–50:14");
+    assert.equal(normalizeBiblePassageReference("Revelation 1:1-20", "Rev"), "Revelation 1:1–20");
     assert.equal(generateSourceLabel("Matthew 2"), "Bible study guide, Matthew 2");
     assert.equal(generateSourceLabel(null), "Bible study guide");
   });
