@@ -1,0 +1,129 @@
+{
+  "source": "tjc_bsg",
+  "guideTitle": "Revelation",
+  "guideUrl": "https://bsg.tjc.org/tjc_bsg_guide/revelation/",
+  "downloadedAt": "2026-06-24T21:29:54.299Z",
+  "outputDirectory": "data/raw-documents/tjc-bsg-guides/revelation",
+  "pageCount": 17,
+  "pages": [
+    {
+      "order": 1,
+      "title": "Suggestions for Bible Study",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/revelation/?type=suggest",
+      "fileName": "001-suggestions-for-bible-study.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/revelation/001-suggestions-for-bible-study.html"
+    },
+    {
+      "order": 2,
+      "title": "Using This Guide",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/revelation/?type=using",
+      "fileName": "002-using-this-guide.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/revelation/002-using-this-guide.html"
+    },
+    {
+      "order": 3,
+      "title": "The Revelation of Jesus Christ",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/revelation/?type=intro",
+      "fileName": "003-the-revelation-of-jesus-christ.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/revelation/003-the-revelation-of-jesus-christ.html"
+    },
+    {
+      "order": 4,
+      "title": "Christ in the Midst of Lampstands",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/revelation-2/?guide_id=341",
+      "fileName": "004-christ-in-the-midst-of-lampstands.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/revelation/004-christ-in-the-midst-of-lampstands.html"
+    },
+    {
+      "order": 5,
+      "title": "To the Seven Churches",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/revelation-3/?guide_id=341",
+      "fileName": "005-to-the-seven-churches.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/revelation/005-to-the-seven-churches.html"
+    },
+    {
+      "order": 6,
+      "title": "God and the Lamb",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/revelation-4/?guide_id=341",
+      "fileName": "006-god-and-the-lamb.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/revelation/006-god-and-the-lamb.html"
+    },
+    {
+      "order": 7,
+      "title": "Opening of the Seals",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/revelation-5/?guide_id=341",
+      "fileName": "007-opening-of-the-seals.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/revelation/007-opening-of-the-seals.html"
+    },
+    {
+      "order": 8,
+      "title": "Sounding of the Trumpets",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/revelation-6/?guide_id=341",
+      "fileName": "008-sounding-of-the-trumpets.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/revelation/008-sounding-of-the-trumpets.html"
+    },
+    {
+      "order": 9,
+      "title": "The Little Book, the Reed, and the Two Witnesses",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/revelation-7/?guide_id=341",
+      "fileName": "009-the-little-book-the-reed-and-the-two-witnesses.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/revelation/009-the-little-book-the-reed-and-the-two-witnesses.html"
+    },
+    {
+      "order": 10,
+      "title": "The Seventh Trumpet, The Woman and the Dragon",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/revelation-8/?guide_id=341",
+      "fileName": "010-the-seventh-trumpet-the-woman-and-the-dragon.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/revelation/010-the-seventh-trumpet-the-woman-and-the-dragon.html"
+    },
+    {
+      "order": 11,
+      "title": "The Two Beasts",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/revelation-9/?guide_id=341",
+      "fileName": "011-the-two-beasts.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/revelation/011-the-two-beasts.html"
+    },
+    {
+      "order": 12,
+      "title": "The Lamb and the 144,000 Proclamations and Harvests",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/revelation-10/?guide_id=341",
+      "fileName": "012-the-lamb-and-the-144-000-proclamations-and-harvests.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/revelation/012-the-lamb-and-the-144-000-proclamations-and-harvests.html"
+    },
+    {
+      "order": 13,
+      "title": "Pouring Out of the Seven Bowls",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/revelation-11/?guide_id=341",
+      "fileName": "013-pouring-out-of-the-seven-bowls.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/revelation/013-pouring-out-of-the-seven-bowls.html"
+    },
+    {
+      "order": 14,
+      "title": "The Fall of Babylon",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/revelation-12/?guide_id=341",
+      "fileName": "014-the-fall-of-babylon.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/revelation/014-the-fall-of-babylon.html"
+    },
+    {
+      "order": 15,
+      "title": "Heavenly Praise and Christ’s Victory",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/revelation-13/?guide_id=341",
+      "fileName": "015-heavenly-praise-and-christ-s-victory.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/revelation/015-heavenly-praise-and-christ-s-victory.html"
+    },
+    {
+      "order": 16,
+      "title": "Reign with Christ and Final Judgment",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/revelation-14/?guide_id=341",
+      "fileName": "016-reign-with-christ-and-final-judgment.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/revelation/016-reign-with-christ-and-final-judgment.html"
+    },
+    {
+      "order": 17,
+      "title": "New Heaven and New Earth",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/revelation-15/?guide_id=341",
+      "fileName": "017-new-heaven-and-new-earth.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/revelation/017-new-heaven-and-new-earth.html"
+    }
+  ]
+}
