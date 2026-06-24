@@ -5,6 +5,7 @@ import { getDatabase } from "../db/client.js";
 import { chunks, documents } from "../db/schema.js";
 import {
   ensureProcessedDirectories,
+  iaTrcResolutionsPaths,
   toRepositoryRelativePath,
   trcMeetingMinutesPaths
 } from "../ingestion/paths.js";
@@ -14,6 +15,12 @@ const TRC_SOURCE_METADATA = {
   source_type: "trc_minutes",
   source_name: "USGA TRC Meeting Minutes",
   source_priority: "regional_minutes"
+} as const;
+
+const IA_TRC_SOURCE_METADATA = {
+  source_type: "ia_official",
+  source_name: "IA TRC Resolutions",
+  source_priority: "official"
 } as const;
 
 type Logger = {
@@ -93,7 +100,7 @@ export async function importTrcMeetingMinutes(
           chunkText: chunk.chunkText,
           excerpt: chunk.excerpt,
           metadata: {
-            ...TRC_SOURCE_METADATA,
+            ...sourceMetadataForProfile(review.profile),
             ...chunk.metadata
           }
         }))
@@ -143,7 +150,7 @@ async function resolveReviewJsonPath(reviewJsonPath?: string) {
 async function readReviewArtifact(reviewJsonPath: string) {
   const review = JSON.parse(await readFile(reviewJsonPath, "utf8")) as IngestionReviewArtifact;
 
-  if (review.profile !== "trc_meeting_minutes") {
+  if (review.profile !== "trc_meeting_minutes" && review.profile !== "ia_trc_resolutions") {
     throw new Error(`Unsupported ingestion profile for approved import: ${review.profile}`);
   }
 
@@ -153,11 +160,11 @@ async function readReviewArtifact(reviewJsonPath: string) {
 
 function validateReviewChunks(chunksToImport: DocumentUnitChunk[]) {
   for (const chunk of chunksToImport) {
-    if (chunk.metadata.profile !== "trc_meeting_minutes") {
+    if (chunk.metadata.profile !== "trc_meeting_minutes" && chunk.metadata.profile !== "ia_trc_resolutions") {
       throw new Error(`Unsupported chunk profile: ${chunk.metadata.profile}`);
     }
 
-    if (chunk.metadata.unit_type !== "proposal") {
+    if (chunk.metadata.unit_type !== "proposal" && chunk.metadata.unit_type !== "resolution") {
       throw new Error(`Unsupported TRC unit type: ${chunk.metadata.unit_type}`);
     }
   }
@@ -170,7 +177,7 @@ async function writeImportedMarker(
 ) {
   await ensureProcessedDirectories();
   await writeFile(
-    trcMeetingMinutesPaths.importedJsonPath,
+    importedMarkerPathForProfile(review.profile),
     `${JSON.stringify(
       {
         importedAt: new Date().toISOString(),
@@ -184,6 +191,22 @@ async function writeImportedMarker(
     )}\n`,
     "utf8"
   );
+}
+
+function importedMarkerPathForProfile(profile: IngestionReviewArtifact["profile"]) {
+  if (profile === "ia_trc_resolutions") {
+    return iaTrcResolutionsPaths.importedJsonPath;
+  }
+
+  return trcMeetingMinutesPaths.importedJsonPath;
+}
+
+function sourceMetadataForProfile(profile: IngestionReviewArtifact["profile"]) {
+  if (profile === "ia_trc_resolutions") {
+    return IA_TRC_SOURCE_METADATA;
+  }
+
+  return TRC_SOURCE_METADATA;
 }
 
 function createExcerpt(text: string) {

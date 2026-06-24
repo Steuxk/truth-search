@@ -174,6 +174,29 @@ npm run import:approved
 
 The TRC import stores one `documents` row for the original PDF and imports proposal units as searchable chunks. Each chunk keeps proposal text intact by default and stores metadata such as profile, unit id, meeting details, proposal details, page range, and chunk part information. Re-running the import replaces chunks for the same source document instead of duplicating them.
 
+## Staged IA TRC Resolutions Ingestion
+
+The IA TRC resolutions PDF uses the same staged review pattern with a separate profile:
+
+```bash
+npm run ingest:ia-trc-resolutions
+```
+
+The review stage writes:
+
+```bash
+data/processed/review/IA-TRC-Resolutions-English-2025-Edition.review.json
+data/processed/review/IA-TRC-Resolutions-English-2025-Edition.review.md
+```
+
+Import the IA review file by passing it to the approved-import command:
+
+```bash
+INGESTION_REVIEW_JSON_PATH=data/processed/review/IA-TRC-Resolutions-English-2025-Edition.review.json npm run import:approved
+```
+
+The IA profile groups the handbook into section summaries and imports each numbered resolution unit as a searchable chunk with IA official-source metadata.
+
 ## IA / tjc.org Article Import
 
 Text-like IA website source files can be imported from:

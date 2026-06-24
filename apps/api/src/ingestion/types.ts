@@ -1,4 +1,4 @@
-export type IngestionProfileName = "trc_meeting_minutes" | "tjc_org_article";
+export type IngestionProfileName = "trc_meeting_minutes" | "ia_trc_resolutions" | "tjc_org_article";
 
 export type IngestionWarningCode =
   | "meeting_missing_date"
@@ -31,7 +31,7 @@ export type DocumentUnitChunk = {
     source_name?: string;
     source_priority?: string;
     source_pdf: string;
-    unit_type: string;
+    unit_type: "proposal" | "resolution";
     unit_id: string;
     meeting_index: number;
     meeting_title: string;
@@ -41,9 +41,12 @@ export type DocumentUnitChunk = {
     proposal_local_index: number;
     proposal_id: string | null;
     proposal_title: string | null;
+    source_reference?: string | null;
+    section_id?: string | null;
+    section_title?: string | null;
     page_start: number | null;
     page_end: number | null;
-    section_type: "proposal";
+    section_type: "proposal" | "resolution";
     chunk_part_index: number;
     chunk_part_count: number;
   };
@@ -51,7 +54,7 @@ export type DocumentUnitChunk = {
 
 export type DocumentUnit = {
   unitId: string;
-  unitType: "proposal";
+  unitType: "proposal" | "resolution";
   meetingIndex: number;
   proposalIndex: number;
   proposalLocalIndex: number;

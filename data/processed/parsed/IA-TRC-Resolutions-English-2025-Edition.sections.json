@@ -1,0 +1,752 @@
+{
+  "profile": "ia_trc_resolutions",
+  "sourcePdfPath": "data/raw-documents/IA TRC Resolutions (English) - 2025 Edition.pdf",
+  "extractedTextPath": "data/processed/cleaned/IA-TRC-Resolutions-English-2025-Edition.cleaned.txt",
+  "stats": {
+    "sectionsDetected": 6,
+    "resolutionsDetected": 68,
+    "chunksGenerated": 68
+  },
+  "sections": [
+    {
+      "sectionIndex": 0,
+      "section_id": "11-1",
+      "section_title": "Name of the Church",
+      "pageStart": 3,
+      "pageEnd": 3,
+      "resolutionCount": 2,
+      "resolutions": [
+        {
+          "resolutionIndex": 0,
+          "resolutionLocalIndex": 0,
+          "resolution_id": "11-1-1",
+          "resolution_title": "To Confirm the Name of the Church.",
+          "source_reference": "1967 WDC-1, Doctrines: proposal 7",
+          "pageStart": 3,
+          "pageEnd": 3,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 1,
+          "resolutionLocalIndex": 1,
+          "resolution_id": "11-1-2",
+          "resolution_title": "The View On “Changing The Current Name Of Our Church Based On The Bible”",
+          "source_reference": "2003 WDC-8, TRC:4",
+          "pageStart": 3,
+          "pageEnd": 3,
+          "hasResolution": true
+        }
+      ]
+    },
+    {
+      "sectionIndex": 1,
+      "section_id": "11-2",
+      "section_title": "Essential Doctrines (Basic Beliefs of the church)",
+      "pageStart": 4,
+      "pageEnd": 12,
+      "resolutionCount": 18,
+      "resolutions": [
+        {
+          "resolutionIndex": 2,
+          "resolutionLocalIndex": 0,
+          "resolution_id": "11-2-1",
+          "resolution_title": "To Confirm the Doctrine of Water Baptism.",
+          "source_reference": "1967 WDC-1, I. Doctrines: proposal 1",
+          "pageStart": 4,
+          "pageEnd": 4,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 3,
+          "resolutionLocalIndex": 1,
+          "resolution_id": "11-2-2",
+          "resolution_title": "To Confirm the Doctrine of Foot Washing.",
+          "source_reference": "1967 WDC-1, I. Doctrines: proposal 2",
+          "pageStart": 4,
+          "pageEnd": 4,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 4,
+          "resolutionLocalIndex": 2,
+          "resolution_id": "11-2-3",
+          "resolution_title": "The Significance and Efficacy of Foot Washing Resolution (TRC: 4)",
+          "source_reference": "1993 WDC-6, TRC: 4; WDC-6, TRC: 15",
+          "pageStart": 4,
+          "pageEnd": 5,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 5,
+          "resolutionLocalIndex": 3,
+          "resolution_id": "11-2-4",
+          "resolution_title": "Does the Sacrament of Foot Washing Have a Cleansing Effect?",
+          "source_reference": "1997 WDC-7, TRC: 1; 2003 WDC-8, TRC: 1; 2013 WDC-11, TRC: 1",
+          "pageStart": 5,
+          "pageEnd": 5,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 6,
+          "resolutionLocalIndex": 4,
+          "resolution_id": "11-2-5",
+          "resolution_title": "During the Sacrament of Foot Washing, the Person Girds Himself with a Towel and then Pours Water to Wash the Feet of the Newly Baptized Believer. The View on “the Act of Girding the Waist” Differs Among the General Assemblies (GAs) Around the World",
+          "source_reference": "2011 WDC 10-2, TRC: 9-1",
+          "pageStart": 5,
+          "pageEnd": 5,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 7,
+          "resolutionLocalIndex": 5,
+          "resolution_id": "11-2-6",
+          "resolution_title": "To Confirm the Doctrine of Holy Communion.",
+          "source_reference": "1967 WDC-1, I. Doctrines: proposal 3",
+          "pageStart": 6,
+          "pageEnd": 6,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 8,
+          "resolutionLocalIndex": 6,
+          "resolution_id": "11-2-7",
+          "resolution_title": "To Confirm the Doctrine of Holy Sabbath.",
+          "source_reference": "1967 WDC-1, I. Doctrines: proposal 4",
+          "pageStart": 6,
+          "pageEnd": 6,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 9,
+          "resolutionLocalIndex": 7,
+          "resolution_id": "11-2-8",
+          "resolution_title": "The Sabbath-Colossians 2:16-17.",
+          "source_reference": "1993 WDC-6, TRC: 2",
+          "pageStart": 6,
+          "pageEnd": 6,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 10,
+          "resolutionLocalIndex": 8,
+          "resolution_id": "11-2-9",
+          "resolution_title": "Discussion on The Counting of Period of the Sabbath.",
+          "source_reference": "2003 WDC-8, TRC: 2",
+          "pageStart": 6,
+          "pageEnd": 6,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 11,
+          "resolutionLocalIndex": 9,
+          "resolution_id": "11-2-10",
+          "resolution_title": "To Confirm the Doctrine of Baptism of the Holy Spirit.",
+          "source_reference": "1967 WDC-1, I. Doctrines: proposal 5",
+          "pageStart": 6,
+          "pageEnd": 6,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 12,
+          "resolutionLocalIndex": 10,
+          "resolution_id": "11-2-11",
+          "resolution_title": "To Confirm the Concept of One God.",
+          "source_reference": "1967 WDC-1, I. Doctrines: proposal 6",
+          "pageStart": 7,
+          "pageEnd": 7,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 13,
+          "resolutionLocalIndex": 11,
+          "resolution_id": "11-2-12",
+          "resolution_title": "To Add Four More Articles to the Church Basic Beliefs.",
+          "source_reference": "1975 WDC-2, I. Doctrines: proposal 1",
+          "pageStart": 7,
+          "pageEnd": 7,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 14,
+          "resolutionLocalIndex": 12,
+          "resolution_id": "11-2-13",
+          "resolution_title": "To Unify the Basic Doctrines.",
+          "source_reference": "1985 WDC-4, V. Doctrines, and Church Practice: proposal 1",
+          "pageStart": 7,
+          "pageEnd": 8,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 15,
+          "resolutionLocalIndex": 13,
+          "resolution_id": "11-2-14",
+          "resolution_title": "Discussion on the Past Resolutions of the Churches in China Concerning the Doctrines.",
+          "source_reference": "1997 WDC-7, TRC: 4",
+          "pageStart": 8,
+          "pageEnd": 11,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 16,
+          "resolutionLocalIndex": 14,
+          "resolution_id": "11-2-15",
+          "resolution_title": "The Doctrine of Exclusivity.",
+          "source_reference": "1993 WDC-6, TRC:14",
+          "pageStart": 11,
+          "pageEnd": 12,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 17,
+          "resolutionLocalIndex": 15,
+          "resolution_id": "11-2-16",
+          "resolution_title": "The True Church Comes from the East.",
+          "source_reference": "1993 WDC-6, TRC:13",
+          "pageStart": 12,
+          "pageEnd": 12,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 18,
+          "resolutionLocalIndex": 16,
+          "resolution_id": "11-2-17",
+          "resolution_title": "The One True Church",
+          "source_reference": "2003 WDC-8, TRC:7",
+          "pageStart": 12,
+          "pageEnd": 12,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 19,
+          "resolutionLocalIndex": 17,
+          "resolution_id": "11-2-18",
+          "resolution_title": "How to Remember and Keep the Sabbath Based on the Teachings of the Bible??",
+          "source_reference": "2019 WDC-12, TRC:9",
+          "pageStart": 12,
+          "pageEnd": 12,
+          "hasResolution": true
+        }
+      ]
+    },
+    {
+      "sectionIndex": 2,
+      "section_id": "11-3",
+      "section_title": "Worship",
+      "pageStart": 13,
+      "pageEnd": 15,
+      "resolutionCount": 8,
+      "resolutions": [
+        {
+          "resolutionIndex": 20,
+          "resolutionLocalIndex": 0,
+          "resolution_id": "11-3-1",
+          "resolution_title": "Should the Worship Be Unified?",
+          "source_reference": "1975 WDC-2, IV. Other business: proposal 2",
+          "pageStart": 13,
+          "pageEnd": 13,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 21,
+          "resolutionLocalIndex": 1,
+          "resolution_id": "11-3-2",
+          "resolution_title": "Should the congregation stand or kneel when singing the refrain after the concluding prayer?",
+          "source_reference": "1981 WDC-3, IV. Doctrines, and Church practice: proposal 7",
+          "pageStart": 13,
+          "pageEnd": 13,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 22,
+          "resolutionLocalIndex": 2,
+          "resolution_id": "11-3-3",
+          "resolution_title": "The Formation of the Choir and Prerequisites of the Choir Members from the Perspective of the Bible.",
+          "source_reference": "2011 WDC-10, TRC: 8-6",
+          "pageStart": 13,
+          "pageEnd": 13,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 23,
+          "resolutionLocalIndex": 3,
+          "resolution_id": "11-3-4",
+          "resolution_title": "The Lord’s Prayer.",
+          "source_reference": "1967 WDC-1, IV. Other business: proposal 1",
+          "pageStart": 14,
+          "pageEnd": 14,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 24,
+          "resolutionLocalIndex": 4,
+          "resolution_id": "11-3-5",
+          "resolution_title": "Should we Commemorate the Crucifixion of the Lord Jesus?",
+          "source_reference": "1981 WDC-3, IV. Doctrines, and Church practice: proposal 8",
+          "pageStart": 14,
+          "pageEnd": 14,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 25,
+          "resolutionLocalIndex": 5,
+          "resolution_id": "11-3-6",
+          "resolution_title": "Should a Woman Cover Her Head When Praying or Delivering a Sermon?",
+          "source_reference": "1967 WDC-1, IV. Other business: proposal 3",
+          "pageStart": 14,
+          "pageEnd": 14,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 26,
+          "resolutionLocalIndex": 6,
+          "resolution_id": "11-3-7",
+          "resolution_title": "Recommend the English Bible version(s) to be used in our church services and publications.",
+          "source_reference": "2025 WDC14-1, TRC: 9-2",
+          "pageStart": 14,
+          "pageEnd": 15,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 27,
+          "resolutionLocalIndex": 7,
+          "resolution_id": "11-3-8",
+          "resolution_title": "When performing foot washing, the executor girds himself with a towel, then pours water to wash the feet of the newly baptized. The execution of and view on “girding” differs among the Gas around the world.",
+          "source_reference": "2011 WDC-10: TRC: 8-1",
+          "pageStart": 15,
+          "pageEnd": 15,
+          "hasResolution": true
+        }
+      ]
+    },
+    {
+      "sectionIndex": 3,
+      "section_id": "11-4",
+      "section_title": "Ministers Matters",
+      "pageStart": 16,
+      "pageEnd": 19,
+      "resolutionCount": 14,
+      "resolutions": [
+        {
+          "resolutionIndex": 28,
+          "resolutionLocalIndex": 0,
+          "resolution_id": "11-4-1",
+          "resolution_title": "Addressing the Ministers and Duties of the Ministers",
+          "source_reference": null,
+          "pageStart": 16,
+          "pageEnd": 16,
+          "hasResolution": false
+        },
+        {
+          "resolutionIndex": 29,
+          "resolutionLocalIndex": 1,
+          "resolution_id": "11-4-2",
+          "resolution_title": "Addressing a Fulltime Minister",
+          "source_reference": "1997 WDC-7, TRC: 5",
+          "pageStart": 16,
+          "pageEnd": 16,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 30,
+          "resolutionLocalIndex": 2,
+          "resolution_id": "11-4-3",
+          "resolution_title": "Is It Necessary to Anoint Oil During Ordination?",
+          "source_reference": "1981 WDC-3, IV. Doctrines and church practice: proposal 9",
+          "pageStart": 16,
+          "pageEnd": 16,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 31,
+          "resolutionLocalIndex": 3,
+          "resolution_id": "11-4-4",
+          "resolution_title": "Can Deacons be Ordained as Elders?",
+          "source_reference": "1975 WDC-2, IV. Other business: proposal 1",
+          "pageStart": 17,
+          "pageEnd": 17,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 32,
+          "resolutionLocalIndex": 4,
+          "resolution_id": "11-4-5",
+          "resolution_title": "Should Preachers be Ordained as Elders?",
+          "source_reference": "2011 WDC-10, TRC: 8-5",
+          "pageStart": 17,
+          "pageEnd": 17,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 33,
+          "resolutionLocalIndex": 5,
+          "resolution_id": "11-4-6",
+          "resolution_title": "Can a Minister Who Does Not Have the Holy Spirit Administer the Sacraments?",
+          "source_reference": "1993 WDC-6, TRC:10",
+          "pageStart": 17,
+          "pageEnd": 17,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 34,
+          "resolutionLocalIndex": 6,
+          "resolution_id": "11-4-7",
+          "resolution_title": "Can a Woman Deliver Sermons from the Pulpit?",
+          "source_reference": "1967 WDC-1, V. Special motions: proposal 1",
+          "pageStart": 17,
+          "pageEnd": 17,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 35,
+          "resolutionLocalIndex": 7,
+          "resolution_id": "11-4-8",
+          "resolution_title": "Can a Woman Deliver Sermon?",
+          "source_reference": "1981 WDC-3, IV. Doctrines and church practice: proposal 6",
+          "pageStart": 17,
+          "pageEnd": 17,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 36,
+          "resolutionLocalIndex": 8,
+          "resolution_id": "11-4-9",
+          "resolution_title": "Can a Deaconess Lay Hands?",
+          "source_reference": "1993 WDC-6, TRC: 8",
+          "pageStart": 18,
+          "pageEnd": 18,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 37,
+          "resolutionLocalIndex": 9,
+          "resolution_id": "11-4-10",
+          "resolution_title": "Can a Deaconess Administer the Sacraments of Holy Communion and Water Baptism?",
+          "source_reference": "1993 WDC-6, TRC: 7",
+          "pageStart": 18,
+          "pageEnd": 18,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 38,
+          "resolutionLocalIndex": 10,
+          "resolution_id": "11-4-11",
+          "resolution_title": "To Ordain a Church Council/Board Member as a Deacon for a Specific Term.",
+          "source_reference": "1993 WDC-6, TRC: 9",
+          "pageStart": 18,
+          "pageEnd": 18,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 39,
+          "resolutionLocalIndex": 11,
+          "resolution_id": "11-4-12",
+          "resolution_title": "If a Believer has Divorced Before Believing in the Lord, Can He/She Remarry and Carry on With His/Her Ministry After Receiving Water Baptism?",
+          "source_reference": "2011 WDC-10, TRC: 9-2",
+          "pageStart": 18,
+          "pageEnd": 18,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 40,
+          "resolutionLocalIndex": 12,
+          "resolution_id": "11-4-13",
+          "resolution_title": "Is It Appropriate for a Divorced Minister to Continue Bearing His/Her Ministry?",
+          "source_reference": "2011 WDC-10, TRC: 9-3",
+          "pageStart": 19,
+          "pageEnd": 19,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 41,
+          "resolutionLocalIndex": 13,
+          "resolution_id": "11-4-14",
+          "resolution_title": "Please review the resolutions regarding whether a female preacher and a deaconess can perform baptism, sacrament of Holy Communion, and the laying of hands.",
+          "source_reference": "2023 WDC, TRC: 9-4",
+          "pageStart": 19,
+          "pageEnd": 19,
+          "hasResolution": true
+        }
+      ]
+    },
+    {
+      "sectionIndex": 4,
+      "section_id": "11-5",
+      "section_title": "Code of Ethics",
+      "pageStart": 20,
+      "pageEnd": 23,
+      "resolutionCount": 7,
+      "resolutions": [
+        {
+          "resolutionIndex": 42,
+          "resolutionLocalIndex": 0,
+          "resolution_id": "11-5-1",
+          "resolution_title": "Adultery Issues Taised by the General Assembly of the United States of America (USGA)",
+          "source_reference": "1993 WDC-6, TRC: 5",
+          "pageStart": 20,
+          "pageEnd": 21,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 43,
+          "resolutionLocalIndex": 1,
+          "resolution_id": "11-5-2",
+          "resolution_title": "Questions Regarding Divorce and Remarriage.",
+          "source_reference": "1997 WDC-7, TRC: 2",
+          "pageStart": 21,
+          "pageEnd": 21,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 44,
+          "resolutionLocalIndex": 2,
+          "resolution_id": "11-5-3",
+          "resolution_title": "Can a Sister, Who Has Been Raped, Marry Another Man? Can She Have an Abortion if She Becomes Pregnant after a Rape?",
+          "source_reference": "1997 WDC-7, TRC: 3",
+          "pageStart": 21,
+          "pageEnd": 21,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 45,
+          "resolutionLocalIndex": 3,
+          "resolution_id": "11-5-4",
+          "resolution_title": "After Receiving Water Baptism, Can a Believer Maintain a Polygamous Relationship?",
+          "source_reference": "2003 WDC-8, TRC: 8",
+          "pageStart": 21,
+          "pageEnd": 21,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 46,
+          "resolutionLocalIndex": 4,
+          "resolution_id": "11-5-5",
+          "resolution_title": "If Someone Leaves the Church and Commites Sexual Immorality with a Non- believer of the Opposite Sex but l Later Repents, Receives the Holy Spirit and Becomes Fervent, Can This Believer Marry a Fellow Believer in the Lord?",
+          "source_reference": "2015 WDC-11, TRC: 1",
+          "pageStart": 21,
+          "pageEnd": 22,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 47,
+          "resolutionLocalIndex": 5,
+          "resolution_id": "11-5-6",
+          "resolution_title": "To Request the TRC to Ratify the “Definition of Sexual Behaviors” Which Was Passed at the Australian Delegates Conference and Has Been Put into Practice in Australia.",
+          "source_reference": "2017 WDC-12, TRC Resolution: 2",
+          "pageStart": 22,
+          "pageEnd": 23,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 48,
+          "resolutionLocalIndex": 6,
+          "resolution_id": "11-5-7",
+          "resolution_title": "To re-discuss the resolution of the 2nd proposal of the 2017 IA TRC Meeting.",
+          "source_reference": "2021 WDC13-1, TRC 2021-Resolution: 1",
+          "pageStart": 23,
+          "pageEnd": 23,
+          "hasResolution": true
+        }
+      ]
+    },
+    {
+      "sectionIndex": 5,
+      "section_id": "11-6",
+      "section_title": "Others",
+      "pageStart": 24,
+      "pageEnd": 34,
+      "resolutionCount": 19,
+      "resolutions": [
+        {
+          "resolutionIndex": 49,
+          "resolutionLocalIndex": 0,
+          "resolution_id": "11-6-1",
+          "resolution_title": "How Are We to Deal With the Portraits of Jesus and The Image of The Cross?",
+          "source_reference": "1981 WDC-3, IV. Doctrines and church practice: proposal 10",
+          "pageStart": 24,
+          "pageEnd": 24,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 50,
+          "resolutionLocalIndex": 1,
+          "resolution_id": "11-6-2",
+          "resolution_title": "Can a Cross Be Erected Outside the Chapel?",
+          "source_reference": "1967 WDC-1, IV. Other business: proposal 2",
+          "pageStart": 24,
+          "pageEnd": 24,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 51,
+          "resolutionLocalIndex": 2,
+          "resolution_id": "11-6-3",
+          "resolution_title": "Can Christians be Cremated?",
+          "source_reference": "1993 WDC-6, TRC: 6",
+          "pageStart": 24,
+          "pageEnd": 24,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 52,
+          "resolutionLocalIndex": 3,
+          "resolution_id": "11-6-4",
+          "resolution_title": "Proposal to Stop Using the Term “Jehovah” to Address God.",
+          "source_reference": "1997 WDC-7, TRC: 6",
+          "pageStart": 24,
+          "pageEnd": 24,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 53,
+          "resolutionLocalIndex": 4,
+          "resolution_id": "11-6-5",
+          "resolution_title": "The View on Whether God Can be Addressed As “Jehovah”",
+          "source_reference": "2003 WDC-8, TRC Resolution: 5 / 2005 WDC-9, TRC Resolution:8-3",
+          "pageStart": 24,
+          "pageEnd": 25,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 54,
+          "resolutionLocalIndex": 5,
+          "resolution_id": "11-6-6",
+          "resolution_title": "The Truth in Bible, Entrusted Once for All, gradually Becomes Evident.",
+          "source_reference": "2011 WDC-10, TRC conclusion: 8-3",
+          "pageStart": 25,
+          "pageEnd": 25,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 55,
+          "resolutionLocalIndex": 6,
+          "resolution_id": "11-6-7",
+          "resolution_title": "Discussion on Millennialism.",
+          "source_reference": "2011 WDC-10, TRC conclusion: 8-1",
+          "pageStart": 25,
+          "pageEnd": 25,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 56,
+          "resolutionLocalIndex": 7,
+          "resolution_id": "11-6-8",
+          "resolution_title": "Book of Romans.",
+          "source_reference": "2011 WDC-10, TRC conclusion: 8-2",
+          "pageStart": 25,
+          "pageEnd": 25,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 57,
+          "resolutionLocalIndex": 8,
+          "resolution_id": "11-6-9",
+          "resolution_title": "Building up the Body of Christ.",
+          "source_reference": "2011 WDC-10, TRC conclusion: 8-4",
+          "pageStart": 26,
+          "pageEnd": 26,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 58,
+          "resolutionLocalIndex": 9,
+          "resolution_id": "11-6-10",
+          "resolution_title": "In the New Testament, one must first receive the Holy Spirit before one can pursue being filled by the Holy Spirit.",
+          "source_reference": "2013 WDC-11, TRC: 5",
+          "pageStart": 26,
+          "pageEnd": 29,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 59,
+          "resolutionLocalIndex": 10,
+          "resolution_id": "11-6-11",
+          "resolution_title": "Will the True Jesus Church face the final situation as the apostolic church?",
+          "source_reference": "2017 WDC12-1, TRC: 3",
+          "pageStart": 29,
+          "pageEnd": 29,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 60,
+          "resolutionLocalIndex": 11,
+          "resolution_id": "11-6-12",
+          "resolution_title": "TRC proposals resolved differently in GAs – Receiving of the Holy Spirit after one has sinned.",
+          "source_reference": "2021 WDC13-1, TRC 2021-Resolution: 2a",
+          "pageStart": 29,
+          "pageEnd": 29,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 61,
+          "resolutionLocalIndex": 12,
+          "resolution_id": "11-6-13",
+          "resolution_title": "TRC proposals resolved differently in GAs – If a person divorced before believing in the Lord, can this person marry in the Lord or be ordained as a minster?",
+          "source_reference": "2021 WDC13-1, TRC 2021-Resolution: 2b",
+          "pageStart": 29,
+          "pageEnd": 29,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 62,
+          "resolutionLocalIndex": 13,
+          "resolution_id": "11-6-14",
+          "resolution_title": "TRC proposals resolved differently in GAs – Handling the case of fornication before marriage",
+          "source_reference": "2021 WDC13-1, TRC 2021-Resolution: 2c",
+          "pageStart": 29,
+          "pageEnd": 30,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 63,
+          "resolutionLocalIndex": 14,
+          "resolution_id": "11-6-15",
+          "resolution_title": "TRC proposals resolved differently in GAs – Funeral and Death",
+          "source_reference": "2021 WDC13-1, TRC 2021-Resolution: 2d",
+          "pageStart": 30,
+          "pageEnd": 30,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 64,
+          "resolutionLocalIndex": 15,
+          "resolution_id": "11-6-16",
+          "resolution_title": "How to rightly interpret “Sin that leads to death” (1Jn 5:16)?",
+          "source_reference": "2023 WDC13-2, TRC 2023-Resolution: 1",
+          "pageStart": 30,
+          "pageEnd": 34,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 65,
+          "resolutionLocalIndex": 16,
+          "resolution_id": "11-6-17",
+          "resolution_title": "Translations of the Church Name.",
+          "source_reference": "2025 WDC14-1, TRC 2025-Resolution: 4",
+          "pageStart": 34,
+          "pageEnd": 34,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 66,
+          "resolutionLocalIndex": 17,
+          "resolution_id": "11-6-18",
+          "resolution_title": "Please cautiously accept any TRC proposal on the Basic Beliefs of the Church.",
+          "source_reference": "2025 WDC14-1, TRC 2025-Resolution: 5",
+          "pageStart": 34,
+          "pageEnd": 34,
+          "hasResolution": true
+        },
+        {
+          "resolutionIndex": 67,
+          "resolutionLocalIndex": 18,
+          "resolution_id": "11-6-19",
+          "resolution_title": "Research on Infant Participation in the Holy Communion.",
+          "source_reference": "2025 WDC14-1, TRC 2025-Resolution: 6",
+          "pageStart": 34,
+          "pageEnd": 34,
+          "hasResolution": true
+        }
+      ]
+    }
+  ]
+}

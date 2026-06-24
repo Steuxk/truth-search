@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 export const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../..");
 
 export const processedDirectories = {
+  debug: path.join(repositoryRoot, "data/processed/debug"),
   extracted: path.join(repositoryRoot, "data/processed/extracted"),
   cleaned: path.join(repositoryRoot, "data/processed/cleaned"),
   parsed: path.join(repositoryRoot, "data/processed/parsed"),
@@ -30,6 +31,19 @@ export const trcMeetingMinutesPaths = {
   reviewMarkdownPath: path.join(processedDirectories.review, "1988-2025-USGA-TRC-Meeting-Minutes-English.review.md"),
   approvedJsonPath: path.join(processedDirectories.approved, "1988-2025-USGA-TRC-Meeting-Minutes-English.review.json"),
   importedJsonPath: path.join(processedDirectories.imported, "1988-2025-USGA-TRC-Meeting-Minutes-English.imported.json")
+};
+
+export const iaTrcResolutionsPaths = {
+  sourcePdfPath: "data/raw-documents/IA TRC Resolutions (English) - 2025 Edition.pdf",
+  legacyExtractedTextPath: path.join(processedDirectories.debug, "IA-TRC-Resolutions-English-2025-Edition.extracted.txt"),
+  extractedTextPath: path.join(processedDirectories.extracted, "IA-TRC-Resolutions-English-2025-Edition.extracted.txt"),
+  cleanedTextPath: path.join(processedDirectories.cleaned, "IA-TRC-Resolutions-English-2025-Edition.cleaned.txt"),
+  parsedSectionsPath: path.join(processedDirectories.parsed, "IA-TRC-Resolutions-English-2025-Edition.sections.json"),
+  parsedResolutionsPath: path.join(processedDirectories.parsed, "IA-TRC-Resolutions-English-2025-Edition.resolutions.json"),
+  reviewJsonPath: path.join(processedDirectories.review, "IA-TRC-Resolutions-English-2025-Edition.review.json"),
+  reviewMarkdownPath: path.join(processedDirectories.review, "IA-TRC-Resolutions-English-2025-Edition.review.md"),
+  approvedJsonPath: path.join(processedDirectories.approved, "IA-TRC-Resolutions-English-2025-Edition.review.json"),
+  importedJsonPath: path.join(processedDirectories.imported, "IA-TRC-Resolutions-English-2025-Edition.imported.json")
 };
 
 export async function ensureProcessedDirectories() {
