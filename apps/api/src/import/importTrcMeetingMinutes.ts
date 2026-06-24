@@ -1,11 +1,11 @@
 import { readFile, writeFile } from "node:fs/promises";
-import path from "node:path";
 import { eq, sql } from "drizzle-orm";
 import { getDatabase } from "../db/client.js";
 import { chunks, documents } from "../db/schema.js";
 import {
   ensureProcessedDirectories,
   iaTrcResolutionsPaths,
+  resolveFromRepositoryRoot,
   toRepositoryRelativePath,
   trcMeetingMinutesPaths
 } from "../ingestion/paths.js";
@@ -136,7 +136,7 @@ export async function importTrcMeetingMinutes(
 
 async function resolveReviewJsonPath(reviewJsonPath?: string) {
   if (reviewJsonPath) {
-    return path.resolve(reviewJsonPath);
+    return resolveFromRepositoryRoot(reviewJsonPath);
   }
 
   try {
