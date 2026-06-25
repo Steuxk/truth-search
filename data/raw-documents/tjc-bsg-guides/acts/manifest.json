@@ -1,0 +1,276 @@
+{
+  "source": "tjc_bsg",
+  "guideTitle": "Acts",
+  "guideUrl": "https://bsg.tjc.org/tjc_bsg_guide/acts/",
+  "downloadedAt": "2026-06-25T16:09:38.795Z",
+  "outputDirectory": "data/raw-documents/tjc-bsg-guides/acts",
+  "pageCount": 38,
+  "pages": [
+    {
+      "order": 1,
+      "title": "Suggestions for Bible Study",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/acts/?type=suggest",
+      "fileName": "001-suggestions-for-bible-study.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/001-suggestions-for-bible-study.html"
+    },
+    {
+      "order": 2,
+      "title": "Using This Guide",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/acts/?type=using",
+      "fileName": "002-using-this-guide.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/002-using-this-guide.html"
+    },
+    {
+      "order": 3,
+      "title": "“You Shall Be Witnesses to Me”",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/acts/?type=intro",
+      "fileName": "003-you-shall-be-witnesses-to-me.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/003-you-shall-be-witnesses-to-me.html"
+    },
+    {
+      "order": 4,
+      "title": "Jesus’ Command and Promise to His Witnesses",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-2/?guide_id=310",
+      "fileName": "004-jesus-command-and-promise-to-his-witnesses.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/004-jesus-command-and-promise-to-his-witnesses.html"
+    },
+    {
+      "order": 5,
+      "title": "Preparing for the Ministry",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-3/?guide_id=310",
+      "fileName": "005-preparing-for-the-ministry.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/005-preparing-for-the-ministry.html"
+    },
+    {
+      "order": 6,
+      "title": "The Holy Spirit Has Come (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-4/?guide_id=310",
+      "fileName": "006-the-holy-spirit-has-come-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/006-the-holy-spirit-has-come-1.html"
+    },
+    {
+      "order": 7,
+      "title": "The Holy Spirit Has Come (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-5/?guide_id=310",
+      "fileName": "007-the-holy-spirit-has-come-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/007-the-holy-spirit-has-come-2.html"
+    },
+    {
+      "order": 8,
+      "title": "Healing of the Lame Man",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-6/?guide_id=310",
+      "fileName": "008-healing-of-the-lame-man.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/008-healing-of-the-lame-man.html"
+    },
+    {
+      "order": 9,
+      "title": "Rise of Opposition",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-7/?guide_id=310",
+      "fileName": "009-rise-of-opposition.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/009-rise-of-opposition.html"
+    },
+    {
+      "order": 10,
+      "title": "God’s Grace and Judgment in the Church",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-8/?guide_id=310",
+      "fileName": "010-god-s-grace-and-judgment-in-the-church.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/010-god-s-grace-and-judgment-in-the-church.html"
+    },
+    {
+      "order": 11,
+      "title": "The Apostles’ Arrest and Trial",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-9/?guide_id=310",
+      "fileName": "011-the-apostles-arrest-and-trial.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/011-the-apostles-arrest-and-trial.html"
+    },
+    {
+      "order": 12,
+      "title": "The Choosing of the Seven",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-10/?guide_id=310",
+      "fileName": "012-the-choosing-of-the-seven.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/012-the-choosing-of-the-seven.html"
+    },
+    {
+      "order": 13,
+      "title": "Stephen’s Speech and Martyrdom (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-11/?guide_id=310",
+      "fileName": "013-stephen-s-speech-and-martyrdom-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/013-stephen-s-speech-and-martyrdom-1.html"
+    },
+    {
+      "order": 14,
+      "title": "Stephen’s Speech and Martyrdom (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-12/?guide_id=310",
+      "fileName": "014-stephen-s-speech-and-martyrdom-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/014-stephen-s-speech-and-martyrdom-2.html"
+    },
+    {
+      "order": 15,
+      "title": "Witnessing in Judea and Samaria",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-13/?guide_id=310",
+      "fileName": "015-witnessing-in-judea-and-samaria.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/015-witnessing-in-judea-and-samaria.html"
+    },
+    {
+      "order": 16,
+      "title": "The Conversion of the Ethiopian Eunuch",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-14/?guide_id=310",
+      "fileName": "016-the-conversion-of-the-ethiopian-eunuch.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/016-the-conversion-of-the-ethiopian-eunuch.html"
+    },
+    {
+      "order": 17,
+      "title": "The Conversion of Saul",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-15/?guide_id=310",
+      "fileName": "017-the-conversion-of-saul.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/017-the-conversion-of-saul.html"
+    },
+    {
+      "order": 18,
+      "title": "Peter’s Ministry to the Gentiles (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-16/?guide_id=310",
+      "fileName": "018-peter-s-ministry-to-the-gentiles-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/018-peter-s-ministry-to-the-gentiles-1.html"
+    },
+    {
+      "order": 19,
+      "title": "Peter’s Ministry to the Gentiles (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-17/?guide_id=310",
+      "fileName": "019-peter-s-ministry-to-the-gentiles-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/019-peter-s-ministry-to-the-gentiles-2.html"
+    },
+    {
+      "order": 20,
+      "title": "The Church in Antioch",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-18/?guide_id=310",
+      "fileName": "020-the-church-in-antioch.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/020-the-church-in-antioch.html"
+    },
+    {
+      "order": 21,
+      "title": "Herod’s Persecution and Death",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-19/?guide_id=310",
+      "fileName": "021-herod-s-persecution-and-death.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/021-herod-s-persecution-and-death.html"
+    },
+    {
+      "order": 22,
+      "title": "Paul’s First Missionary Journey (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-20/?guide_id=310",
+      "fileName": "022-paul-s-first-missionary-journey-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/022-paul-s-first-missionary-journey-1.html"
+    },
+    {
+      "order": 23,
+      "title": "Paul’s First Missionary Journey (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-21/?guide_id=310",
+      "fileName": "023-paul-s-first-missionary-journey-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/023-paul-s-first-missionary-journey-2.html"
+    },
+    {
+      "order": 24,
+      "title": "Paul’s First Missionary Journey (3)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-22/?guide_id=310",
+      "fileName": "024-paul-s-first-missionary-journey-3.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/024-paul-s-first-missionary-journey-3.html"
+    },
+    {
+      "order": 25,
+      "title": "The Jerusalem Council",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-23/?guide_id=310",
+      "fileName": "025-the-jerusalem-council.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/025-the-jerusalem-council.html"
+    },
+    {
+      "order": 26,
+      "title": "Paul’s Second Missionary Journey (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-24/?guide_id=310",
+      "fileName": "026-paul-s-second-missionary-journey-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/026-paul-s-second-missionary-journey-1.html"
+    },
+    {
+      "order": 27,
+      "title": "Paul’s Second Missionary Journey (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-25/?guide_id=310",
+      "fileName": "027-paul-s-second-missionary-journey-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/027-paul-s-second-missionary-journey-2.html"
+    },
+    {
+      "order": 28,
+      "title": "Paul’s Second Missionary Journey (3)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-26/?guide_id=310",
+      "fileName": "028-paul-s-second-missionary-journey-3.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/028-paul-s-second-missionary-journey-3.html"
+    },
+    {
+      "order": 29,
+      "title": "Paul’s Third Missionary Journey (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-27/?guide_id=310",
+      "fileName": "029-paul-s-third-missionary-journey-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/029-paul-s-third-missionary-journey-1.html"
+    },
+    {
+      "order": 30,
+      "title": "Paul’s Third Missionary Journey (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-28/?guide_id=310",
+      "fileName": "030-paul-s-third-missionary-journey-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/030-paul-s-third-missionary-journey-2.html"
+    },
+    {
+      "order": 31,
+      "title": "Paul’s Third Missionary Journey (3)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-29/?guide_id=310",
+      "fileName": "031-paul-s-third-missionary-journey-3.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/031-paul-s-third-missionary-journey-3.html"
+    },
+    {
+      "order": 32,
+      "title": "A Religious Controversy",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-30/?guide_id=310",
+      "fileName": "032-a-religious-controversy.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/032-a-religious-controversy.html"
+    },
+    {
+      "order": 33,
+      "title": "Paul Testifies His Conversion",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-31/?guide_id=310",
+      "fileName": "033-paul-testifies-his-conversion.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/033-paul-testifies-his-conversion.html"
+    },
+    {
+      "order": 34,
+      "title": "A Matter of Law",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-32/?guide_id=310",
+      "fileName": "034-a-matter-of-law.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/034-a-matter-of-law.html"
+    },
+    {
+      "order": 35,
+      "title": "Paul Before Governers",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-33/?guide_id=310",
+      "fileName": "035-paul-before-governers.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/035-paul-before-governers.html"
+    },
+    {
+      "order": 36,
+      "title": "Paul Before King Agrippa",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-34/?guide_id=310",
+      "fileName": "036-paul-before-king-agrippa.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/036-paul-before-king-agrippa.html"
+    },
+    {
+      "order": 37,
+      "title": "Paul’s Journey to Rome",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-35/?guide_id=310",
+      "fileName": "037-paul-s-journey-to-rome.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/037-paul-s-journey-to-rome.html"
+    },
+    {
+      "order": 38,
+      "title": "Paul’s Ministry at Rome",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/acts-36/?guide_id=310",
+      "fileName": "038-paul-s-ministry-at-rome.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/acts/038-paul-s-ministry-at-rome.html"
+    }
+  ]
+}
