@@ -1,0 +1,150 @@
+{
+  "source": "tjc_bsg",
+  "guideTitle": "Romans",
+  "guideUrl": "https://bsg.tjc.org/tjc_bsg_guide/romans/",
+  "downloadedAt": "2026-06-25T16:40:16.891Z",
+  "outputDirectory": "data/raw-documents/tjc-bsg-guides/romans",
+  "pageCount": 20,
+  "pages": [
+    {
+      "order": 1,
+      "title": "Suggestions for Bible Study",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/romans/?type=suggest",
+      "fileName": "001-suggestions-for-bible-study.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/romans/001-suggestions-for-bible-study.html"
+    },
+    {
+      "order": 2,
+      "title": "Using This Guide",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/romans/?type=using",
+      "fileName": "002-using-this-guide.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/romans/002-using-this-guide.html"
+    },
+    {
+      "order": 3,
+      "title": "The Gospel of Salvation",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/romans/?type=intro",
+      "fileName": "003-the-gospel-of-salvation.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/romans/003-the-gospel-of-salvation.html"
+    },
+    {
+      "order": 4,
+      "title": "Paul and the Gospel",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/romans-2/?guide_id=636",
+      "fileName": "004-paul-and-the-gospel.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/romans/004-paul-and-the-gospel.html"
+    },
+    {
+      "order": 5,
+      "title": "God’s Wrath and Judgment",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/romans-3/?guide_id=636",
+      "fileName": "005-god-s-wrath-and-judgment.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/romans/005-god-s-wrath-and-judgment.html"
+    },
+    {
+      "order": 6,
+      "title": "Accountability of the Jew",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/romans-4/?guide_id=636",
+      "fileName": "006-accountability-of-the-jew.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/romans/006-accountability-of-the-jew.html"
+    },
+    {
+      "order": 7,
+      "title": "God’s Righteousness Through Faith",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/romans-5/?guide_id=636",
+      "fileName": "007-god-s-righteousness-through-faith.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/romans/007-god-s-righteousness-through-faith.html"
+    },
+    {
+      "order": 8,
+      "title": "Abraham Justified by Faith",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/romans-6/?guide_id=636",
+      "fileName": "008-abraham-justified-by-faith.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/romans/008-abraham-justified-by-faith.html"
+    },
+    {
+      "order": 9,
+      "title": "Abounding Grace of Jesus Christ",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/romans-7/?guide_id=636",
+      "fileName": "009-abounding-grace-of-jesus-christ.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/romans/009-abounding-grace-of-jesus-christ.html"
+    },
+    {
+      "order": 10,
+      "title": "Dead to Sin, Alive to God",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/romans-8/?guide_id=636",
+      "fileName": "010-dead-to-sin-alive-to-god.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/romans/010-dead-to-sin-alive-to-god.html"
+    },
+    {
+      "order": 11,
+      "title": "Deadliness of Sin",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/romans-9/?guide_id=636",
+      "fileName": "011-deadliness-of-sin.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/romans/011-deadliness-of-sin.html"
+    },
+    {
+      "order": 12,
+      "title": "More than Conquerors (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/romans-10/?guide_id=636",
+      "fileName": "012-more-than-conquerors-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/romans/012-more-than-conquerors-1.html"
+    },
+    {
+      "order": 13,
+      "title": "More than Conquerors (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/romans-11/?guide_id=636",
+      "fileName": "013-more-than-conquerors-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/romans/013-more-than-conquerors-2.html"
+    },
+    {
+      "order": 14,
+      "title": "Israel’s Stumbling and God’s Sovereignty",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/romans-12/?guide_id=636",
+      "fileName": "014-israel-s-stumbling-and-god-s-sovereignty.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/romans/014-israel-s-stumbling-and-god-s-sovereignty.html"
+    },
+    {
+      "order": 15,
+      "title": "The Righteousness Based on Faith",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/romans-13/?guide_id=636",
+      "fileName": "015-the-righteousness-based-on-faith.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/romans/015-the-righteousness-based-on-faith.html"
+    },
+    {
+      "order": 16,
+      "title": "The Salvation of Israel",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/romans-14/?guide_id=636",
+      "fileName": "016-the-salvation-of-israel.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/romans/016-the-salvation-of-israel.html"
+    },
+    {
+      "order": 17,
+      "title": "A Living Sacrifice",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/romans-15/?guide_id=636",
+      "fileName": "017-a-living-sacrifice.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/romans/017-a-living-sacrifice.html"
+    },
+    {
+      "order": 18,
+      "title": "Submission, Love, and Light",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/romans-16/?guide_id=636",
+      "fileName": "018-submission-love-and-light.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/romans/018-submission-love-and-light.html"
+    },
+    {
+      "order": 19,
+      "title": "Building Up the Weak",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/romans-17/?guide_id=636",
+      "fileName": "019-building-up-the-weak.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/romans/019-building-up-the-weak.html"
+    },
+    {
+      "order": 20,
+      "title": "Closing Words and Greetings",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/romans-18/?guide_id=636",
+      "fileName": "020-closing-words-and-greetings.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/romans/020-closing-words-and-greetings.html"
+    }
+  ]
+}
