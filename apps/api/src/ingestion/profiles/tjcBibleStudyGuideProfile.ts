@@ -1,4 +1,6 @@
 import path from "node:path";
+import type { BibleBookIntroduction } from "@truth-search/shared";
+import { normalizeBibleBookName } from "@truth-search/shared";
 
 export const TJC_BIBLE_STUDY_GUIDE_PROFILE = "tjc_bible_study_guide" as const;
 
@@ -9,6 +11,10 @@ export const TJC_BIBLE_STUDY_GUIDE_SOURCE_METADATA = {
 } as const;
 
 type ContentType = "qa" | "fact";
+type IntroductionField = Exclude<
+  keyof BibleBookIntroduction,
+  "bibleBook" | "sourceLabel" | "sourceFileName" | "sourceUrl"
+>;
 
 export type TjcBibleStudyGuideSource = {
   rawHtml: string;
@@ -39,6 +45,7 @@ export type TjcBibleStudyGuideDocument = {
   bibleBook: string | null;
   passageReference: string | null;
   sourceLabel: string;
+  bookIntroduction: BibleBookIntroduction | null;
   chunks: TjcBibleStudyGuideChunk[];
 };
 
@@ -60,6 +67,12 @@ export function parseTjcBibleStudyGuideProfile(source: TjcBibleStudyGuideSource)
   const passageReference = extractBiblePassage(source.rawHtml, bibleBook);
   const sourceUrl = source.sourceUrl ?? extractSourceUrl(source.rawHtml);
   const sourceLabel = generateSourceLabel(passageReference);
+  const bookIntroduction = extractBookIntroduction(source.rawHtml, {
+    bibleBook,
+    guideTitle,
+    sourceFileName: source.sourceFileName,
+    sourceUrl
+  });
   const metadataBase = {
     profile: TJC_BIBLE_STUDY_GUIDE_PROFILE,
     ...TJC_BIBLE_STUDY_GUIDE_SOURCE_METADATA,
@@ -128,6 +141,7 @@ export function parseTjcBibleStudyGuideProfile(source: TjcBibleStudyGuideSource)
     bibleBook,
     passageReference,
     sourceLabel,
+    bookIntroduction,
     chunks
   };
 }
@@ -171,6 +185,27 @@ export function normalizeBiblePassageReference(reference: string, bibleBook: str
   }
 
   return `${book} ${withoutDuplicateBook}`;
+}
+
+export function mergeBibleBookIntroductions(introductions: BibleBookIntroduction[]) {
+  const byBook = new Map<string, BibleBookIntroduction>();
+
+  for (const introduction of introductions) {
+    const existing = byBook.get(introduction.bibleBook);
+
+    if (!existing) {
+      byBook.set(introduction.bibleBook, introduction);
+      continue;
+    }
+
+    byBook.set(introduction.bibleBook, mergeIntroduction(existing, introduction));
+  }
+
+  return [...byBook.values()].sort((left, right) => left.bibleBook.localeCompare(right.bibleBook));
+}
+
+export function getIntroductionCompleteness(introduction: BibleBookIntroduction) {
+  return INTRODUCTION_FIELDS.filter((field) => hasText(introduction[field])).length;
 }
 
 function extractFactUnits(html: string): ParsedUnit[] {
@@ -322,6 +357,114 @@ function extractBiblePassage(html: string, bibleBook: string | null) {
   return null;
 }
 
+function extractBookIntroduction(
+  html: string,
+  source: {
+    bibleBook: string | null;
+    guideTitle: string | null;
+    sourceFileName: string;
+    sourceUrl: string | null;
+  }
+): BibleBookIntroduction | null {
+  const bibleBook = normalizeBibleBookName(source.bibleBook ?? source.guideTitle ?? "");
+
+  if (!bibleBook) {
+    return null;
+  }
+
+  const sections = createEmptyIntroductionSections();
+  let currentField: IntroductionField | null = null;
+  let hasStartedIntroduction = false;
+
+  for (const block of extractTextBlocks(extractContentHtml(html))) {
+    if (block.label) {
+      const field = getIntroductionField(block.label);
+
+      if (field) {
+        currentField = field;
+        hasStartedIntroduction = true;
+        pushIntroductionText(sections, currentField, block.content);
+        continue;
+      }
+
+      if (hasStartedIntroduction && block.isHeading) {
+        currentField = null;
+      }
+    }
+
+    if (currentField && block.text) {
+      pushIntroductionText(sections, currentField, block.text);
+    }
+  }
+
+  const introduction: BibleBookIntroduction = {
+    bibleBook,
+    author: normalizeIntroductionSection(sections.author),
+    recipients: normalizeIntroductionSection(sections.recipients),
+    date: normalizeIntroductionSection(sections.date),
+    purpose: normalizeIntroductionSection(sections.purpose),
+    uniqueCharacteristics: normalizeIntroductionSection(sections.uniqueCharacteristics),
+    centralVerse: normalizeIntroductionSection(sections.centralVerse),
+    survey: normalizeIntroductionSection(sections.survey),
+    sourceLabel: `Bible study guide, ${bibleBook}`,
+    sourceFileName: source.sourceFileName,
+    sourceUrl: source.sourceUrl
+  };
+
+  return INTRODUCTION_FIELDS.some((field) => hasText(introduction[field])) ? introduction : null;
+}
+
+function extractTextBlocks(html: string) {
+  const blocks: Array<{ label: string | null; content: string; text: string; isHeading: boolean }> = [];
+  const markedHtml = html
+    .replace(/<(h[1-6]|p|li|div)\b[^>]*>/gi, "\n[[BLOCK:$1]]")
+    .replace(/<\/(?:h[1-6]|p|li|div)>/gi, "[[END]]\n");
+  const blockPattern = /\[\[BLOCK:(h[1-6]|p|li|div)\]\]([\s\S]*?)(?=\[\[BLOCK:|$)/gi;
+
+  for (const match of markedHtml.matchAll(blockPattern)) {
+    const tagName = (match[1] ?? "").toLowerCase();
+    const innerHtml = (match[2] ?? "").replace(/\[\[END\]\]/g, "");
+    const text = htmlToPlainText(innerHtml);
+
+    if (!text) {
+      continue;
+    }
+
+    const boldLabel = innerHtml.match(/^\s*<(?:strong|b)\b[^>]*>([\s\S]*?)<\/(?:strong|b)>\s*:?\s*([\s\S]*)$/i);
+
+    if (boldLabel) {
+      blocks.push({
+        label: htmlToPlainText(boldLabel[1] ?? ""),
+        content: htmlToPlainText(boldLabel[2] ?? ""),
+        text,
+        isHeading: false
+      });
+      continue;
+    }
+
+    const inlineLabel = text.match(/^([A-Za-z ]{3,40})\s*[:：]\s+([\s\S]+)$/);
+
+    if (inlineLabel) {
+      blocks.push({
+        label: inlineLabel[1] ?? null,
+        content: normalizeText(inlineLabel[2] ?? ""),
+        text,
+        isHeading: false
+      });
+      continue;
+    }
+
+    blocks.push({
+      label: tagName.startsWith("h") ? text : null,
+      content: "",
+      text,
+      isHeading: tagName.startsWith("h")
+    });
+  }
+
+  return blocks;
+}
+
 function extractSourceUrl(html: string) {
   const canonical = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)?.[1];
   return canonical ? decodeHtmlEntities(canonical) : null;
@@ -387,6 +530,78 @@ function normalizeDisplayHeading(heading: string) {
 
 function normalizeHeadingKey(heading: string) {
   return heading.toLowerCase().replace(/[^a-z0-9]+/g, "");
+}
+
+const INTRODUCTION_FIELDS: IntroductionField[] = [
+  "author",
+  "recipients",
+  "date",
+  "purpose",
+  "uniqueCharacteristics",
+  "centralVerse",
+  "survey"
+];
+
+function createEmptyIntroductionSections() {
+  return {
+    author: [] as string[],
+    recipients: [] as string[],
+    date: [] as string[],
+    purpose: [] as string[],
+    uniqueCharacteristics: [] as string[],
+    centralVerse: [] as string[],
+    survey: [] as string[]
+  };
+}
+
+function getIntroductionField(heading: string): IntroductionField | null {
+  const normalized = normalizeHeadingKey(heading);
+  const map: Record<string, IntroductionField> = {
+    author: "author",
+    recipient: "recipients",
+    recipients: "recipients",
+    date: "date",
+    purpose: "purpose",
+    uniquecharacteristic: "uniqueCharacteristics",
+    uniquecharacteristics: "uniqueCharacteristics",
+    centralverse: "centralVerse",
+    survey: "survey"
+  };
+
+  return map[normalized] ?? null;
+}
+
+function pushIntroductionText(sections: ReturnType<typeof createEmptyIntroductionSections>, field: IntroductionField, text: string) {
+  const cleaned = normalizeText(text);
+
+  if (cleaned && !sections[field].includes(cleaned)) {
+    sections[field].push(cleaned);
+  }
+}
+
+function normalizeIntroductionSection(parts: string[]) {
+  const text = normalizeText(parts.join("\n\n"));
+  return text.length > 0 ? text : null;
+}
+
+function mergeIntroduction(left: BibleBookIntroduction, right: BibleBookIntroduction) {
+  const leftCompleteness = getIntroductionCompleteness(left);
+  const rightCompleteness = getIntroductionCompleteness(right);
+  const base = rightCompleteness > leftCompleteness ? right : left;
+  const fallback = base === left ? right : left;
+  const merged: BibleBookIntroduction = { ...base };
+
+  for (const field of INTRODUCTION_FIELDS) {
+    if (!hasText(merged[field]) && hasText(fallback[field])) {
+      merged[field] = fallback[field];
+    }
+  }
+
+  return merged;
+}
+
+function hasText(value: string | null) {
+  return Boolean(value && value.trim().length > 0);
 }
 
 function normalizeQuestion(question: string) {
@@ -475,23 +690,17 @@ function titleFromFileName(fileName: string) {
 
 function fullBibleBookName(book: string | null) {
   const normalized = normalizeText(book ?? "").replace(/\.$/, "");
-  const map: Record<string, string> = {
+  const abbreviationMap: Record<string, string> = {
     gen: "Genesis",
-    genesis: "Genesis",
     ex: "Exodus",
     exod: "Exodus",
-    exodus: "Exodus",
     act: "Acts",
-    acts: "Acts",
     rom: "Romans",
-    romans: "Romans",
     matt: "Matthew",
     mt: "Matthew",
-    matthew: "Matthew",
-    rev: "Revelation",
-    revelation: "Revelation"
+    rev: "Revelation"
   };
-  return map[normalized.toLowerCase()] ?? (normalized || null);
+  return normalizeBibleBookName(normalized) ?? abbreviationMap[normalized.toLowerCase()] ?? (normalized || null);
 }
 
 function shortBibleBookName(book: string) {

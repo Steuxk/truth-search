@@ -10,6 +10,19 @@ describe("shared API contracts", () => {
     const parsed = contracts.searchResponseSchema.parse({
       query: "foot washing",
       resultCount: 1,
+      bookIntroduction: {
+        bibleBook: "Romans",
+        author: "Paul",
+        recipients: "The saints in Rome.",
+        date: null,
+        purpose: null,
+        uniqueCharacteristics: null,
+        centralVerse: null,
+        survey: null,
+        sourceLabel: "Bible study guide, Romans",
+        sourceFileName: "romans.html",
+        sourceUrl: null
+      },
       featuredResults: [],
       results: [
         {
@@ -42,6 +55,7 @@ describe("shared API contracts", () => {
     assert.equal(parsed.results[0].documentTitle, "Study Notes");
     assert.equal(parsed.results[0].sourceFileName, "study.md");
     assert.equal(parsed.results[0].meetingDate, "April 2, 2006");
+    assert.equal(parsed.bookIntroduction?.bibleBook, "Romans");
   });
 
   it("coerces and bounds public query parameters", () => {
@@ -52,6 +66,26 @@ describe("shared API contracts", () => {
 
     assert.equal(contracts.searchQuerySchema.safeParse({ q: "", limit: 20 }).success, false);
     assert.equal(contracts.searchQuerySchema.safeParse({ q: "valid", limit: 51 }).success, false);
+  });
+
+  it("detects exact Bible-book introduction queries without matching longer searches", () => {
+    assert.equal(contracts.detectBibleBookIntroductionQuery("Romans"), "Romans");
+    assert.equal(contracts.detectBibleBookIntroductionQuery("romans"), "Romans");
+    assert.equal(contracts.detectBibleBookIntroductionQuery(" ROMANS "), "Romans");
+    assert.equal(contracts.detectBibleBookIntroductionQuery("1 Corinthians"), "1 Corinthians");
+    assert.equal(contracts.detectBibleBookIntroductionQuery("1Corinthians"), "1 Corinthians");
+    assert.equal(contracts.detectBibleBookIntroductionQuery("First Corinthians"), "1 Corinthians");
+    assert.equal(contracts.detectBibleBookIntroductionQuery("Song of Songs"), "Song of Solomon");
+    assert.equal(contracts.detectBibleBookIntroductionQuery("Romans 8"), null);
+    assert.equal(contracts.detectBibleBookIntroductionQuery("faith in Romans"), null);
+    assert.equal(contracts.detectBibleBookIntroductionQuery("Paul's message in Romans"), null);
+    assert.equal(contracts.detectBibleBookIntroductionQuery("compare Romans and Galatians"), null);
+  });
+
+  it("truncates by whole words", () => {
+    assert.equal(contracts.truncateWords("one two three", 3), "one two three");
+    assert.equal(contracts.truncateWords("one two three four", 3), "one two three...");
+    assert.equal(contracts.truncateWords("one two three... four", 3), "one two three...");
   });
 
   it("keeps document and chunk context responses tied to source metadata", () => {

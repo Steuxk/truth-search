@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import type { SearchQuery, SearchResponse } from "@truth-search/shared";
+import { detectBibleBookIntroductionQuery, type BibleBookIntroduction, type SearchQuery, type SearchResponse } from "@truth-search/shared";
 import { getDatabase } from "../db/client.js";
 import { createEmbeddingService } from "../embeddings/index.js";
 import { formatVector } from "../embeddings/reindexEmbeddings.js";
@@ -32,6 +32,20 @@ type SearchRow = {
   semanticScore: string | number;
   combinedScore: string | number;
   matchSource: "keyword" | "semantic" | "hybrid";
+};
+
+type BookIntroductionRow = {
+  bibleBook: string;
+  author: string | null;
+  recipients: string | null;
+  date: string | null;
+  purpose: string | null;
+  uniqueCharacteristics: string | null;
+  centralVerse: string | null;
+  survey: string | null;
+  sourceLabel: string | null;
+  sourceFileName: string;
+  sourceUrl: string | null;
 };
 
 export async function searchHybridDocuments(query: SearchQuery): Promise<SearchResponse> {
@@ -87,6 +101,7 @@ export async function searchHybridDocuments(query: SearchQuery): Promise<SearchR
       from chunks c
       inner join documents d on d.id = c.document_id
       cross join search_input
+      where coalesce(c.metadata ->> 'unit_type', '') <> 'book_introduction'
     ),
     keyword_candidates as (
       select *
@@ -191,6 +206,7 @@ export async function searchHybridDocuments(query: SearchQuery): Promise<SearchR
   return {
     query: query.q,
     resultCount: featuredResults.length + results.length,
+    bookIntroduction: await getBookIntroductionForQuery(query.q),
     featuredResults,
     results
   };
@@ -244,4 +260,54 @@ function getScoreExplanation(row: SearchRow) {
   }
 
   return "Keyword match; no stored embedding contributed.";
+}
+
+async function getBookIntroductionForQuery(query: string): Promise<BibleBookIntroduction | null> {
+  const bibleBook = detectBibleBookIntroductionQuery(query);
+
+  if (!bibleBook) {
+    return null;
+  }
+
+  const { db } = getDatabase();
+  const rows = await db.execute<BookIntroductionRow>(sql`
+    select
+      c.metadata ->> 'bible_book' as "bibleBook",
+      c.metadata ->> 'author' as author,
+      c.metadata ->> 'recipients' as recipients,
+      c.metadata ->> 'date' as date,
+      c.metadata ->> 'purpose' as purpose,
+      c.metadata ->> 'unique_characteristics' as "uniqueCharacteristics",
+      c.metadata ->> 'central_verse' as "centralVerse",
+      c.metadata ->> 'survey' as survey,
+      c.metadata ->> 'source_label' as "sourceLabel",
+      coalesce(c.metadata ->> 'source_file_name', d.source_file_name) as "sourceFileName",
+      c.metadata ->> 'source_url' as "sourceUrl"
+    from chunks c
+    inner join documents d on d.id = c.document_id
+    where c.metadata ->> 'unit_type' = 'book_introduction'
+      and c.metadata ->> 'bible_book' = ${bibleBook}
+    order by d.source_file_path asc, c.id asc
+    limit 1
+  `);
+
+  const row = rows[0];
+
+  if (!row) {
+    return null;
+  }
+
+  return {
+    bibleBook: row.bibleBook,
+    author: row.author,
+    recipients: row.recipients,
+    date: row.date,
+    purpose: row.purpose,
+    uniqueCharacteristics: row.uniqueCharacteristics,
+    centralVerse: row.centralVerse,
+    survey: row.survey,
+    sourceLabel: row.sourceLabel ?? `Bible study guide, ${row.bibleBook}`,
+    sourceFileName: row.sourceFileName,
+    sourceUrl: row.sourceUrl
+  };
 }

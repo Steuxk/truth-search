@@ -1,11 +1,13 @@
 import { access, readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { eq, sql } from "drizzle-orm";
-import type { ImportDocumentsResponse } from "@truth-search/shared";
+import type { BibleBookIntroduction, ImportDocumentsResponse } from "@truth-search/shared";
 import { getDatabase } from "../db/client.js";
 import { chunks, documents } from "../db/schema.js";
 import {
+  mergeBibleBookIntroductions,
   parseTjcBibleStudyGuideProfile,
+  TJC_BIBLE_STUDY_GUIDE_PROFILE,
   TJC_BIBLE_STUDY_GUIDE_SOURCE_METADATA
 } from "../ingestion/profiles/tjcBibleStudyGuideProfile.js";
 import { repositoryRoot, toRepositoryRelativePath } from "../ingestion/paths.js";
@@ -50,17 +52,10 @@ export async function importTjcBibleStudyGuides(options: ImportOptions = {}): Pr
   const sourceFiles = await findSourceFiles(guidesDirectory);
   const importedDocuments: ImportDocumentsResponse["importedDocuments"] = [];
   const skippedFiles: ImportDocumentsResponse["skippedFiles"] = [];
+  const bookIntroductions: BibleBookIntroduction[] = [];
   const { db } = getDatabase();
 
   for (const sourceFile of sourceFiles) {
-    if (shouldSkipIntroductoryPage(sourceFile)) {
-      skippedFiles.push({
-        sourceFilePath: sourceFile.sourceFilePath,
-        reason: "Introductory Bible Study Guide page is intentionally not indexed"
-      });
-      continue;
-    }
-
     const rawHtml = await readFile(sourceFile.absolutePath, "utf8");
     const guide = parseTjcBibleStudyGuideProfile({
       rawHtml,
@@ -70,6 +65,18 @@ export async function importTjcBibleStudyGuides(options: ImportOptions = {}): Pr
       guideTitle: sourceFile.guideTitle,
       order: sourceFile.order
     });
+    if (guide.bookIntroduction) {
+      bookIntroductions.push(guide.bookIntroduction);
+    }
+
+    if (shouldSkipIntroductoryPage(sourceFile)) {
+      skippedFiles.push({
+        sourceFilePath: sourceFile.sourceFilePath,
+        reason: "Introductory Bible Study Guide page is intentionally not indexed as ordinary search content"
+      });
+      continue;
+    }
+
     const importableChunks = guide.chunks.filter((chunk) => chunk.chunkText.trim().length > 0);
 
     if (importableChunks.length === 0) {
@@ -136,6 +143,12 @@ export async function importTjcBibleStudyGuides(options: ImportOptions = {}): Pr
     );
   }
 
+  for (const introduction of mergeBibleBookIntroductions(bookIntroductions)) {
+    const importedDocument = await importBookIntroduction(introduction);
+    importedDocuments.push(importedDocument);
+    logInfo(logger, `Imported ${introduction.bibleBook} book introduction metadata`);
+  }
+
   const importedChunkCount = importedDocuments.reduce((total, document) => total + document.chunkCount, 0);
 
   logInfo(
@@ -152,6 +165,89 @@ export async function importTjcBibleStudyGuides(options: ImportOptions = {}): Pr
     importedDocuments,
     skippedFiles
   };
+}
+
+async function importBookIntroduction(introduction: BibleBookIntroduction): Promise<ImportDocumentsResponse["importedDocuments"][number]> {
+  const { db } = getDatabase();
+  const sourceFilePath = `book-introductions/${slugify(introduction.bibleBook)}.json`;
+  const chunkText = formatBookIntroductionText(introduction);
+
+  return db.transaction(async (transaction) => {
+    const [document] = await transaction
+      .insert(documents)
+      .values({
+        title: `${introduction.bibleBook} Book Introduction`,
+        sourceFileName: introduction.sourceFileName,
+        sourceFilePath,
+        documentType: "bible_book_introduction",
+        description: introduction.sourceLabel
+      })
+      .onConflictDoUpdate({
+        target: documents.sourceFilePath,
+        set: {
+          title: `${introduction.bibleBook} Book Introduction`,
+          sourceFileName: introduction.sourceFileName,
+          documentType: "bible_book_introduction",
+          description: introduction.sourceLabel,
+          updatedAt: sql`now()`
+        }
+      })
+      .returning();
+
+    if (!document) {
+      throw new Error(`Could not import ${introduction.bibleBook} book introduction`);
+    }
+
+    await transaction.delete(chunks).where(eq(chunks.documentId, document.id));
+    await transaction.insert(chunks).values({
+      documentId: document.id,
+      chunkIndex: 0,
+      heading: `${introduction.bibleBook} Book Introduction`,
+      topic: "Book introduction",
+      chunkText,
+      excerpt: introduction.purpose ?? introduction.author ?? `Book introduction for ${introduction.bibleBook}`,
+      metadata: {
+        profile: TJC_BIBLE_STUDY_GUIDE_PROFILE,
+        ...TJC_BIBLE_STUDY_GUIDE_SOURCE_METADATA,
+        content_type: "book_introduction",
+        unit_type: "book_introduction",
+        bible_book: introduction.bibleBook,
+        author: introduction.author,
+        recipients: introduction.recipients,
+        date: introduction.date,
+        purpose: introduction.purpose,
+        unique_characteristics: introduction.uniqueCharacteristics,
+        central_verse: introduction.centralVerse,
+        survey: introduction.survey,
+        source_label: introduction.sourceLabel,
+        source_file_name: introduction.sourceFileName,
+        source_url: introduction.sourceUrl
+      }
+    });
+
+    return {
+      id: document.id,
+      title: document.title,
+      sourceFilePath: document.sourceFilePath,
+      sourceFileName: document.sourceFileName,
+      chunkCount: 1
+    };
+  });
+}
+
+function formatBookIntroductionText(introduction: BibleBookIntroduction) {
+  return [
+    ["Author", introduction.author],
+    ["Recipients", introduction.recipients],
+    ["Date", introduction.date],
+    ["Purpose", introduction.purpose],
+    ["Unique Characteristics", introduction.uniqueCharacteristics],
+    ["Central Verse", introduction.centralVerse],
+    ["Survey", introduction.survey]
+  ]
+    .filter((entry): entry is [string, string] => Boolean(entry[1]))
+    .map(([label, text]) => `${label}\n${text}`)
+    .join("\n\n");
 }
 
 async function resolveGuidesDirectory(guidesDirectory?: string) {
@@ -253,4 +349,11 @@ function logWarning(logger: ImportOptions["logger"], message: string) {
   }
 
   logger.warn?.(message);
+}
+
+function slugify(text: string) {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 }

@@ -83,6 +83,7 @@ export async function searchSemanticDocuments(query: SearchQuery): Promise<Searc
   return {
     query: query.q,
     resultCount: results.length,
+    bookIntroduction: null,
     featuredResults: [],
     results
   };

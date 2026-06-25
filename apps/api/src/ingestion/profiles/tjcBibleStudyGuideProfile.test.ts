@@ -3,6 +3,7 @@ import { describe, it } from "node:test";
 import {
   generateSourceLabel,
   isIgnoredBibleStudyGuideSectionHeading,
+  mergeBibleBookIntroductions,
   normalizeBiblePassageReference,
   parseTjcBibleStudyGuideProfile
 } from "./tjcBibleStudyGuideProfile.js";
@@ -190,5 +191,120 @@ describe("parseTjcBibleStudyGuideProfile", () => {
     assert.equal(physicians.heading, "Did You Know?");
     assert.ok(machpelah);
     assert.equal(machpelah.metadata.content_type, "qa");
+  });
+
+  it("extracts book introduction fields and preserves paragraph/list boundaries", () => {
+    const parsedIntro = parseTjcBibleStudyGuideProfile({
+      rawHtml: `
+        <html>
+          <head><link rel="canonical" href="https://bsg.tjc.org/tjc_bsg_guide/romans/" /></head>
+          <body>
+            <div class="book">Rom</div>
+            <div class="entry-content">
+              <h3>Author</h3>
+              <p>Paul, a servant of Jesus Christ.</p>
+              <h3>Recipients:</h3>
+              <p>The believers in Rome.</p>
+              <h3>Date</h3>
+              <p>About A.D. 57.</p>
+              <h3>Purpose</h3>
+              <p>To explain the gospel of righteousness by faith.</p>
+              <h3>Unique Characteristics</h3>
+              <ul>
+                <li>It is the most systematic presentation of the gospel.</li>
+                <li>It explains God's righteousness in Christ.</li>
+              </ul>
+              <h3>Central Verse</h3>
+              <p>The just shall live by faith.</p>
+              <h3>Survey</h3>
+              <p>First paragraph.</p>
+              <p>Second paragraph.</p>
+              <h3>General Analysis</h3>
+              <p>This should not become part of the survey.</p>
+            </div>
+          </body>
+        </html>
+      `,
+      sourceFileName: "001-introduction.html",
+      sourceFilePath: "data/raw-documents/tjc-bsg-guides/romans/001-introduction.html",
+      guideTitle: "Romans",
+      sourceUrl: null,
+      order: 1
+    });
+
+    assert.equal(parsedIntro.bookIntroduction?.bibleBook, "Romans");
+    assert.equal(parsedIntro.bookIntroduction?.author, "Paul, a servant of Jesus Christ.");
+    assert.equal(parsedIntro.bookIntroduction?.recipients, "The believers in Rome.");
+    assert.equal(parsedIntro.bookIntroduction?.date, "About A.D. 57.");
+    assert.equal(parsedIntro.bookIntroduction?.purpose, "To explain the gospel of righteousness by faith.");
+    assert.match(parsedIntro.bookIntroduction?.uniqueCharacteristics ?? "", /most systematic/);
+    assert.match(parsedIntro.bookIntroduction?.uniqueCharacteristics ?? "", /God's righteousness/);
+    assert.equal(parsedIntro.bookIntroduction?.centralVerse, "The just shall live by faith.");
+    assert.equal(parsedIntro.bookIntroduction?.survey, "First paragraph.\n\nSecond paragraph.");
+    assert.equal(parsedIntro.bookIntroduction?.survey?.includes("General Analysis"), false);
+  });
+
+  it("extracts introduction content from bold labels and ignores empty sections", () => {
+    const parsedIntro = parseTjcBibleStudyGuideProfile({
+      rawHtml: `
+        <html>
+          <body>
+            <div class="entry-content">
+              <p><b>Author</b> John</p>
+              <p><strong>Purpose:</strong> To testify concerning Jesus Christ.</p>
+              <h3>Recipients</h3>
+              <p>   </p>
+            </div>
+          </body>
+        </html>
+      `,
+      sourceFileName: "revelation.html",
+      sourceFilePath: "data/raw-documents/tjc-bsg-guides/revelation/revelation.html",
+      guideTitle: "Revelation",
+      sourceUrl: "https://bsg.tjc.org/tjc_bsg_guide/revelation/",
+      order: 1
+    });
+
+    assert.equal(parsedIntro.bookIntroduction?.author, "John");
+    assert.equal(parsedIntro.bookIntroduction?.purpose, "To testify concerning Jesus Christ.");
+    assert.equal(parsedIntro.bookIntroduction?.recipients, null);
+    assert.equal(parsedIntro.bookIntroduction?.sourceLabel, "Bible study guide, Revelation");
+  });
+
+  it("deduplicates book introductions and merges missing fields safely", () => {
+    const merged = mergeBibleBookIntroductions([
+      {
+        bibleBook: "Romans",
+        author: "Paul",
+        recipients: null,
+        date: null,
+        purpose: "Purpose text.",
+        uniqueCharacteristics: null,
+        centralVerse: null,
+        survey: null,
+        sourceLabel: "Bible study guide, Romans",
+        sourceFileName: "romans-a.html",
+        sourceUrl: null
+      },
+      {
+        bibleBook: "Romans",
+        author: "Paul",
+        recipients: "Believers in Rome.",
+        date: "About A.D. 57.",
+        purpose: null,
+        uniqueCharacteristics: null,
+        centralVerse: null,
+        survey: null,
+        sourceLabel: "Bible study guide, Romans",
+        sourceFileName: "romans-b.html",
+        sourceUrl: null
+      }
+    ]);
+
+    assert.equal(merged.length, 1);
+    assert.equal(merged[0].author, "Paul");
+    assert.equal(merged[0].recipients, "Believers in Rome.");
+    assert.equal(merged[0].date, "About A.D. 57.");
+    assert.equal(merged[0].purpose, "Purpose text.");
   });
 });

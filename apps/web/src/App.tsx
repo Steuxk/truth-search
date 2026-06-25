@@ -1,9 +1,11 @@
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import {
   chunkDetailResponseSchema,
   documentDetailResponseSchema,
   documentsListResponseSchema,
   searchResponseSchema,
+  truncateWords,
+  type BibleBookIntroduction,
   type ChunkContext,
   type ChunkDetailResponse,
   type DocumentDetailResponse,
@@ -37,6 +39,7 @@ export function App() {
   const [view, setView] = useState<View>("search");
   const [query, setQuery] = useState("");
   const [featuredResults, setFeaturedResults] = useState<SearchResult[]>([]);
+  const [bookIntroduction, setBookIntroduction] = useState<BibleBookIntroduction | null>(null);
   const [results, setResults] = useState<SearchResult[]>([]);
   const [resultCount, setResultCount] = useState(0);
   const [searchStatus, setSearchStatus] = useState<LoadStatus>("idle");
@@ -110,6 +113,7 @@ export function App() {
     if (!trimmedQuery) {
       setResults([]);
       setFeaturedResults([]);
+      setBookIntroduction(null);
       setResultCount(0);
       setSearchStatus("idle");
       setSearchError("");
@@ -133,11 +137,13 @@ export function App() {
 
       const data = searchResponseSchema.parse(await response.json());
       setFeaturedResults(data.featuredResults);
+      setBookIntroduction(data.bookIntroduction);
       setResults(data.results);
       setResultCount(data.resultCount);
       setSearchStatus("success");
     } catch (error) {
       setFeaturedResults([]);
+      setBookIntroduction(null);
       setResults([]);
       setResultCount(0);
       setSearchStatus("error");
@@ -228,6 +234,7 @@ export function App() {
   function returnHome() {
     setQuery("");
     setFeaturedResults([]);
+    setBookIntroduction(null);
     setResults([]);
     setResultCount(0);
     setSearchStatus("idle");
@@ -271,6 +278,7 @@ export function App() {
         {view === "search" ? (
           <SearchView
             errorMessage={searchError}
+            bookIntroduction={bookIntroduction}
             featuredResults={featuredResults}
             handleSubmit={handleSubmit}
             query={query}
@@ -336,6 +344,7 @@ export function App() {
 
 type SearchViewProps = {
   errorMessage: string;
+  bookIntroduction: BibleBookIntroduction | null;
   featuredResults: SearchResult[];
   handleSubmit: (event: FormEvent<HTMLFormElement>) => void;
   query: string;
@@ -349,6 +358,7 @@ type SearchViewProps = {
 
 function SearchView({
   errorMessage,
+  bookIntroduction,
   featuredResults,
   handleSubmit,
   query,
@@ -385,6 +395,7 @@ function SearchView({
 
       <SearchResults
         errorMessage={errorMessage}
+        bookIntroduction={bookIntroduction}
         featuredResults={featuredResults}
         query={query}
         resultCount={resultCount}
@@ -427,6 +438,7 @@ function BasicBeliefs({ onSelect }: { onSelect: (belief: string) => void }) {
 
 type SearchResultsProps = {
   errorMessage: string;
+  bookIntroduction: BibleBookIntroduction | null;
   featuredResults: SearchResult[];
   query: string;
   resultCount: number;
@@ -437,6 +449,7 @@ type SearchResultsProps = {
 
 function SearchResults({
   errorMessage,
+  bookIntroduction,
   featuredResults,
   query,
   resultCount,
@@ -456,7 +469,7 @@ function SearchResults({
     return <p className="notice-state notice-state-error">Could not search right now. {errorMessage}</p>;
   }
 
-  if (featuredResults.length === 0 && results.length === 0) {
+  if (!bookIntroduction && featuredResults.length === 0 && results.length === 0) {
     return <p className="notice-state">No results found. Try a related word or phrase from the source document.</p>;
   }
 
@@ -468,6 +481,8 @@ function SearchResults({
         </h2>
         <p>Hybrid ranking from imported source chunks</p>
       </div>
+
+      {bookIntroduction ? <BookIntroductionCard introduction={bookIntroduction} /> : null}
 
       {featuredResults.length > 0 ? (
         <section className="featured-results" aria-label="Official IA source results">
@@ -506,6 +521,176 @@ function SearchResults({
         ))}
       </div>
     </section>
+  );
+}
+
+function BookIntroductionCard({ introduction }: { introduction: BibleBookIntroduction }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const previewFields = [
+    ["Author", introduction.author],
+    ["Recipients", introduction.recipients],
+    ["Date", introduction.date],
+    ["Purpose", introduction.purpose]
+  ] as const;
+  const modalOnlyFields = [introduction.uniqueCharacteristics, introduction.centralVerse, introduction.survey];
+  const hasPreviewContent = previewFields.some(([, value]) => Boolean(value));
+  const previews = previewFields
+    .filter((entry): entry is [typeof entry[0], string] => Boolean(entry[1]))
+    .map(([label, value]) => {
+      const truncated = truncateWords(value, 30);
+      return {
+        label,
+        value: truncated,
+        truncated: truncated !== value
+      };
+    });
+  const shouldShowReadMore = previews.some((field) => field.truncated) || modalOnlyFields.some((value) => Boolean(value));
+
+  return (
+    <article className="book-introduction-card">
+      <p className="eyebrow">Book introduction</p>
+      <h3>{introduction.bibleBook}</h3>
+      {hasPreviewContent ? (
+        <dl className="book-introduction-preview">
+          {previews.map((field) => (
+            <div key={field.label}>
+              <dt>{field.label}</dt>
+              <dd>{field.value}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : (
+        <p className="description">A full introduction is available for this book.</p>
+      )}
+      {shouldShowReadMore ? (
+        <button ref={triggerRef} className="context-button" type="button" onClick={() => setIsOpen(true)}>
+          Read more
+        </button>
+      ) : null}
+      {isOpen ? (
+        <BookIntroductionDialog
+          introduction={introduction}
+          onClose={() => {
+            setIsOpen(false);
+            window.setTimeout(() => triggerRef.current?.focus(), 0);
+          }}
+        />
+      ) : null}
+    </article>
+  );
+}
+
+function BookIntroductionDialog({
+  introduction,
+  onClose
+}: {
+  introduction: BibleBookIntroduction;
+  onClose: () => void;
+}) {
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const fields = [
+    ["Author", introduction.author],
+    ["Recipients", introduction.recipients],
+    ["Date", introduction.date],
+    ["Purpose", introduction.purpose],
+    ["Unique Characteristics", introduction.uniqueCharacteristics],
+    ["Central Verse", introduction.centralVerse],
+    ["Survey", introduction.survey]
+  ] as const;
+
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.setTimeout(() => dialogRef.current?.focus(), 0);
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        onClose();
+        return;
+      }
+
+      if (event.key !== "Tab" || !dialogRef.current) {
+        return;
+      }
+
+      const focusable = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((element) => !element.hasAttribute("disabled"));
+
+      if (focusable.length === 0) {
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [onClose]);
+
+  return (
+    <div className="dialog-backdrop" role="presentation" onMouseDown={onClose}>
+      <section
+        ref={dialogRef}
+        className="book-introduction-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="book-introduction-title"
+        tabIndex={-1}
+        onMouseDown={(event) => event.stopPropagation()}
+      >
+        <header className="dialog-header">
+          <div>
+            <p className="eyebrow">Book introduction</p>
+            <h2 id="book-introduction-title">{introduction.bibleBook}</h2>
+          </div>
+          <button className="text-button" type="button" onClick={onClose} aria-label="Close book introduction">
+            Close
+          </button>
+        </header>
+        <div className="dialog-body">
+          <dl className="book-introduction-full">
+            {fields
+              .filter((entry): entry is [typeof entry[0], string] => Boolean(entry[1]))
+              .map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{renderParagraphs(value)}</dd>
+                </div>
+              ))}
+          </dl>
+          <div className="modal-source">
+            <p className="eyebrow">Source</p>
+            <p className="source-line">
+              {introduction.sourceLabel}
+              {introduction.sourceUrl ? (
+                <>
+                  {" "}
+                  <a href={introduction.sourceUrl} target="_blank" rel="noreferrer">
+                    Open source
+                  </a>
+                </>
+              ) : null}
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
 
@@ -881,6 +1066,10 @@ function HighlightedExcerpt({ maxCharacters = 320, text }: { maxCharacters?: num
       {truncated ? <span>...</span> : null}
     </p>
   );
+}
+
+function renderParagraphs(text: string) {
+  return text.split(/\n{2,}/).map((paragraph, index) => <p key={`${paragraph.slice(0, 20)}-${index}`}>{paragraph}</p>);
 }
 
 function truncateHighlightedText(text: string, maxCharacters: number) {
