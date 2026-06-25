@@ -51,6 +51,7 @@ export async function searchSemanticDocuments(query: SearchQuery): Promise<Searc
     from chunks c
     inner join documents d on d.id = c.document_id
     where c.embedding is not null
+      and coalesce(c.metadata ->> 'unit_type', '') not in ('book_introduction', 'guide_topic')
     order by c.embedding <=> ${formatVector(queryEmbedding)}::vector, "documentTitle" asc, "chunkId" asc
     limit ${query.limit}
   `);
@@ -84,6 +85,7 @@ export async function searchSemanticDocuments(query: SearchQuery): Promise<Searc
     query: query.q,
     resultCount: results.length,
     bookIntroduction: null,
+    guideTopics: [],
     featuredResults: [],
     results
   };

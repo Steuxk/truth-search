@@ -23,6 +23,22 @@ describe("shared API contracts", () => {
         sourceFileName: "romans.html",
         sourceUrl: null
       },
+      guideTopics: [
+        {
+          id: "romans-paul-and-the-gospel-romans-1-1-17",
+          bibleBook: "Romans",
+          topicTitle: "Paul and the Gospel",
+          passageStartChapter: 1,
+          passageStartVerse: 1,
+          passageEndChapter: 1,
+          passageEndVerse: 17,
+          passageLabel: "Romans 1:1–17",
+          sourceUrl: "https://bsg.tjc.org/tjc_bsg_lesson/romans-2/?guide_id=636",
+          sourceFileName: null,
+          sourceLabel: "Bible study guide, Romans 1:1–17",
+          orderIndex: 2
+        }
+      ],
       featuredResults: [],
       results: [
         {
@@ -56,6 +72,7 @@ describe("shared API contracts", () => {
     assert.equal(parsed.results[0].sourceFileName, "study.md");
     assert.equal(parsed.results[0].meetingDate, "April 2, 2006");
     assert.equal(parsed.bookIntroduction?.bibleBook, "Romans");
+    assert.equal(parsed.guideTopics[0].topicTitle, "Paul and the Gospel");
   });
 
   it("coerces and bounds public query parameters", () => {
@@ -86,6 +103,72 @@ describe("shared API contracts", () => {
     assert.equal(contracts.truncateWords("one two three", 3), "one two three");
     assert.equal(contracts.truncateWords("one two three four", 3), "one two three...");
     assert.equal(contracts.truncateWords("one two three... four", 3), "one two three...");
+  });
+
+  it("parses Bible chapter and verse search queries", () => {
+    assert.deepEqual(contracts.parseBibleReferenceQuery("Romans 1"), {
+      bibleBook: "Romans",
+      startChapter: 1,
+      startVerse: null,
+      endChapter: 1,
+      endVerse: null
+    });
+    assert.deepEqual(contracts.parseBibleReferenceQuery("Romans chapter 1"), contracts.parseBibleReferenceQuery("Romans 1"));
+    assert.deepEqual(contracts.parseBibleReferenceQuery("Romans ch 1"), contracts.parseBibleReferenceQuery("Romans 1"));
+    assert.deepEqual(contracts.parseBibleReferenceQuery("Romans 1:16"), {
+      bibleBook: "Romans",
+      startChapter: 1,
+      startVerse: 16,
+      endChapter: 1,
+      endVerse: 16
+    });
+    assert.deepEqual(contracts.parseBibleReferenceQuery("Romans 1 verse 16"), contracts.parseBibleReferenceQuery("Romans 1:16"));
+    assert.deepEqual(contracts.parseBibleReferenceQuery("Romans chapter 1 verse 16"), contracts.parseBibleReferenceQuery("Romans 1:16"));
+    assert.deepEqual(contracts.parseBibleReferenceQuery("Romans 1:16-20"), {
+      bibleBook: "Romans",
+      startChapter: 1,
+      startVerse: 16,
+      endChapter: 1,
+      endVerse: 20
+    });
+    assert.deepEqual(contracts.parseBibleReferenceQuery("Romans 1:20-2:3"), {
+      bibleBook: "Romans",
+      startChapter: 1,
+      startVerse: 20,
+      endChapter: 2,
+      endVerse: 3
+    });
+    assert.equal(contracts.parseBibleReferenceQuery("Rom 1")?.bibleBook, "Romans");
+    assert.equal(contracts.parseBibleReferenceQuery("1 Corinthians 13")?.bibleBook, "1 Corinthians");
+    assert.equal(contracts.parseBibleReferenceQuery("1Corinthians 13")?.bibleBook, "1 Corinthians");
+    assert.equal(contracts.parseBibleReferenceQuery("First Corinthians 13")?.bibleBook, "1 Corinthians");
+    assert.equal(contracts.parseBibleReferenceQuery("top 5 lessons from Romans"), null);
+    assert.equal(contracts.parseBibleReferenceQuery("Romans has 16 chapters"), null);
+    assert.equal(contracts.parseBibleReferenceQuery("compare Romans and Galatians"), null);
+  });
+
+  it("detects Bible passage range overlap", () => {
+    const topics = {
+      paul: contracts.parseBiblePassageRange("1:1-17", "Romans"),
+      judgment: contracts.parseBiblePassageRange("1:18-2:11", "Romans"),
+      grace: contracts.parseBiblePassageRange("5:1-21", "Romans")
+    };
+
+    assert.ok(topics.paul);
+    assert.ok(topics.judgment);
+    assert.ok(topics.grace);
+
+    const matchingTitles = (query: string) =>
+      Object.entries(topics)
+        .filter(([, topic]) => topic && contracts.bibleReferenceRangesOverlap(contracts.parseBibleReferenceQuery(query)!, topic))
+        .map(([title]) => title);
+
+    assert.deepEqual(matchingTitles("Romans 1"), ["paul", "judgment"]);
+    assert.deepEqual(matchingTitles("Romans 1:16"), ["paul"]);
+    assert.deepEqual(matchingTitles("Romans 1:18"), ["judgment"]);
+    assert.deepEqual(matchingTitles("Romans 1:16-20"), ["paul", "judgment"]);
+    assert.deepEqual(matchingTitles("Romans 2:5"), ["judgment"]);
+    assert.deepEqual(matchingTitles("Romans 5"), ["grace"]);
   });
 
   it("keeps document and chunk context responses tied to source metadata", () => {

@@ -24,3 +24,23 @@ describe("App debug database viewer removal", () => {
     assert.equal(styles.includes(".database-table-tabs"), false);
   });
 });
+
+describe("Bible Study Guide topic UI", () => {
+  it("renders pinned guide topics with safe external links", async () => {
+    const appSource = await readFile(join(srcDir, "App.tsx"), "utf8");
+
+    assert.equal(appSource.includes("GuideTopicsSection"), true);
+    assert.equal(appSource.includes("Bible Study Guides"), true);
+    assert.equal(appSource.includes("View guide"), true);
+    assert.equal(appSource.includes('target="_blank"'), true);
+    assert.equal(appSource.includes('rel="noopener noreferrer"'), true);
+  });
+
+  it("keeps guide-topic styles separate from ordinary ranked result cards", async () => {
+    const styles = await readFile(join(srcDir, "styles.css"), "utf8");
+
+    assert.equal(styles.includes(".guide-topics-section"), true);
+    assert.equal(styles.includes(".guide-topic-card"), true);
+    assert.equal(styles.includes(".guide-topic-list"), true);
+  });
+});

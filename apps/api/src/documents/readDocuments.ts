@@ -49,7 +49,7 @@ export async function listDocuments(): Promise<DocumentsListResponse> {
       d.updated_at as "updatedAt"
     from documents d
     left join chunks c on c.document_id = d.id
-    where coalesce(d.document_type, '') <> 'bible_book_introduction'
+    where coalesce(d.document_type, '') not in ('bible_book_introduction', 'bible_study_guide_topics')
     group by d.id
     order by d.title asc, d.source_file_name asc
   `);

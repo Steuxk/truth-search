@@ -1,5 +1,14 @@
 import { sql } from "drizzle-orm";
-import { detectBibleBookIntroductionQuery, type BibleBookIntroduction, type SearchQuery, type SearchResponse } from "@truth-search/shared";
+import {
+  bibleReferenceRangesOverlap,
+  detectBibleBookIntroductionQuery,
+  parseBibleReferenceQuery,
+  type BibleBookIntroduction,
+  type BibleStudyGuideTopic,
+  type ParsedBibleReference,
+  type SearchQuery,
+  type SearchResponse
+} from "@truth-search/shared";
 import { getDatabase } from "../db/client.js";
 import { createEmbeddingService } from "../embeddings/index.js";
 import { formatVector } from "../embeddings/reindexEmbeddings.js";
@@ -48,8 +57,24 @@ type BookIntroductionRow = {
   sourceUrl: string | null;
 };
 
+type GuideTopicRow = {
+  id: string;
+  bibleBook: string;
+  topicTitle: string;
+  passageStartChapter: number | string;
+  passageStartVerse: number | string | null;
+  passageEndChapter: number | string;
+  passageEndVerse: number | string | null;
+  passageLabel: string;
+  sourceUrl: string | null;
+  sourceFileName: string | null;
+  sourceLabel: string | null;
+  orderIndex: number | string;
+};
+
 export async function searchHybridDocuments(query: SearchQuery): Promise<SearchResponse> {
   const { db } = getDatabase();
+  const parsedReference = parseBibleReferenceQuery(query.q);
   const embeddingService = createEmbeddingService();
   const queryEmbedding = await embeddingService.embedText(query.q);
   const queryTerms = getSimpleQueryTerms(query.q);
@@ -101,7 +126,7 @@ export async function searchHybridDocuments(query: SearchQuery): Promise<SearchR
       from chunks c
       inner join documents d on d.id = c.document_id
       cross join search_input
-      where coalesce(c.metadata ->> 'unit_type', '') <> 'book_introduction'
+      where coalesce(c.metadata ->> 'unit_type', '') not in ('book_introduction', 'guide_topic')
     ),
     keyword_candidates as (
       select *
@@ -206,7 +231,8 @@ export async function searchHybridDocuments(query: SearchQuery): Promise<SearchR
   return {
     query: query.q,
     resultCount: featuredResults.length + results.length,
-    bookIntroduction: await getBookIntroductionForQuery(query.q),
+    bookIntroduction: parsedReference ? null : await getBookIntroductionForQuery(query.q),
+    guideTopics: parsedReference ? await getGuideTopicsForReference(parsedReference) : [],
     featuredResults,
     results
   };
@@ -309,5 +335,57 @@ async function getBookIntroductionForQuery(query: string): Promise<BibleBookIntr
     sourceLabel: row.sourceLabel ?? `Bible study guide, ${row.bibleBook}`,
     sourceFileName: row.sourceFileName,
     sourceUrl: row.sourceUrl
+  };
+}
+
+async function getGuideTopicsForReference(reference: ParsedBibleReference): Promise<BibleStudyGuideTopic[]> {
+  const { db } = getDatabase();
+  const rows = await db.execute<GuideTopicRow>(sql`
+    select
+      c.metadata ->> 'unit_id' as id,
+      c.metadata ->> 'bible_book' as "bibleBook",
+      c.metadata ->> 'topic_title' as "topicTitle",
+      c.metadata ->> 'passage_start_chapter' as "passageStartChapter",
+      c.metadata ->> 'passage_start_verse' as "passageStartVerse",
+      c.metadata ->> 'passage_end_chapter' as "passageEndChapter",
+      c.metadata ->> 'passage_end_verse' as "passageEndVerse",
+      c.metadata ->> 'passage_label' as "passageLabel",
+      c.metadata ->> 'source_url' as "sourceUrl",
+      c.metadata ->> 'source_file_name' as "sourceFileName",
+      c.metadata ->> 'source_label' as "sourceLabel",
+      c.metadata ->> 'order_index' as "orderIndex"
+    from chunks c
+    where c.metadata ->> 'unit_type' = 'guide_topic'
+      and c.metadata ->> 'bible_book' = ${reference.bibleBook}
+    order by (c.metadata ->> 'order_index')::int asc, c.id asc
+  `);
+
+  return rows
+    .map(mapGuideTopicRow)
+    .filter((topic) =>
+      bibleReferenceRangesOverlap(reference, {
+        bibleBook: topic.bibleBook,
+        startChapter: topic.passageStartChapter,
+        startVerse: topic.passageStartVerse,
+        endChapter: topic.passageEndChapter,
+        endVerse: topic.passageEndVerse
+      })
+    );
+}
+
+function mapGuideTopicRow(row: GuideTopicRow): BibleStudyGuideTopic {
+  return {
+    id: row.id,
+    bibleBook: row.bibleBook,
+    topicTitle: row.topicTitle,
+    passageStartChapter: Number(row.passageStartChapter),
+    passageStartVerse: row.passageStartVerse === null ? null : Number(row.passageStartVerse),
+    passageEndChapter: Number(row.passageEndChapter),
+    passageEndVerse: row.passageEndVerse === null ? null : Number(row.passageEndVerse),
+    passageLabel: row.passageLabel,
+    sourceUrl: row.sourceUrl,
+    sourceFileName: row.sourceFileName,
+    sourceLabel: row.sourceLabel ?? row.passageLabel,
+    orderIndex: Number(row.orderIndex)
   };
 }

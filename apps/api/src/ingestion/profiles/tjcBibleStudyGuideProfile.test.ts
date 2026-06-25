@@ -4,6 +4,7 @@ import {
   generateSourceLabel,
   isIgnoredBibleStudyGuideSectionHeading,
   mergeBibleBookIntroductions,
+  mergeBibleStudyGuideTopics,
   normalizeBiblePassageReference,
   parseTjcBibleStudyGuideProfile
 } from "./tjcBibleStudyGuideProfile.js";
@@ -306,5 +307,120 @@ describe("parseTjcBibleStudyGuideProfile", () => {
     assert.equal(merged[0].recipients, "Believers in Rome.");
     assert.equal(merged[0].date, "About A.D. 57.");
     assert.equal(merged[0].purpose, "Purpose text.");
+  });
+
+  it("extracts and deduplicates Bible Study Guide table-of-contents topics", () => {
+    const parsedTopics = parseTjcBibleStudyGuideProfile({
+      rawHtml: `
+        <html>
+          <body>
+            <div class="book">Rom</div>
+            <div class="bsg-section bsg-guide-toc">
+              <h3>Contents</h3>
+              <ul>
+                <li>
+                  <span class="toc-chapter">1</span>
+                  <a class="toc-item" href="https://bsg.tjc.org/tjc_bsg_guide/romans/?type=intro">Introduction</a>
+                </li>
+                <li>
+                  <span class="toc-chapter">2</span>
+                  <a class="toc-item" href="/tjc_bsg_lesson/romans-2/?guide_id=636">Paul and the Gospel</a>
+                  <span class="bsg-lesson-verses right">( 1:1-17 )</span>
+                </li>
+                <li>
+                  <span class="toc-chapter">3</span>
+                  <a class="toc-item" href="https://bsg.tjc.org/tjc_bsg_lesson/romans-3/?guide_id=636">God’s Wrath and Judgment</a>
+                  <span class="bsg-lesson-verses right">(1:18—2:11)</span>
+                </li>
+                <li>
+                  <span class="toc-chapter">4</span>
+                  <a class="toc-item" href="https://bsg.tjc.org/tjc_bsg_lesson/romans-4/?guide_id=636">Faith in Christ</a>
+                  <span class="bsg-lesson-verses right">(3)</span>
+                </li>
+                <li>
+                  <span class="toc-chapter">5</span>
+                  <a class="no-link">Abounding Grace of Jesus Christ</a>
+                  <span class="bsg-lesson-verses right">(5:1–21)</span>
+                </li>
+                <li>
+                  <span class="toc-chapter">5</span>
+                  <a class="toc-item" href="https://bsg.tjc.org/tjc_bsg_lesson/romans-9/?guide_id=636">Abounding Grace of Jesus Christ</a>
+                  <span class="bsg-lesson-verses right">(5:1-21)</span>
+                </li>
+              </ul>
+            </div>
+            <div class="bsg-nav"></div>
+          </body>
+        </html>
+      `,
+      sourceFileName: "004-paul-and-the-gospel.html",
+      sourceFilePath: "data/raw-documents/tjc-bsg-guides/romans/004-paul-and-the-gospel.html",
+      guideTitle: "Romans",
+      sourceUrl: "https://bsg.tjc.org/tjc_bsg_lesson/romans-9/?guide_id=636",
+      order: 4
+    });
+
+    assert.equal(parsedTopics.guideTopics.length, 4);
+    assert.equal(parsedTopics.guideTopics[0].topicTitle, "Paul and the Gospel");
+    assert.equal(parsedTopics.guideTopics[0].passageLabel, "Romans 1:1–17");
+    assert.equal(parsedTopics.guideTopics[0].sourceUrl, "https://bsg.tjc.org/tjc_bsg_lesson/romans-2/?guide_id=636");
+    assert.equal(parsedTopics.guideTopics[1].topicTitle, "God’s Wrath and Judgment");
+    assert.equal(parsedTopics.guideTopics[1].passageLabel, "Romans 1:18–2:11");
+    assert.equal(parsedTopics.guideTopics[2].passageLabel, "Romans 3");
+    assert.equal(parsedTopics.guideTopics[3].topicTitle, "Abounding Grace of Jesus Christ");
+    assert.equal(parsedTopics.guideTopics[3].passageLabel, "Romans 5:1–21");
+    assert.equal(parsedTopics.guideTopics[3].sourceUrl, "https://bsg.tjc.org/tjc_bsg_lesson/romans-9/?guide_id=636");
+  });
+
+  it("merges repeated guide-topic entries while preserving canonical order", () => {
+    const merged = mergeBibleStudyGuideTopics([
+      {
+        id: "romans-grace",
+        bibleBook: "Romans",
+        topicTitle: "Abounding Grace of Jesus Christ",
+        passageStartChapter: 5,
+        passageStartVerse: 1,
+        passageEndChapter: 5,
+        passageEndVerse: 21,
+        passageLabel: "Romans 5:1–21",
+        sourceUrl: null,
+        sourceFileName: "current.html",
+        sourceLabel: "Bible study guide, Romans 5:1–21",
+        orderIndex: 5
+      },
+      {
+        id: "romans-paul",
+        bibleBook: "Romans",
+        topicTitle: "Paul and the Gospel",
+        passageStartChapter: 1,
+        passageStartVerse: 1,
+        passageEndChapter: 1,
+        passageEndVerse: 17,
+        passageLabel: "Romans 1:1–17",
+        sourceUrl: "https://bsg.tjc.org/tjc_bsg_lesson/romans-2/?guide_id=636",
+        sourceFileName: "toc.html",
+        sourceLabel: "Bible study guide, Romans 1:1–17",
+        orderIndex: 2
+      },
+      {
+        id: "romans-grace",
+        bibleBook: "Romans",
+        topicTitle: "Abounding Grace of Jesus Christ",
+        passageStartChapter: 5,
+        passageStartVerse: 1,
+        passageEndChapter: 5,
+        passageEndVerse: 21,
+        passageLabel: "Romans 5:1–21",
+        sourceUrl: "https://bsg.tjc.org/tjc_bsg_lesson/romans-9/?guide_id=636",
+        sourceFileName: "toc.html",
+        sourceLabel: "Bible study guide, Romans 5:1–21",
+        orderIndex: 5
+      }
+    ]);
+
+    assert.equal(merged.length, 2);
+    assert.equal(merged[0].topicTitle, "Paul and the Gospel");
+    assert.equal(merged[1].topicTitle, "Abounding Grace of Jesus Christ");
+    assert.equal(merged[1].sourceUrl, "https://bsg.tjc.org/tjc_bsg_lesson/romans-9/?guide_id=636");
   });
 });

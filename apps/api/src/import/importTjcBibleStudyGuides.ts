@@ -1,11 +1,12 @@
 import { access, readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { eq, sql } from "drizzle-orm";
-import type { BibleBookIntroduction, ImportDocumentsResponse } from "@truth-search/shared";
+import type { BibleBookIntroduction, BibleStudyGuideTopic, ImportDocumentsResponse } from "@truth-search/shared";
 import { getDatabase } from "../db/client.js";
 import { chunks, documents } from "../db/schema.js";
 import {
   mergeBibleBookIntroductions,
+  mergeBibleStudyGuideTopics,
   parseTjcBibleStudyGuideProfile,
   TJC_BIBLE_STUDY_GUIDE_PROFILE,
   TJC_BIBLE_STUDY_GUIDE_SOURCE_METADATA
@@ -53,6 +54,7 @@ export async function importTjcBibleStudyGuides(options: ImportOptions = {}): Pr
   const importedDocuments: ImportDocumentsResponse["importedDocuments"] = [];
   const skippedFiles: ImportDocumentsResponse["skippedFiles"] = [];
   const bookIntroductions: BibleBookIntroduction[] = [];
+  const guideTopics: BibleStudyGuideTopic[] = [];
   const { db } = getDatabase();
 
   for (const sourceFile of sourceFiles) {
@@ -68,6 +70,7 @@ export async function importTjcBibleStudyGuides(options: ImportOptions = {}): Pr
     if (guide.bookIntroduction) {
       bookIntroductions.push(guide.bookIntroduction);
     }
+    guideTopics.push(...guide.guideTopics);
 
     if (shouldSkipIntroductoryPage(sourceFile)) {
       skippedFiles.push({
@@ -149,6 +152,13 @@ export async function importTjcBibleStudyGuides(options: ImportOptions = {}): Pr
     logInfo(logger, `Imported ${introduction.bibleBook} book introduction metadata`);
   }
 
+  const topicsByBook = groupGuideTopicsByBook(mergeBibleStudyGuideTopics(guideTopics));
+  for (const [bibleBook, topics] of topicsByBook) {
+    const importedDocument = await importGuideTopics(bibleBook, topics);
+    importedDocuments.push(importedDocument);
+    logInfo(logger, `Imported ${topics.length} ${bibleBook} Bible Study Guide topic metadata chunk(s)`);
+  }
+
   const importedChunkCount = importedDocuments.reduce((total, document) => total + document.chunkCount, 0);
 
   logInfo(
@@ -165,6 +175,80 @@ export async function importTjcBibleStudyGuides(options: ImportOptions = {}): Pr
     importedDocuments,
     skippedFiles
   };
+}
+
+async function importGuideTopics(
+  bibleBook: string,
+  topics: BibleStudyGuideTopic[]
+): Promise<ImportDocumentsResponse["importedDocuments"][number]> {
+  const { db } = getDatabase();
+  const sourceFilePath = `guide-topics/${slugify(bibleBook)}.json`;
+
+  return db.transaction(async (transaction) => {
+    const [document] = await transaction
+      .insert(documents)
+      .values({
+        title: `${bibleBook} Bible Study Guide Topics`,
+        sourceFileName: `${slugify(bibleBook)}-guide-topics.json`,
+        sourceFilePath,
+        documentType: "bible_study_guide_topics",
+        description: `Bible study guide topics for ${bibleBook}`
+      })
+      .onConflictDoUpdate({
+        target: documents.sourceFilePath,
+        set: {
+          title: `${bibleBook} Bible Study Guide Topics`,
+          sourceFileName: `${slugify(bibleBook)}-guide-topics.json`,
+          documentType: "bible_study_guide_topics",
+          description: `Bible study guide topics for ${bibleBook}`,
+          updatedAt: sql`now()`
+        }
+      })
+      .returning();
+
+    if (!document) {
+      throw new Error(`Could not import ${bibleBook} guide topics`);
+    }
+
+    await transaction.delete(chunks).where(eq(chunks.documentId, document.id));
+    await transaction.insert(chunks).values(
+      topics.map((topic, index) => ({
+        documentId: document.id,
+        chunkIndex: index,
+        heading: topic.topicTitle,
+        topic: "Bible Study Guide topic",
+        chunkText: `${topic.topicTitle}\n${topic.passageLabel}`,
+        excerpt: topic.passageLabel,
+        metadata: {
+          profile: TJC_BIBLE_STUDY_GUIDE_PROFILE,
+          ...TJC_BIBLE_STUDY_GUIDE_SOURCE_METADATA,
+          content_type: "guide_topic",
+          unit_type: "guide_topic",
+          unit_id: topic.id,
+          stable_chunk_id: topic.id,
+          bible_book: topic.bibleBook,
+          topic_title: topic.topicTitle,
+          passage_start_chapter: topic.passageStartChapter,
+          passage_start_verse: topic.passageStartVerse,
+          passage_end_chapter: topic.passageEndChapter,
+          passage_end_verse: topic.passageEndVerse,
+          passage_label: topic.passageLabel,
+          source_label: topic.sourceLabel,
+          source_file_name: topic.sourceFileName,
+          source_url: topic.sourceUrl,
+          order_index: topic.orderIndex
+        }
+      }))
+    );
+
+    return {
+      id: document.id,
+      title: document.title,
+      sourceFilePath: document.sourceFilePath,
+      sourceFileName: document.sourceFileName,
+      chunkCount: topics.length
+    };
+  });
 }
 
 async function importBookIntroduction(introduction: BibleBookIntroduction): Promise<ImportDocumentsResponse["importedDocuments"][number]> {
@@ -248,6 +332,18 @@ function formatBookIntroductionText(introduction: BibleBookIntroduction) {
     .filter((entry): entry is [string, string] => Boolean(entry[1]))
     .map(([label, text]) => `${label}\n${text}`)
     .join("\n\n");
+}
+
+function groupGuideTopicsByBook(topics: BibleStudyGuideTopic[]) {
+  const byBook = new Map<string, BibleStudyGuideTopic[]>();
+
+  for (const topic of topics) {
+    const bookTopics = byBook.get(topic.bibleBook) ?? [];
+    bookTopics.push(topic);
+    byBook.set(topic.bibleBook, bookTopics);
+  }
+
+  return [...byBook.entries()].sort((left, right) => left[0].localeCompare(right[0]));
 }
 
 async function resolveGuidesDirectory(guidesDirectory?: string) {

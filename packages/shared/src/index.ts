@@ -70,6 +70,11 @@ const BIBLE_BOOKS = [
 ] as const;
 
 const BIBLE_BOOK_ALIASES: Record<string, string> = {
+  gen: "Genesis",
+  ex: "Exodus",
+  exod: "Exodus",
+  josh: "Joshua",
+  judg: "Judges",
   "1 samuel": "1 Samuel",
   "first samuel": "1 Samuel",
   "i samuel": "1 Samuel",
@@ -88,8 +93,24 @@ const BIBLE_BOOK_ALIASES: Record<string, string> = {
   "2 chronicles": "2 Chronicles",
   "second chronicles": "2 Chronicles",
   "ii chronicles": "2 Chronicles",
+  psalm: "Psalms",
+  ps: "Psalms",
+  prov: "Proverbs",
+  eccl: "Ecclesiastes",
   "song of songs": "Song of Solomon",
   canticles: "Song of Solomon",
+  isa: "Isaiah",
+  jer: "Jeremiah",
+  lam: "Lamentations",
+  ezek: "Ezekiel",
+  dan: "Daniel",
+  obad: "Obadiah",
+  zeph: "Zephaniah",
+  zech: "Zechariah",
+  mal: "Malachi",
+  matt: "Matthew",
+  mt: "Matthew",
+  rom: "Romans",
   "1 corinthians": "1 Corinthians",
   "first corinthians": "1 Corinthians",
   "i corinthians": "1 Corinthians",
@@ -123,6 +144,7 @@ const BIBLE_BOOK_ALIASES: Record<string, string> = {
   "3 john": "3 John",
   "third john": "3 John",
   "iii john": "3 John",
+  rev: "Revelation",
   apocalypse: "Revelation"
 };
 
@@ -246,15 +268,32 @@ export const bibleBookIntroductionSchema = z.object({
   sourceUrl: z.string().nullable()
 });
 
+export const bibleStudyGuideTopicSchema = z.object({
+  id: z.string(),
+  bibleBook: z.string(),
+  topicTitle: z.string(),
+  passageStartChapter: z.number().int().positive(),
+  passageStartVerse: z.number().int().positive().nullable(),
+  passageEndChapter: z.number().int().positive(),
+  passageEndVerse: z.number().int().positive().nullable(),
+  passageLabel: z.string(),
+  sourceUrl: z.string().nullable(),
+  sourceFileName: z.string().nullable(),
+  sourceLabel: z.string(),
+  orderIndex: z.number().int().nonnegative()
+});
+
 export const searchResponseSchema = z.object({
   query: z.string(),
   resultCount: z.number().int().nonnegative(),
   bookIntroduction: bibleBookIntroductionSchema.nullable(),
+  guideTopics: z.array(bibleStudyGuideTopicSchema),
   featuredResults: z.array(searchResultSchema),
   results: z.array(searchResultSchema)
 });
 
 export type BibleBookIntroduction = z.infer<typeof bibleBookIntroductionSchema>;
+export type BibleStudyGuideTopic = z.infer<typeof bibleStudyGuideTopicSchema>;
 export type SearchResult = z.infer<typeof searchResultSchema>;
 export type SearchResponse = z.infer<typeof searchResponseSchema>;
 
@@ -384,6 +423,131 @@ export function detectBibleBookIntroductionQuery(query: string) {
   return null;
 }
 
+export type ParsedBibleReference = {
+  bibleBook: string;
+  startChapter: number;
+  startVerse: number | null;
+  endChapter: number;
+  endVerse: number | null;
+};
+
+export function parseBibleReferenceQuery(query: string): ParsedBibleReference | null {
+  const normalized = normalizeBibleBookSearchText(query)
+    .replace(/\bchapters?\b/g, "chapter")
+    .replace(/\bchs?\b/g, "chapter")
+    .replace(/\bverses?\b/g, "verse")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  for (const [bookKey, bibleBook] of getBibleBookLookupEntriesByLength()) {
+    if (normalized !== bookKey && !normalized.startsWith(`${bookKey} `)) {
+      continue;
+    }
+
+    const referenceText = normalized.slice(bookKey.length).trim();
+    const parsedRange = parseBiblePassageRange(referenceText, bibleBook);
+
+    if (parsedRange) {
+      return parsedRange;
+    }
+  }
+
+  return null;
+}
+
+export function parseBiblePassageRange(reference: string, bibleBook: string): ParsedBibleReference | null {
+  const normalized = reference
+    .trim()
+    .toLowerCase()
+    .replace(/[—–-]/g, "-")
+    .replace(/\bchapter\b/g, " ")
+    .replace(/\bch\b/g, " ")
+    .replace(/\bverse\b/g, ":")
+    .replace(/\s*:\s*/g, ":")
+    .replace(/\s*-\s*/g, "-")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  if (!normalized) {
+    return null;
+  }
+
+  const match = normalized.match(/^(\d+)(?::(\d+))?(?:-(\d+)(?::(\d+))?)?$/);
+
+  if (!match) {
+    return null;
+  }
+
+  const startChapter = Number(match[1]);
+  const startVerse = match[2] ? Number(match[2]) : null;
+  let endChapter = startChapter;
+  let endVerse: number | null = startVerse;
+
+  if (match[3]) {
+    if (startVerse !== null && match[4]) {
+      endChapter = Number(match[3]);
+      endVerse = Number(match[4]);
+    } else if (startVerse !== null) {
+      endVerse = Number(match[3]);
+    } else {
+      endChapter = Number(match[3]);
+      endVerse = null;
+    }
+  }
+
+  if (!isPositiveReferencePart(startChapter) || !isPositiveReferencePart(endChapter)) {
+    return null;
+  }
+
+  if ((startVerse !== null && !isPositiveReferencePart(startVerse)) || (endVerse !== null && !isPositiveReferencePart(endVerse))) {
+    return null;
+  }
+
+  if (
+    compareBibleReferencePoints(
+      { chapter: startChapter, verse: startVerse, boundary: "start" },
+      { chapter: endChapter, verse: endVerse, boundary: "end" }
+    ) > 0
+  ) {
+    return null;
+  }
+
+  return {
+    bibleBook,
+    startChapter,
+    startVerse,
+    endChapter,
+    endVerse
+  };
+}
+
+export function formatBiblePassageLabel(reference: ParsedBibleReference) {
+  const start = `${reference.startChapter}${reference.startVerse === null ? "" : `:${reference.startVerse}`}`;
+  const sameStartAndEnd = reference.startChapter === reference.endChapter && reference.startVerse === reference.endVerse;
+
+  if (sameStartAndEnd || (reference.startVerse === null && reference.endChapter === reference.startChapter && reference.endVerse === null)) {
+    return `${reference.bibleBook} ${start}`;
+  }
+
+  const end =
+    reference.endChapter === reference.startChapter && reference.startVerse !== null
+      ? String(reference.endVerse)
+      : `${reference.endChapter}${reference.endVerse === null ? "" : `:${reference.endVerse}`}`;
+
+  return `${reference.bibleBook} ${start}–${end}`;
+}
+
+export function bibleReferenceRangesOverlap(left: ParsedBibleReference, right: ParsedBibleReference) {
+  if (left.bibleBook !== right.bibleBook) {
+    return false;
+  }
+
+  return (
+    compareBibleReferencePoints(referenceStartPoint(left), referenceEndPoint(right)) <= 0 &&
+    compareBibleReferencePoints(referenceStartPoint(right), referenceEndPoint(left)) <= 0
+  );
+}
+
 export function truncateWords(text: string, maxWords: number) {
   const words = text.trim().split(/\s+/).filter(Boolean);
 
@@ -392,6 +556,45 @@ export function truncateWords(text: string, maxWords: number) {
   }
 
   return `${words.slice(0, maxWords).join(" ").replace(/\s+$/, "").replace(/\.\.\.$/, "")}...`;
+}
+
+function getBibleBookLookupEntriesByLength() {
+  return [...BIBLE_BOOKS_BY_NORMALIZED_NAME.entries()].sort((left, right) => right[0].length - left[0].length);
+}
+
+function isPositiveReferencePart(value: number) {
+  return Number.isInteger(value) && value > 0;
+}
+
+function referenceStartPoint(reference: ParsedBibleReference) {
+  return {
+    chapter: reference.startChapter,
+    verse: reference.startVerse,
+    boundary: "start" as const
+  };
+}
+
+function referenceEndPoint(reference: ParsedBibleReference) {
+  return {
+    chapter: reference.endChapter,
+    verse: reference.endVerse,
+    boundary: "end" as const
+  };
+}
+
+function compareBibleReferencePoints(
+  left: { chapter: number; verse: number | null; boundary: "start" | "end" },
+  right: { chapter: number; verse: number | null; boundary: "start" | "end" }
+) {
+  if (left.chapter !== right.chapter) {
+    return left.chapter - right.chapter;
+  }
+
+  return pointVerseValue(left.verse, left.boundary) - pointVerseValue(right.verse, right.boundary);
+}
+
+function pointVerseValue(verse: number | null, boundary: "start" | "end") {
+  return verse ?? (boundary === "start" ? 0 : Number.MAX_SAFE_INTEGER);
 }
 
 function normalizeBibleBookSearchText(value: string) {

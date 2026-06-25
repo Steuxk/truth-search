@@ -6,6 +6,7 @@ import {
   searchResponseSchema,
   truncateWords,
   type BibleBookIntroduction,
+  type BibleStudyGuideTopic,
   type ChunkContext,
   type ChunkDetailResponse,
   type DocumentDetailResponse,
@@ -40,6 +41,7 @@ export function App() {
   const [query, setQuery] = useState("");
   const [featuredResults, setFeaturedResults] = useState<SearchResult[]>([]);
   const [bookIntroduction, setBookIntroduction] = useState<BibleBookIntroduction | null>(null);
+  const [guideTopics, setGuideTopics] = useState<BibleStudyGuideTopic[]>([]);
   const [results, setResults] = useState<SearchResult[]>([]);
   const [resultCount, setResultCount] = useState(0);
   const [searchStatus, setSearchStatus] = useState<LoadStatus>("idle");
@@ -114,6 +116,7 @@ export function App() {
       setResults([]);
       setFeaturedResults([]);
       setBookIntroduction(null);
+      setGuideTopics([]);
       setResultCount(0);
       setSearchStatus("idle");
       setSearchError("");
@@ -138,12 +141,14 @@ export function App() {
       const data = searchResponseSchema.parse(await response.json());
       setFeaturedResults(data.featuredResults);
       setBookIntroduction(data.bookIntroduction);
+      setGuideTopics(data.guideTopics);
       setResults(data.results);
       setResultCount(data.resultCount);
       setSearchStatus("success");
     } catch (error) {
       setFeaturedResults([]);
       setBookIntroduction(null);
+      setGuideTopics([]);
       setResults([]);
       setResultCount(0);
       setSearchStatus("error");
@@ -235,6 +240,7 @@ export function App() {
     setQuery("");
     setFeaturedResults([]);
     setBookIntroduction(null);
+    setGuideTopics([]);
     setResults([]);
     setResultCount(0);
     setSearchStatus("idle");
@@ -280,6 +286,7 @@ export function App() {
             errorMessage={searchError}
             bookIntroduction={bookIntroduction}
             featuredResults={featuredResults}
+            guideTopics={guideTopics}
             handleSubmit={handleSubmit}
             query={query}
             resultCount={resultCount}
@@ -346,6 +353,7 @@ type SearchViewProps = {
   errorMessage: string;
   bookIntroduction: BibleBookIntroduction | null;
   featuredResults: SearchResult[];
+  guideTopics: BibleStudyGuideTopic[];
   handleSubmit: (event: FormEvent<HTMLFormElement>) => void;
   query: string;
   resultCount: number;
@@ -360,6 +368,7 @@ function SearchView({
   errorMessage,
   bookIntroduction,
   featuredResults,
+  guideTopics,
   handleSubmit,
   query,
   resultCount,
@@ -397,6 +406,7 @@ function SearchView({
         errorMessage={errorMessage}
         bookIntroduction={bookIntroduction}
         featuredResults={featuredResults}
+        guideTopics={guideTopics}
         query={query}
         resultCount={resultCount}
         results={results}
@@ -440,6 +450,7 @@ type SearchResultsProps = {
   errorMessage: string;
   bookIntroduction: BibleBookIntroduction | null;
   featuredResults: SearchResult[];
+  guideTopics: BibleStudyGuideTopic[];
   query: string;
   resultCount: number;
   results: SearchResult[];
@@ -451,6 +462,7 @@ function SearchResults({
   errorMessage,
   bookIntroduction,
   featuredResults,
+  guideTopics,
   query,
   resultCount,
   results,
@@ -469,7 +481,7 @@ function SearchResults({
     return <p className="notice-state notice-state-error">Could not search right now. {errorMessage}</p>;
   }
 
-  if (!bookIntroduction && featuredResults.length === 0 && results.length === 0) {
+  if (!bookIntroduction && guideTopics.length === 0 && featuredResults.length === 0 && results.length === 0) {
     return <p className="notice-state">No results found. Try a related word or phrase from the source document.</p>;
   }
 
@@ -482,7 +494,9 @@ function SearchResults({
         <p>Hybrid ranking from imported source chunks</p>
       </div>
 
-      {bookIntroduction ? <BookIntroductionCard introduction={bookIntroduction} /> : null}
+      {guideTopics.length > 0 ? <GuideTopicsSection guideTopics={guideTopics} query={query} /> : null}
+
+      {bookIntroduction && guideTopics.length === 0 ? <BookIntroductionCard introduction={bookIntroduction} /> : null}
 
       {featuredResults.length > 0 ? (
         <section className="featured-results" aria-label="Official IA source results">
@@ -518,6 +532,38 @@ function SearchResults({
             query={query}
             onOpenChunk={onOpenChunk}
           />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function GuideTopicsSection({ guideTopics, query }: { guideTopics: BibleStudyGuideTopic[]; query: string }) {
+  return (
+    <section className="guide-topics-section" aria-label="Bible Study Guide topics">
+      <div>
+        <p className="eyebrow">Bible Study Guides</p>
+        <h2>{query.trim()}</h2>
+      </div>
+      <div className="guide-topic-list">
+        {guideTopics.map((topic) => (
+          <article className="guide-topic-card" key={topic.id}>
+            <div>
+              <h3>{topic.topicTitle}</h3>
+              <p className="source-line">{topic.passageLabel}</p>
+            </div>
+            {topic.sourceUrl ? (
+              <a
+                className="context-link"
+                href={topic.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`View Bible Study Guide for ${topic.topicTitle}`}
+              >
+                View guide
+              </a>
+            ) : null}
+          </article>
         ))}
       </div>
     </section>

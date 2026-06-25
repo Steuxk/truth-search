@@ -1,6 +1,6 @@
 import path from "node:path";
-import type { BibleBookIntroduction } from "@truth-search/shared";
-import { normalizeBibleBookName } from "@truth-search/shared";
+import type { BibleBookIntroduction, BibleStudyGuideTopic, ParsedBibleReference } from "@truth-search/shared";
+import { formatBiblePassageLabel, normalizeBibleBookName, parseBiblePassageRange } from "@truth-search/shared";
 
 export const TJC_BIBLE_STUDY_GUIDE_PROFILE = "tjc_bible_study_guide" as const;
 
@@ -46,6 +46,7 @@ export type TjcBibleStudyGuideDocument = {
   passageReference: string | null;
   sourceLabel: string;
   bookIntroduction: BibleBookIntroduction | null;
+  guideTopics: BibleStudyGuideTopic[];
   chunks: TjcBibleStudyGuideChunk[];
 };
 
@@ -70,6 +71,11 @@ export function parseTjcBibleStudyGuideProfile(source: TjcBibleStudyGuideSource)
   const bookIntroduction = extractBookIntroduction(source.rawHtml, {
     bibleBook,
     guideTitle,
+    sourceFileName: source.sourceFileName,
+    sourceUrl
+  });
+  const guideTopics = extractBibleStudyGuideTopics(source.rawHtml, {
+    bibleBook,
     sourceFileName: source.sourceFileName,
     sourceUrl
   });
@@ -142,6 +148,7 @@ export function parseTjcBibleStudyGuideProfile(source: TjcBibleStudyGuideSource)
     passageReference,
     sourceLabel,
     bookIntroduction,
+    guideTopics,
     chunks
   };
 }
@@ -206,6 +213,36 @@ export function mergeBibleBookIntroductions(introductions: BibleBookIntroduction
 
 export function getIntroductionCompleteness(introduction: BibleBookIntroduction) {
   return INTRODUCTION_FIELDS.filter((field) => hasText(introduction[field])).length;
+}
+
+export function mergeBibleStudyGuideTopics(topics: BibleStudyGuideTopic[]) {
+  const byKey = new Map<string, BibleStudyGuideTopic>();
+
+  for (const topic of topics) {
+    const key = [
+      topic.bibleBook,
+      normalizeHeadingKey(topic.topicTitle),
+      topic.passageStartChapter,
+      topic.passageStartVerse ?? "",
+      topic.passageEndChapter,
+      topic.passageEndVerse ?? ""
+    ].join(":");
+    const existing = byKey.get(key);
+
+    if (!existing) {
+      byKey.set(key, topic);
+      continue;
+    }
+
+    byKey.set(key, {
+      ...existing,
+      sourceUrl: existing.sourceUrl ?? topic.sourceUrl,
+      sourceFileName: existing.sourceFileName ?? topic.sourceFileName,
+      orderIndex: Math.min(existing.orderIndex, topic.orderIndex)
+    });
+  }
+
+  return [...byKey.values()].sort((left, right) => left.orderIndex - right.orderIndex || left.topicTitle.localeCompare(right.topicTitle));
 }
 
 function extractFactUnits(html: string): ParsedUnit[] {
@@ -412,6 +449,123 @@ function extractBookIntroduction(
   };
 
   return INTRODUCTION_FIELDS.some((field) => hasText(introduction[field])) ? introduction : null;
+}
+
+function extractBibleStudyGuideTopics(
+  html: string,
+  source: {
+    bibleBook: string | null;
+    sourceFileName: string;
+    sourceUrl: string | null;
+  }
+) {
+  const bibleBook = normalizeBibleBookName(source.bibleBook ?? "");
+
+  if (!bibleBook) {
+    return [];
+  }
+
+  const tocHtml = extractGuideTocHtml(html);
+
+  if (!tocHtml) {
+    return [];
+  }
+
+  const topics: BibleStudyGuideTopic[] = [];
+  const listItemPattern = /<li\b[^>]*>([\s\S]*?)<\/li>/gi;
+
+  for (const match of tocHtml.matchAll(listItemPattern)) {
+    const itemHtml = match[1] ?? "";
+    const passageText = htmlToPlainText(
+      itemHtml.match(/<span\b[^>]*class=["'][^"']*\bbsg-lesson-verses\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/i)?.[1] ?? ""
+    ).replace(/^\(|\)$/g, "");
+
+    if (!passageText) {
+      continue;
+    }
+
+    const passage = parseBiblePassageRange(passageText, bibleBook);
+
+    if (!passage) {
+      continue;
+    }
+
+    const anchorMatch =
+      itemHtml.match(/<a\b[^>]*class=["'][^"']*\btoc-item\b[^"']*["'][^>]*>([\s\S]*?)<\/a>/i) ??
+      itemHtml.match(/<a\b[^>]*class=["'][^"']*\bno-link\b[^"']*["'][^>]*>([\s\S]*?)<\/a>/i);
+    const anchorHtml = anchorMatch?.[0] ?? "";
+    const topicTitle = htmlToPlainText(anchorMatch?.[1] ?? "");
+
+    if (!topicTitle) {
+      continue;
+    }
+
+    const href = anchorHtml.match(/\bhref=(["'])(.*?)\1/i)?.[2] ?? null;
+    const sourceUrl = href ? normalizeBsgSourceUrl(decodeHtmlEntities(href)) : source.sourceUrl;
+    const orderText = htmlToPlainText(
+      itemHtml.match(/<span\b[^>]*class=["'][^"']*\btoc-chapter\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/i)?.[1] ?? ""
+    );
+    const parsedOrder = Number(orderText);
+    const orderIndex = Number.isInteger(parsedOrder) && parsedOrder > 0 ? parsedOrder : topics.length + 1;
+
+    topics.push(createBibleStudyGuideTopic({ bibleBook, topicTitle, passage, sourceUrl, sourceFileName: source.sourceFileName, orderIndex }));
+  }
+
+  return mergeBibleStudyGuideTopics(topics);
+}
+
+function extractGuideTocHtml(html: string) {
+  const startMatch = html.match(/<div\b[^>]*class=["'][^"']*\bbsg-guide-toc\b[^"']*["'][^>]*>/i);
+
+  if (!startMatch || startMatch.index === undefined) {
+    return null;
+  }
+
+  const start = startMatch.index;
+  const nextNavigation = html.slice(start + startMatch[0].length).search(/<div\b[^>]*class=["'][^"']*\bbsg-nav\b/i);
+  const end = nextNavigation === -1 ? html.length : start + startMatch[0].length + nextNavigation;
+  return html.slice(start, end);
+}
+
+function createBibleStudyGuideTopic(fields: {
+  bibleBook: string;
+  topicTitle: string;
+  passage: ParsedBibleReference;
+  sourceUrl: string | null;
+  sourceFileName: string | null;
+  orderIndex: number;
+}): BibleStudyGuideTopic {
+  const passageLabel = formatBiblePassageLabel(fields.passage);
+
+  return {
+    id: slugify(`${fields.bibleBook}-${fields.topicTitle}-${passageLabel}`).slice(0, 160),
+    bibleBook: fields.bibleBook,
+    topicTitle: fields.topicTitle,
+    passageStartChapter: fields.passage.startChapter,
+    passageStartVerse: fields.passage.startVerse,
+    passageEndChapter: fields.passage.endChapter,
+    passageEndVerse: fields.passage.endVerse,
+    passageLabel,
+    sourceUrl: fields.sourceUrl,
+    sourceFileName: fields.sourceFileName,
+    sourceLabel: `Bible study guide, ${passageLabel}`,
+    orderIndex: fields.orderIndex
+  };
+}
+
+function normalizeBsgSourceUrl(href: string) {
+  try {
+    const url = new URL(href.trim(), "https://bsg.tjc.org");
+    url.hash = "";
+
+    if (url.host !== "bsg.tjc.org" || !/^\/tjc_bsg_(?:guide|lesson)\//.test(url.pathname)) {
+      return null;
+    }
+
+    return url.href;
+  } catch {
+    return null;
+  }
 }
 
 function extractTextBlocks(html: string) {
