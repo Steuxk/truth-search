@@ -219,7 +219,7 @@ function extractQuestionAnswerUnits(html: string): ParsedUnit[] {
     const question = normalizeQuestion(htmlToPlainText(match[1] ?? ""));
     const answer = htmlToPlainText(match[2] ?? "");
 
-    if (!question || !answer) {
+    if (!question || !answer || isEmptyAnswerPlaceholder(answer)) {
       continue;
     }
 
@@ -401,6 +401,10 @@ function normalizeQuestion(question: string) {
 
 function isMeaningfulText(text: string) {
   return countWords(text) >= 3;
+}
+
+function isEmptyAnswerPlaceholder(answer: string) {
+  return normalizeHeadingKey(answer) === "theanswerisempty";
 }
 
 function dedupeUnits(units: ParsedUnit[]) {

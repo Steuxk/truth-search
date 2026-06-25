@@ -69,6 +69,23 @@ const fixtureHtml = `
               </tr>
             </table>
           </li>
+          <li>
+            <table>
+              <tr>
+                <td class="lesson-question-number">2.</td>
+                <td>
+                  <p class="lesson-question">
+                    Which placeholder question should not be indexed?
+                  </p>
+                  <div class="lesson-answer blank"><a class="btn danger show-answer">Show Answer</a></div>
+                  <div class="lesson-answer answer hide">
+                    <div>(The answer is empty)</div>
+                    <a href="#" class="btn info hide-answer">Hide Answer</a>
+                  </div>
+                </td>
+              </tr>
+            </table>
+          </li>
         </ul>
       </div>
     </div>
@@ -155,6 +172,11 @@ describe("parseTjcBibleStudyGuideProfile", () => {
     assert.equal(parsed.chunks.some((chunk) => chunk.chunkText.includes("Only setting text")), false);
     assert.equal(parsed.chunks.some((chunk) => chunk.chunkText.includes("49:29-30")), false);
     assert.equal(parsed.chunks.some((chunk) => chunk.chunkText.includes("ignored keyword only")), false);
+  });
+
+  it("does not create Q&A chunks for empty-answer placeholders", () => {
+    assert.equal(parsed.chunks.some((chunk) => chunk.heading?.includes("placeholder question")), false);
+    assert.equal(parsed.chunks.some((chunk) => chunk.chunkText.includes("The answer is empty")), false);
   });
 
   it("keeps representative search terms in normalized chunks", () => {
