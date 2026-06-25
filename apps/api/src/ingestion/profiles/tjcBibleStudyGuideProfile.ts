@@ -481,6 +481,8 @@ function fullBibleBookName(book: string | null) {
     ex: "Exodus",
     exod: "Exodus",
     exodus: "Exodus",
+    act: "Acts",
+    acts: "Acts",
     matt: "Matthew",
     mt: "Matthew",
     matthew: "Matthew",
@@ -494,6 +496,7 @@ function shortBibleBookName(book: string) {
   const map: Record<string, string> = {
     Genesis: "Gen",
     Exodus: "Exod",
+    Acts: "Act",
     Matthew: "Matt",
     Revelation: "Rev"
   };
