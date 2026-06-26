@@ -1,0 +1,241 @@
+{
+  "source": "tjc_bsg",
+  "guideTitle": "Luke",
+  "guideUrl": "https://bsg.tjc.org/tjc_bsg_guide/luke/",
+  "downloadedAt": "2026-06-26T10:47:50.303Z",
+  "outputDirectory": "data/raw-documents/tjc-bsg-guides/luke",
+  "pageCount": 33,
+  "pages": [
+    {
+      "order": 1,
+      "title": "Suggestions for Bible Study",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/luke/?type=suggest",
+      "fileName": "001-suggestions-for-bible-study.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/001-suggestions-for-bible-study.html"
+    },
+    {
+      "order": 2,
+      "title": "Using This Guide",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/luke/?type=using",
+      "fileName": "002-using-this-guide.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/002-using-this-guide.html"
+    },
+    {
+      "order": 3,
+      "title": "Jesus the Son of Man",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/luke/?type=intro",
+      "fileName": "003-jesus-the-son-of-man.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/003-jesus-the-son-of-man.html"
+    },
+    {
+      "order": 4,
+      "title": "The Angel’s Announcements",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/luke-2/?guide_id=246",
+      "fileName": "004-the-angel-s-announcements.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/004-the-angel-s-announcements.html"
+    },
+    {
+      "order": 5,
+      "title": "The Births of John and Jesus",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/luke-3/?guide_id=246",
+      "fileName": "005-the-births-of-john-and-jesus.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/005-the-births-of-john-and-jesus.html"
+    },
+    {
+      "order": 6,
+      "title": "Presentation at the Temple and Maturing Years",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/luke-4/?guide_id=246",
+      "fileName": "006-presentation-at-the-temple-and-maturing-years.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/006-presentation-at-the-temple-and-maturing-years.html"
+    },
+    {
+      "order": 7,
+      "title": "The Ministry of John",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/luke-5/?guide_id=246",
+      "fileName": "007-the-ministry-of-john.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/007-the-ministry-of-john.html"
+    },
+    {
+      "order": 8,
+      "title": "The Baptism, Genealogy, and Temptations of Jesus",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/luke-6/?guide_id=246",
+      "fileName": "008-the-baptism-genealogy-and-temptations-of-jesus.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/008-the-baptism-genealogy-and-temptations-of-jesus.html"
+    },
+    {
+      "order": 9,
+      "title": "Early Galilean Ministry (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/luke-7/?guide_id=246",
+      "fileName": "009-early-galilean-ministry-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/009-early-galilean-ministry-1.html"
+    },
+    {
+      "order": 10,
+      "title": "Early Galilean Ministry (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/luke-8/?guide_id=246",
+      "fileName": "010-early-galilean-ministry-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/010-early-galilean-ministry-2.html"
+    },
+    {
+      "order": 11,
+      "title": "Early Galilean Ministry (3)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/luke-9/?guide_id=246",
+      "fileName": "011-early-galilean-ministry-3.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/011-early-galilean-ministry-3.html"
+    },
+    {
+      "order": 12,
+      "title": "Middle Galilean Ministry (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/luke-10/?guide_id=246",
+      "fileName": "012-middle-galilean-ministry-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/012-middle-galilean-ministry-1.html"
+    },
+    {
+      "order": 13,
+      "title": "Middle Galilean Ministry (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/luke-11/?guide_id=246",
+      "fileName": "013-middle-galilean-ministry-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/013-middle-galilean-ministry-2.html"
+    },
+    {
+      "order": 14,
+      "title": "Hearing and Doing the Word of God",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/luke-12/?guide_id=246",
+      "fileName": "014-hearing-and-doing-the-word-of-god.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/014-hearing-and-doing-the-word-of-god.html"
+    },
+    {
+      "order": 15,
+      "title": "Manifestation of Christ’s Power",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/luke-13/?guide_id=246",
+      "fileName": "015-manifestation-of-christ-s-power.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/015-manifestation-of-christ-s-power.html"
+    },
+    {
+      "order": 16,
+      "title": "Sending out the Twelve, Later Galilean Ministry",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/luke-14/?guide_id=246",
+      "fileName": "016-sending-out-the-twelve-later-galilean-ministry.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/016-sending-out-the-twelve-later-galilean-ministry.html"
+    },
+    {
+      "order": 17,
+      "title": "Going to Jerusalem",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/luke-15/?guide_id=246",
+      "fileName": "017-going-to-jerusalem.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/017-going-to-jerusalem.html"
+    },
+    {
+      "order": 18,
+      "title": "Teachings on Love, Priority, and Prayer",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/luke-16/?guide_id=246",
+      "fileName": "018-teachings-on-love-priority-and-prayer.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/018-teachings-on-love-priority-and-prayer.html"
+    },
+    {
+      "order": 19,
+      "title": "Oppositions and Admonitions",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/luke-17/?guide_id=246",
+      "fileName": "019-oppositions-and-admonitions.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/019-oppositions-and-admonitions.html"
+    },
+    {
+      "order": 20,
+      "title": "Warning and Encouragements",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/luke-18/?guide_id=246",
+      "fileName": "020-warning-and-encouragements.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/020-warning-and-encouragements.html"
+    },
+    {
+      "order": 21,
+      "title": "Watchfulness and Times of Crisis",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/luke-19/?guide_id=246",
+      "fileName": "021-watchfulness-and-times-of-crisis.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/021-watchfulness-and-times-of-crisis.html"
+    },
+    {
+      "order": 22,
+      "title": "The Way of God’s Kingdom (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/luke-20/?guide_id=246",
+      "fileName": "022-the-way-of-god-s-kingdom-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/022-the-way-of-god-s-kingdom-1.html"
+    },
+    {
+      "order": 23,
+      "title": "The Way of God’s Kingdom (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/luke-21/?guide_id=246",
+      "fileName": "023-the-way-of-god-s-kingdom-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/023-the-way-of-god-s-kingdom-2.html"
+    },
+    {
+      "order": 24,
+      "title": "Parables of Joy",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/luke-22/?guide_id=246",
+      "fileName": "024-parables-of-joy.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/024-parables-of-joy.html"
+    },
+    {
+      "order": 25,
+      "title": "Teachings on Stewardship",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/luke-23/?guide_id=246",
+      "fileName": "025-teachings-on-stewardship.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/025-teachings-on-stewardship.html"
+    },
+    {
+      "order": 26,
+      "title": "Teachings on God’s Kingdom (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/luke-24/?guide_id=246",
+      "fileName": "026-teachings-on-god-s-kingdom-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/026-teachings-on-god-s-kingdom-1.html"
+    },
+    {
+      "order": 27,
+      "title": "Teachings on God’s Kingdom (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/luke-25/?guide_id=246",
+      "fileName": "027-teachings-on-god-s-kingdom-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/027-teachings-on-god-s-kingdom-2.html"
+    },
+    {
+      "order": 28,
+      "title": "Teachings on God’s Kingdom (3)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/luke-26/?guide_id=246",
+      "fileName": "028-teachings-on-god-s-kingdom-3.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/028-teachings-on-god-s-kingdom-3.html"
+    },
+    {
+      "order": 29,
+      "title": "Ministry in Jerusalem",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/luke-27/?guide_id=246",
+      "fileName": "029-ministry-in-jerusalem.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/029-ministry-in-jerusalem.html"
+    },
+    {
+      "order": 30,
+      "title": "Teachings on the End Time",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/luke-28/?guide_id=246",
+      "fileName": "030-teachings-on-the-end-time.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/030-teachings-on-the-end-time.html"
+    },
+    {
+      "order": 31,
+      "title": "Final Hours with the Disciples",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/luke-29/?guide_id=246",
+      "fileName": "031-final-hours-with-the-disciples.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/031-final-hours-with-the-disciples.html"
+    },
+    {
+      "order": 32,
+      "title": "The Hour of Darkness",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/luke-30/?guide_id=246",
+      "fileName": "032-the-hour-of-darkness.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/032-the-hour-of-darkness.html"
+    },
+    {
+      "order": 33,
+      "title": "The Resurrected Christ",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/luke-31/?guide_id=246",
+      "fileName": "033-the-resurrected-christ.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/luke/033-the-resurrected-christ.html"
+    }
+  ]
+}
