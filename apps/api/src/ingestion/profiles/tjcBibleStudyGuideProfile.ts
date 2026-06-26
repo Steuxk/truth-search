@@ -852,6 +852,7 @@ function fullBibleBookName(book: string | null) {
     rom: "Romans",
     mat: "Matthew",
     matt: "Matthew",
+    mak: "Mark",
     mt: "Matthew",
     rev: "Revelation"
   };
@@ -865,6 +866,7 @@ function shortBibleBookName(book: string) {
     Acts: "Act",
     Romans: "Rom",
     Matthew: "Mat",
+    Mark: "Mak",
     Revelation: "Rev"
   };
   return map[book] ?? null;

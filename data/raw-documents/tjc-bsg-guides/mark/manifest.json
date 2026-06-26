@@ -1,0 +1,199 @@
+{
+  "source": "tjc_bsg",
+  "guideTitle": "Mark",
+  "guideUrl": "https://bsg.tjc.org/tjc_bsg_guide/mark/",
+  "downloadedAt": "2026-06-26T08:50:27.590Z",
+  "outputDirectory": "data/raw-documents/tjc-bsg-guides/mark",
+  "pageCount": 27,
+  "pages": [
+    {
+      "order": 1,
+      "title": "Suggestions for Bible Study",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/mark/?type=suggest",
+      "fileName": "001-suggestions-for-bible-study.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/mark/001-suggestions-for-bible-study.html"
+    },
+    {
+      "order": 2,
+      "title": "Using This Guide",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/mark/?type=using",
+      "fileName": "002-using-this-guide.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/mark/002-using-this-guide.html"
+    },
+    {
+      "order": 3,
+      "title": "The Servant and His Ministry",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/mark/?type=intro",
+      "fileName": "003-the-servant-and-his-ministry.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/mark/003-the-servant-and-his-ministry.html"
+    },
+    {
+      "order": 4,
+      "title": "The Beginning of the Gospel",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/mark-2/?guide_id=605",
+      "fileName": "004-the-beginning-of-the-gospel.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/mark/004-the-beginning-of-the-gospel.html"
+    },
+    {
+      "order": 5,
+      "title": "Jesus Begins His Ministry",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/mark-3/?guide_id=605",
+      "fileName": "005-jesus-begins-his-ministry.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/mark/005-jesus-begins-his-ministry.html"
+    },
+    {
+      "order": 6,
+      "title": "Calling the Sick and the Sinners",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/mark-4/?guide_id=605",
+      "fileName": "006-calling-the-sick-and-the-sinners.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/mark/006-calling-the-sick-and-the-sinners.html"
+    },
+    {
+      "order": 7,
+      "title": "The Old and the New",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/mark-5/?guide_id=605",
+      "fileName": "007-the-old-and-the-new.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/mark/007-the-old-and-the-new.html"
+    },
+    {
+      "order": 8,
+      "title": "Jesus’ Authority",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/mark-6/?guide_id=605",
+      "fileName": "008-jesus-authority.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/mark/008-jesus-authority.html"
+    },
+    {
+      "order": 9,
+      "title": "Mystery of the Kingdom of God",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/mark-7/?guide_id=605",
+      "fileName": "009-mystery-of-the-kingdom-of-god.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/mark/009-mystery-of-the-kingdom-of-god.html"
+    },
+    {
+      "order": 10,
+      "title": "They Were Afraid",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/mark-8/?guide_id=605",
+      "fileName": "010-they-were-afraid.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/mark/010-they-were-afraid.html"
+    },
+    {
+      "order": 11,
+      "title": "Healing His Daughters",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/mark-9/?guide_id=605",
+      "fileName": "011-healing-his-daughters.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/mark/011-healing-his-daughters.html"
+    },
+    {
+      "order": 12,
+      "title": "A Servant’s Encounters",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/mark-10/?guide_id=605",
+      "fileName": "012-a-servant-s-encounters.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/mark/012-a-servant-s-encounters.html"
+    },
+    {
+      "order": 13,
+      "title": "Feeding Five Thousand, Walking on Water",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/mark-11/?guide_id=605",
+      "fileName": "013-feeding-five-thousand-walking-on-water.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/mark/013-feeding-five-thousand-walking-on-water.html"
+    },
+    {
+      "order": 14,
+      "title": "Tradition of Men",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/mark-12/?guide_id=605",
+      "fileName": "014-tradition-of-men.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/mark/014-tradition-of-men.html"
+    },
+    {
+      "order": 15,
+      "title": "A Miraculous Sign",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/mark-13/?guide_id=605",
+      "fileName": "015-a-miraculous-sign.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/mark/015-a-miraculous-sign.html"
+    },
+    {
+      "order": 16,
+      "title": "Jesus the Christ",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/mark-14/?guide_id=605",
+      "fileName": "016-jesus-the-christ.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/mark/016-jesus-the-christ.html"
+    },
+    {
+      "order": 17,
+      "title": "Setbacks and Conflicts",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/mark-15/?guide_id=605",
+      "fileName": "017-setbacks-and-conflicts.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/mark/017-setbacks-and-conflicts.html"
+    },
+    {
+      "order": 18,
+      "title": "To Enter the Kingdom of God",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/mark-16/?guide_id=605",
+      "fileName": "018-to-enter-the-kingdom-of-god.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/mark/018-to-enter-the-kingdom-of-god.html"
+    },
+    {
+      "order": 19,
+      "title": "A Serving Attitude",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/mark-17/?guide_id=605",
+      "fileName": "019-a-serving-attitude.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/mark/019-a-serving-attitude.html"
+    },
+    {
+      "order": 20,
+      "title": "For the Lord’s Use",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/mark-18/?guide_id=605",
+      "fileName": "020-for-the-lord-s-use.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/mark/020-for-the-lord-s-use.html"
+    },
+    {
+      "order": 21,
+      "title": "Confronting the Opposition (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/mark-19/?guide_id=605",
+      "fileName": "021-confronting-the-opposition-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/mark/021-confronting-the-opposition-1.html"
+    },
+    {
+      "order": 22,
+      "title": "Confronting the Opposition (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/mark-20/?guide_id=605",
+      "fileName": "022-confronting-the-opposition-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/mark/022-confronting-the-opposition-2.html"
+    },
+    {
+      "order": 23,
+      "title": "The Last Days",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/mark-21/?guide_id=605",
+      "fileName": "023-the-last-days.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/mark/023-the-last-days.html"
+    },
+    {
+      "order": 24,
+      "title": "Preparing for His Death",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/mark-22/?guide_id=605",
+      "fileName": "024-preparing-for-his-death.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/mark/024-preparing-for-his-death.html"
+    },
+    {
+      "order": 25,
+      "title": "Jesus Betrayed and Condemned",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/mark-23/?guide_id=605",
+      "fileName": "025-jesus-betrayed-and-condemned.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/mark/025-jesus-betrayed-and-condemned.html"
+    },
+    {
+      "order": 26,
+      "title": "Jesus Crucified and Buried",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/mark-24/?guide_id=605",
+      "fileName": "026-jesus-crucified-and-buried.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/mark/026-jesus-crucified-and-buried.html"
+    },
+    {
+      "order": 27,
+      "title": "He Is Risen!",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/mark-25/?guide_id=605",
+      "fileName": "027-he-is-risen.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/mark/027-he-is-risen.html"
+    }
+  ]
+}
