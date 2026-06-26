@@ -1,0 +1,297 @@
+{
+  "source": "tjc_bsg",
+  "guideTitle": "Matthew",
+  "guideUrl": "https://bsg.tjc.org/tjc_bsg_guide/matthew/",
+  "downloadedAt": "2026-06-26T08:21:54.252Z",
+  "outputDirectory": "data/raw-documents/tjc-bsg-guides/matthew",
+  "pageCount": 41,
+  "pages": [
+    {
+      "order": 1,
+      "title": "Suggestions for Bible Study",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/matthew/?type=suggest",
+      "fileName": "001-suggestions-for-bible-study.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/001-suggestions-for-bible-study.html"
+    },
+    {
+      "order": 2,
+      "title": "Using This Guide",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/matthew/?type=using",
+      "fileName": "002-using-this-guide.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/002-using-this-guide.html"
+    },
+    {
+      "order": 3,
+      "title": "Introduction to Matthew",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/matthew/?type=intro",
+      "fileName": "003-introduction-to-matthew.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/003-introduction-to-matthew.html"
+    },
+    {
+      "order": 4,
+      "title": "Genealogy and Birth of the Savior",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-2/?guide_id=153",
+      "fileName": "004-genealogy-and-birth-of-the-savior.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/004-genealogy-and-birth-of-the-savior.html"
+    },
+    {
+      "order": 5,
+      "title": "Wise Men’s Visit and Escape to Egypt",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-3/?guide_id=153",
+      "fileName": "005-wise-men-s-visit-and-escape-to-egypt.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/005-wise-men-s-visit-and-escape-to-egypt.html"
+    },
+    {
+      "order": 6,
+      "title": "Preparation for the Ministry",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-4/?guide_id=153",
+      "fileName": "006-preparation-for-the-ministry.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/006-preparation-for-the-ministry.html"
+    },
+    {
+      "order": 7,
+      "title": "Temptation and Beginning of Ministry",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-5/?guide_id=153",
+      "fileName": "007-temptation-and-beginning-of-ministry.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/007-temptation-and-beginning-of-ministry.html"
+    },
+    {
+      "order": 8,
+      "title": "Citizens of the Kingdom",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-6/?guide_id=153",
+      "fileName": "008-citizens-of-the-kingdom.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/008-citizens-of-the-kingdom.html"
+    },
+    {
+      "order": 9,
+      "title": "Laws of the Kingdom",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-7/?guide_id=153",
+      "fileName": "009-laws-of-the-kingdom.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/009-laws-of-the-kingdom.html"
+    },
+    {
+      "order": 10,
+      "title": "True Religion in the Kingdom",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-8/?guide_id=153",
+      "fileName": "010-true-religion-in-the-kingdom.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/010-true-religion-in-the-kingdom.html"
+    },
+    {
+      "order": 11,
+      "title": "Attitudes in the Kingdom",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-9/?guide_id=153",
+      "fileName": "011-attitudes-in-the-kingdom.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/011-attitudes-in-the-kingdom.html"
+    },
+    {
+      "order": 12,
+      "title": "Test of True Citizenship in the Kingdom",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-10/?guide_id=153",
+      "fileName": "012-test-of-true-citizenship-in-the-kingdom.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/012-test-of-true-citizenship-in-the-kingdom.html"
+    },
+    {
+      "order": 13,
+      "title": "Power and Authority of the King (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-11/?guide_id=153",
+      "fileName": "013-power-and-authority-of-the-king-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/013-power-and-authority-of-the-king-1.html"
+    },
+    {
+      "order": 14,
+      "title": "Power and Authority of the King (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-12/?guide_id=153",
+      "fileName": "014-power-and-authority-of-the-king-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/014-power-and-authority-of-the-king-2.html"
+    },
+    {
+      "order": 15,
+      "title": "Power and Authority of the King (3)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-13/?guide_id=153",
+      "fileName": "015-power-and-authority-of-the-king-3.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/015-power-and-authority-of-the-king-3.html"
+    },
+    {
+      "order": 16,
+      "title": "Sending out the Twelve",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-14/?guide_id=153",
+      "fileName": "016-sending-out-the-twelve.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/016-sending-out-the-twelve.html"
+    },
+    {
+      "order": 17,
+      "title": "Rejection of the King (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-15/?guide_id=153",
+      "fileName": "017-rejection-of-the-king-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/017-rejection-of-the-king-1.html"
+    },
+    {
+      "order": 18,
+      "title": "Rejection of the King (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-16/?guide_id=153",
+      "fileName": "018-rejection-of-the-king-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/018-rejection-of-the-king-2.html"
+    },
+    {
+      "order": 19,
+      "title": "Rejection of the King (3)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-17/?guide_id=153",
+      "fileName": "019-rejection-of-the-king-3.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/019-rejection-of-the-king-3.html"
+    },
+    {
+      "order": 20,
+      "title": "Parables of the Kingdom (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-18/?guide_id=153",
+      "fileName": "020-parables-of-the-kingdom-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/020-parables-of-the-kingdom-1.html"
+    },
+    {
+      "order": 21,
+      "title": "Parables of the Kingdom (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-19/?guide_id=153",
+      "fileName": "021-parables-of-the-kingdom-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/021-parables-of-the-kingdom-2.html"
+    },
+    {
+      "order": 22,
+      "title": "Jesus Despised and John Beheaded",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-20/?guide_id=153",
+      "fileName": "022-jesus-despised-and-john-beheaded.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/022-jesus-despised-and-john-beheaded.html"
+    },
+    {
+      "order": 23,
+      "title": "Feeding the Multitudes and Walking on Water",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-21/?guide_id=153",
+      "fileName": "023-feeding-the-multitudes-and-walking-on-water.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/023-feeding-the-multitudes-and-walking-on-water.html"
+    },
+    {
+      "order": 24,
+      "title": "True Cleanliness",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-22/?guide_id=153",
+      "fileName": "024-true-cleanliness.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/024-true-cleanliness.html"
+    },
+    {
+      "order": 25,
+      "title": "Healing and Feeding",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-23/?guide_id=153",
+      "fileName": "025-healing-and-feeding.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/025-healing-and-feeding.html"
+    },
+    {
+      "order": 26,
+      "title": "Confessing Jesus as the Christ",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-24/?guide_id=153",
+      "fileName": "026-confessing-jesus-as-the-christ.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/026-confessing-jesus-as-the-christ.html"
+    },
+    {
+      "order": 27,
+      "title": "The Transfiguration",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-25/?guide_id=153",
+      "fileName": "027-the-transfiguration.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/027-the-transfiguration.html"
+    },
+    {
+      "order": 28,
+      "title": "Caring for and Forgiving Our Brothers",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-26/?guide_id=153",
+      "fileName": "028-caring-for-and-forgiving-our-brothers.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/028-caring-for-and-forgiving-our-brothers.html"
+    },
+    {
+      "order": 29,
+      "title": "Ministry in Judea (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-27/?guide_id=153",
+      "fileName": "029-ministry-in-judea-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/029-ministry-in-judea-1.html"
+    },
+    {
+      "order": 30,
+      "title": "Ministry in Judea (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-28/?guide_id=153",
+      "fileName": "030-ministry-in-judea-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/030-ministry-in-judea-2.html"
+    },
+    {
+      "order": 31,
+      "title": "Entry into Jerusalem",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-29/?guide_id=153",
+      "fileName": "031-entry-into-jerusalem.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/031-entry-into-jerusalem.html"
+    },
+    {
+      "order": 32,
+      "title": "Confrontation in the Temple (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-30/?guide_id=153",
+      "fileName": "032-confrontation-in-the-temple-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/032-confrontation-in-the-temple-1.html"
+    },
+    {
+      "order": 33,
+      "title": "Confrontation in the Temple (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-31/?guide_id=153",
+      "fileName": "033-confrontation-in-the-temple-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/033-confrontation-in-the-temple-2.html"
+    },
+    {
+      "order": 34,
+      "title": "Woes on the Scribes and Pharisees",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-32/?guide_id=153",
+      "fileName": "034-woes-on-the-scribes-and-pharisees.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/034-woes-on-the-scribes-and-pharisees.html"
+    },
+    {
+      "order": 35,
+      "title": "The King’s Return (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-33/?guide_id=153",
+      "fileName": "035-the-king-s-return-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/035-the-king-s-return-1.html"
+    },
+    {
+      "order": 36,
+      "title": "The King’s Return (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-34/?guide_id=153",
+      "fileName": "036-the-king-s-return-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/036-the-king-s-return-2.html"
+    },
+    {
+      "order": 37,
+      "title": "The King Betrayed and Tried (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-35/?guide_id=153",
+      "fileName": "037-the-king-betrayed-and-tried-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/037-the-king-betrayed-and-tried-1.html"
+    },
+    {
+      "order": 38,
+      "title": "The King Betrayed and Tried (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-36/?guide_id=153",
+      "fileName": "038-the-king-betrayed-and-tried-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/038-the-king-betrayed-and-tried-2.html"
+    },
+    {
+      "order": 39,
+      "title": "The King’s Death and Burial",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-37/?guide_id=153",
+      "fileName": "039-the-king-s-death-and-burial.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/039-the-king-s-death-and-burial.html"
+    },
+    {
+      "order": 40,
+      "title": "The King’s Resurrection and Great Commission",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/matthew-38/?guide_id=153",
+      "fileName": "040-the-king-s-resurrection-and-great-commission.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/040-the-king-s-resurrection-and-great-commission.html"
+    },
+    {
+      "order": 41,
+      "title": "References",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/matthew/?type=ref",
+      "fileName": "041-references.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/matthew/041-references.html"
+    }
+  ]
+}

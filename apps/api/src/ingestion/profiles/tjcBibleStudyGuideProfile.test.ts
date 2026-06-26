@@ -119,6 +119,7 @@ describe("parseTjcBibleStudyGuideProfile", () => {
     assert.equal(normalizeBiblePassageReference("Act 8:26-40", "Acts"), "Acts 8:26–40");
     assert.equal(normalizeBiblePassageReference("Acts 1:1-11", "Acts"), "Acts 1:1–11");
     assert.equal(normalizeBiblePassageReference("Rom 1:18-2:11", "Romans"), "Romans 1:18–2:11");
+    assert.equal(normalizeBiblePassageReference("Mat 1:1-25", "Matthew"), "Matthew 1:1–25");
     assert.equal(normalizeBiblePassageReference("Revelation 1:1-20", "Rev"), "Revelation 1:1–20");
     assert.equal(generateSourceLabel("Matthew 2"), "Bible study guide, Matthew 2");
     assert.equal(generateSourceLabel(null), "Bible study guide");
