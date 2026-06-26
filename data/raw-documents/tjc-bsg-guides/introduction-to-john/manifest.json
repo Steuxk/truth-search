@@ -1,0 +1,255 @@
+{
+  "source": "tjc_bsg",
+  "guideTitle": "John",
+  "guideUrl": "https://bsg.tjc.org/tjc_bsg_guide/introduction-to-john/",
+  "downloadedAt": "2026-06-26T13:30:41.472Z",
+  "outputDirectory": "data/raw-documents/tjc-bsg-guides/introduction-to-john",
+  "pageCount": 35,
+  "pages": [
+    {
+      "order": 1,
+      "title": "Suggestions for Bible Study",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/introduction-to-john/?type=suggest",
+      "fileName": "001-suggestions-for-bible-study.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/001-suggestions-for-bible-study.html"
+    },
+    {
+      "order": 2,
+      "title": "Using This Guide",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/introduction-to-john/?type=using",
+      "fileName": "002-using-this-guide.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/002-using-this-guide.html"
+    },
+    {
+      "order": 3,
+      "title": "Jesus, the Son of God",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/introduction-to-john/?type=intro",
+      "fileName": "003-jesus-the-son-of-god.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/003-jesus-the-son-of-god.html"
+    },
+    {
+      "order": 4,
+      "title": "The Word Became Flesh",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/the-word-became-flesh/?guide_id=49",
+      "fileName": "004-the-word-became-flesh.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/004-the-word-became-flesh.html"
+    },
+    {
+      "order": 5,
+      "title": "The Lamb of God",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/the-lamb-of-god/?guide_id=49",
+      "fileName": "005-the-lamb-of-god.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/005-the-lamb-of-god.html"
+    },
+    {
+      "order": 6,
+      "title": "Son of God, King of Israel",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/son-of-god-king-of-israel/?guide_id=49",
+      "fileName": "006-son-of-god-king-of-israel.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/006-son-of-god-king-of-israel.html"
+    },
+    {
+      "order": 7,
+      "title": "Turning Water to Wine",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/john-5/?guide_id=49",
+      "fileName": "007-turning-water-to-wine.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/007-turning-water-to-wine.html"
+    },
+    {
+      "order": 8,
+      "title": "Cleansing the Temple",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/john-6/?guide_id=49",
+      "fileName": "008-cleansing-the-temple.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/008-cleansing-the-temple.html"
+    },
+    {
+      "order": 9,
+      "title": "The Birth from Above",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/john-7/?guide_id=49",
+      "fileName": "009-the-birth-from-above.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/009-the-birth-from-above.html"
+    },
+    {
+      "order": 10,
+      "title": "Final Testimony of the Baptist",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/john-8/?guide_id=49",
+      "fileName": "010-final-testimony-of-the-baptist.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/010-final-testimony-of-the-baptist.html"
+    },
+    {
+      "order": 11,
+      "title": "Revelation to the Samaritans (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/john-9/?guide_id=49",
+      "fileName": "011-revelation-to-the-samaritans-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/011-revelation-to-the-samaritans-1.html"
+    },
+    {
+      "order": 12,
+      "title": "Revelation to the Samaritans (2); The Second Sign",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/john-10/?guide_id=49",
+      "fileName": "012-revelation-to-the-samaritans-2-the-second-sign.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/012-revelation-to-the-samaritans-2-the-second-sign.html"
+    },
+    {
+      "order": 13,
+      "title": "Jesus’ Life-Giving Works",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/john-11/?guide_id=49",
+      "fileName": "013-jesus-life-giving-works.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/013-jesus-life-giving-works.html"
+    },
+    {
+      "order": 14,
+      "title": "Jesus the Bread of Life (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/john-12/?guide_id=49",
+      "fileName": "014-jesus-the-bread-of-life-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/014-jesus-the-bread-of-life-1.html"
+    },
+    {
+      "order": 15,
+      "title": "Jesus the Bread of Life (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/john-13/?guide_id=49",
+      "fileName": "015-jesus-the-bread-of-life-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/015-jesus-the-bread-of-life-2.html"
+    },
+    {
+      "order": 16,
+      "title": "Jesus at the Feast of Tabernacles (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/john-14/?guide_id=49",
+      "fileName": "016-jesus-at-the-feast-of-tabernacles-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/016-jesus-at-the-feast-of-tabernacles-1.html"
+    },
+    {
+      "order": 17,
+      "title": "Jesus at the Feast of Tabernacles (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/john-15/?guide_id=49",
+      "fileName": "017-jesus-at-the-feast-of-tabernacles-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/017-jesus-at-the-feast-of-tabernacles-2.html"
+    },
+    {
+      "order": 18,
+      "title": "The Light of the World (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/john-16/?guide_id=49",
+      "fileName": "018-the-light-of-the-world-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/018-the-light-of-the-world-1.html"
+    },
+    {
+      "order": 19,
+      "title": "The Light of the World (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/john-17/?guide_id=49",
+      "fileName": "019-the-light-of-the-world-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/019-the-light-of-the-world-2.html"
+    },
+    {
+      "order": 20,
+      "title": "The Light of the World (3)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/john-18/?guide_id=49",
+      "fileName": "020-the-light-of-the-world-3.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/020-the-light-of-the-world-3.html"
+    },
+    {
+      "order": 21,
+      "title": "The Good Shepherd",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/john-19/?guide_id=49",
+      "fileName": "021-the-good-shepherd.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/021-the-good-shepherd.html"
+    },
+    {
+      "order": 22,
+      "title": "The Resurrection and the Life",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/john-20/?guide_id=49",
+      "fileName": "022-the-resurrection-and-the-life.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/022-the-resurrection-and-the-life.html"
+    },
+    {
+      "order": 23,
+      "title": "From Bethany to Jerusalem",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/john-21-2/?guide_id=49",
+      "fileName": "023-from-bethany-to-jerusalem.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/023-from-bethany-to-jerusalem.html"
+    },
+    {
+      "order": 24,
+      "title": "The Hour of Glory",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/john-21/?guide_id=49",
+      "fileName": "024-the-hour-of-glory.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/024-the-hour-of-glory.html"
+    },
+    {
+      "order": 25,
+      "title": "Washing the Disciples’ Feet (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/john-23/?guide_id=49",
+      "fileName": "025-washing-the-disciples-feet-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/025-washing-the-disciples-feet-1.html"
+    },
+    {
+      "order": 26,
+      "title": "Washing the Disciples’ Feet (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/john-24/?guide_id=49",
+      "fileName": "026-washing-the-disciples-feet-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/026-washing-the-disciples-feet-2.html"
+    },
+    {
+      "order": 27,
+      "title": "Farewell Discourses (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/john-25/?guide_id=49",
+      "fileName": "027-farewell-discourses-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/027-farewell-discourses-1.html"
+    },
+    {
+      "order": 28,
+      "title": "Farewell Discourses (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/john-26/?guide_id=49",
+      "fileName": "028-farewell-discourses-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/028-farewell-discourses-2.html"
+    },
+    {
+      "order": 29,
+      "title": "Farewell Discourses (3)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/john-27/?guide_id=49",
+      "fileName": "029-farewell-discourses-3.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/029-farewell-discourses-3.html"
+    },
+    {
+      "order": 30,
+      "title": "The Prayer of the Savior",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/john-28/?guide_id=49",
+      "fileName": "030-the-prayer-of-the-savior.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/030-the-prayer-of-the-savior.html"
+    },
+    {
+      "order": 31,
+      "title": "The King on Trial (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/john-29/?guide_id=49",
+      "fileName": "031-the-king-on-trial-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/031-the-king-on-trial-1.html"
+    },
+    {
+      "order": 32,
+      "title": "The King on Trial (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/john-30/?guide_id=49",
+      "fileName": "032-the-king-on-trial-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/032-the-king-on-trial-2.html"
+    },
+    {
+      "order": 33,
+      "title": "Jesus’ Death and Burial",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/john-31/?guide_id=49",
+      "fileName": "033-jesus-death-and-burial.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/033-jesus-death-and-burial.html"
+    },
+    {
+      "order": 34,
+      "title": "The Lord’s Appearance to Mary",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/john-32/?guide_id=49",
+      "fileName": "034-the-lord-s-appearance-to-mary.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/034-the-lord-s-appearance-to-mary.html"
+    },
+    {
+      "order": 35,
+      "title": "Jesus’ Third Appearance to the Disciples",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/john-33/?guide_id=49",
+      "fileName": "035-jesus-third-appearance-to-the-disciples.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/introduction-to-john/035-jesus-third-appearance-to-the-disciples.html"
+    }
+  ]
+}

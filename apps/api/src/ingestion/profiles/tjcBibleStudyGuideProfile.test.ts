@@ -121,6 +121,7 @@ describe("parseTjcBibleStudyGuideProfile", () => {
     assert.equal(normalizeBiblePassageReference("Rom 1:18-2:11", "Romans"), "Romans 1:18–2:11");
     assert.equal(normalizeBiblePassageReference("Mat 1:1-25", "Matthew"), "Matthew 1:1–25");
     assert.equal(normalizeBiblePassageReference("Mak 1:1-13", "Mark"), "Mark 1:1–13");
+    assert.equal(normalizeBiblePassageReference("Jhn 1:1-18", "John"), "John 1:1–18");
     assert.equal(normalizeBiblePassageReference("Luk 1:1-56", "Luke"), "Luke 1:1–56");
     assert.equal(normalizeBiblePassageReference("Revelation 1:1-20", "Rev"), "Revelation 1:1–20");
     assert.equal(generateSourceLabel("Matthew 2"), "Bible study guide, Matthew 2");
