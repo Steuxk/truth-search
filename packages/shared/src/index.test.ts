@@ -90,8 +90,12 @@ describe("shared API contracts", () => {
     assert.equal(contracts.detectBibleBookIntroductionQuery("romans"), "Romans");
     assert.equal(contracts.detectBibleBookIntroductionQuery(" ROMANS "), "Romans");
     assert.equal(contracts.detectBibleBookIntroductionQuery("1 Corinthians"), "1 Corinthians");
+    assert.equal(contracts.detectBibleBookIntroductionQuery("1 cor"), "1 Corinthians");
+    assert.equal(contracts.detectBibleBookIntroductionQuery("1 cor."), "1 Corinthians");
     assert.equal(contracts.detectBibleBookIntroductionQuery("1Corinthians"), "1 Corinthians");
     assert.equal(contracts.detectBibleBookIntroductionQuery("First Corinthians"), "1 Corinthians");
+    assert.equal(contracts.detectBibleBookIntroductionQuery("2 cor"), "2 Corinthians");
+    assert.equal(contracts.detectBibleBookIntroductionQuery("2 cor."), "2 Corinthians");
     assert.equal(contracts.detectBibleBookIntroductionQuery("Song of Songs"), "Song of Solomon");
     assert.equal(contracts.detectBibleBookIntroductionQuery("Romans 8"), null);
     assert.equal(contracts.detectBibleBookIntroductionQuery("faith in Romans"), null);
@@ -140,8 +144,12 @@ describe("shared API contracts", () => {
     });
     assert.equal(contracts.parseBibleReferenceQuery("Rom 1")?.bibleBook, "Romans");
     assert.equal(contracts.parseBibleReferenceQuery("1 Corinthians 13")?.bibleBook, "1 Corinthians");
+    assert.equal(contracts.parseBibleReferenceQuery("1 cor 13")?.bibleBook, "1 Corinthians");
+    assert.equal(contracts.parseBibleReferenceQuery("1 cor. 13")?.bibleBook, "1 Corinthians");
     assert.equal(contracts.parseBibleReferenceQuery("1Corinthians 13")?.bibleBook, "1 Corinthians");
     assert.equal(contracts.parseBibleReferenceQuery("First Corinthians 13")?.bibleBook, "1 Corinthians");
+    assert.equal(contracts.parseBibleReferenceQuery("2 cor 1")?.bibleBook, "2 Corinthians");
+    assert.equal(contracts.parseBibleReferenceQuery("2 cor. 1")?.bibleBook, "2 Corinthians");
     assert.equal(contracts.parseBibleReferenceQuery("top 5 lessons from Romans"), null);
     assert.equal(contracts.parseBibleReferenceQuery("Romans has 16 chapters"), null);
     assert.equal(contracts.parseBibleReferenceQuery("compare Romans and Galatians"), null);
