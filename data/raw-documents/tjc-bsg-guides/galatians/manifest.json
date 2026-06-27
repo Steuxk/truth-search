@@ -1,0 +1,80 @@
+{
+  "source": "tjc_bsg",
+  "guideTitle": "Galatians",
+  "guideUrl": "https://bsg.tjc.org/tjc_bsg_guide/galatians/",
+  "downloadedAt": "2026-06-27T20:16:23.754Z",
+  "outputDirectory": "data/raw-documents/tjc-bsg-guides/galatians",
+  "pageCount": 10,
+  "pages": [
+    {
+      "order": 1,
+      "title": "Suggestions for Bible Study",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/galatians/?type=suggest",
+      "fileName": "001-suggestions-for-bible-study.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/galatians/001-suggestions-for-bible-study.html"
+    },
+    {
+      "order": 2,
+      "title": "Using This Guide",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/galatians/?type=using",
+      "fileName": "002-using-this-guide.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/galatians/002-using-this-guide.html"
+    },
+    {
+      "order": 3,
+      "title": "Liberty in Christ",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/galatians/?type=intro",
+      "fileName": "003-liberty-in-christ.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/galatians/003-liberty-in-christ.html"
+    },
+    {
+      "order": 4,
+      "title": "Denunciation of the False Gospel",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/galatians-2/?guide_id=606",
+      "fileName": "004-denunciation-of-the-false-gospel.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/galatians/004-denunciation-of-the-false-gospel.html"
+    },
+    {
+      "order": 5,
+      "title": "The Gospel Committed to Paul",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/galatians-3/?guide_id=606",
+      "fileName": "005-the-gospel-committed-to-paul.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/galatians/005-the-gospel-committed-to-paul.html"
+    },
+    {
+      "order": 6,
+      "title": "Confrontation at Antioch",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/galatians-4/?guide_id=606",
+      "fileName": "006-confrontation-at-antioch.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/galatians/006-confrontation-at-antioch.html"
+    },
+    {
+      "order": 7,
+      "title": "Faith versus the Works of the Law",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/galatians-5/?guide_id=606",
+      "fileName": "007-faith-versus-the-works-of-the-law.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/galatians/007-faith-versus-the-works-of-the-law.html"
+    },
+    {
+      "order": 8,
+      "title": "Sons and Heirs of God Through Christ",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/galatians-6/?guide_id=606",
+      "fileName": "008-sons-and-heirs-of-god-through-christ.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/galatians/008-sons-and-heirs-of-god-through-christ.html"
+    },
+    {
+      "order": 9,
+      "title": "Walking in the Spirit",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/galatians-7/?guide_id=606",
+      "fileName": "009-walking-in-the-spirit.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/galatians/009-walking-in-the-spirit.html"
+    },
+    {
+      "order": 10,
+      "title": "New Creation in Christ",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/galatians-8/?guide_id=606",
+      "fileName": "010-new-creation-in-christ.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/galatians/010-new-creation-in-christ.html"
+    }
+  ]
+}

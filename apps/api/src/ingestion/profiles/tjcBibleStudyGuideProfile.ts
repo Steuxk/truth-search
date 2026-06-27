@@ -175,20 +175,22 @@ export function normalizeBiblePassageReference(reference: string, bibleBook: str
 
   const book = fullBibleBookName(bibleBook ?? "");
   const withoutDuplicateBook = book
-    ? normalizedReference.replace(new RegExp(`^${escapeRegExp(book)}\\s+${escapeRegExp(book)}\\s+`, "i"), `${book} `)
+    ? normalizedReference.replace(new RegExp(`^${escapeRegExp(book)}\\s+${escapeRegExp(book)}\\s*`, "i"), `${book} `)
     : normalizedReference;
 
   if (!book) {
     return withoutDuplicateBook;
   }
 
-  if (new RegExp(`^${escapeRegExp(book)}\\b`, "i").test(withoutDuplicateBook)) {
-    return withoutDuplicateBook.replace(new RegExp(`^${escapeRegExp(book)}\\b`, "i"), book);
+  const fullBookPattern = new RegExp(`^${escapeRegExp(book)}(?:\\b|(?=\\d))\\s*`, "i");
+  if (fullBookPattern.test(withoutDuplicateBook)) {
+    return withoutDuplicateBook.replace(fullBookPattern, `${book} `).trim();
   }
 
   const shortBook = shortBibleBookName(book);
-  if (shortBook && new RegExp(`^${escapeRegExp(shortBook)}\\b`, "i").test(withoutDuplicateBook)) {
-    return withoutDuplicateBook.replace(new RegExp(`^${escapeRegExp(shortBook)}\\b`, "i"), book);
+  const shortBookPattern = shortBook ? new RegExp(`^${escapeRegExp(shortBook)}(?:\\b|(?=\\d))\\s*`, "i") : null;
+  if (shortBookPattern?.test(withoutDuplicateBook)) {
+    return withoutDuplicateBook.replace(shortBookPattern, `${book} `).trim();
   }
 
   return `${book} ${withoutDuplicateBook}`;
@@ -847,6 +849,7 @@ function fullBibleBookName(book: string | null) {
   const abbreviationMap: Record<string, string> = {
     "1co": "1 Corinthians",
     "2co": "2 Corinthians",
+    gal: "Galatians",
     gen: "Genesis",
     ex: "Exodus",
     exod: "Exodus",
@@ -867,6 +870,7 @@ function shortBibleBookName(book: string) {
   const map: Record<string, string> = {
     "1 Corinthians": "1Co",
     "2 Corinthians": "2Co",
+    Galatians: "Gal",
     Genesis: "Gen",
     Exodus: "Exod",
     Acts: "Act",
