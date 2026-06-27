@@ -103,6 +103,105 @@ describe("shared API contracts", () => {
     assert.equal(contracts.detectBibleBookIntroductionQuery("compare Romans and Galatians"), null);
   });
 
+  it("normalizes common Bible-book abbreviations", () => {
+    const cases = [
+      ["Gen.", "Genesis"],
+      ["Gn.", "Genesis"],
+      ["Exod.", "Exodus"],
+      ["Ex.", "Exodus"],
+      ["Lev.", "Leviticus"],
+      ["Lv.", "Leviticus"],
+      ["Num.", "Numbers"],
+      ["Nm.", "Numbers"],
+      ["Deut.", "Deuteronomy"],
+      ["Dt.", "Deuteronomy"],
+      ["Josh.", "Joshua"],
+      ["Jos.", "Joshua"],
+      ["Jgs.", "Joshua"],
+      ["Judg.", "Judges"],
+      ["Jdg.", "Judges"],
+      ["Ru.", "Ruth"],
+      ["1 Sam.", "1 Samuel"],
+      ["2 Sam.", "2 Samuel"],
+      ["1 Kgs.", "1 Kings"],
+      ["2 Kings", "2 Kings"],
+      ["1 Chr.", "1 Chronicles"],
+      ["2 Chron.", "2 Chronicles"],
+      ["Ezr.", "Ezra"],
+      ["Neh.", "Nehemiah"],
+      ["Esth.", "Esther"],
+      ["Jb.", "Job"],
+      ["Ps.", "Psalms"],
+      ["Pss.", "Psalms"],
+      ["Prv.", "Proverbs"],
+      ["Eccles.", "Ecclesiastes"],
+      ["Song", "Song of Solomon"],
+      ["Isa.", "Isaiah"],
+      ["Jer.", "Jeremiah"],
+      ["Lam.", "Lamentations"],
+      ["Ezk.", "Ezekiel"],
+      ["Ez", "Ezekiel"],
+      ["Dn.", "Daniel"],
+      ["Hos.", "Hosea"],
+      ["Jl.", "Joel"],
+      ["Am.", "Amos"],
+      ["Ob.", "Obadiah"],
+      ["Jon.", "Jonah"],
+      ["Mi.", "Micah"],
+      ["Na.", "Nahum"],
+      ["Hb.", "Habakkuk"],
+      ["Zep.", "Zephaniah"],
+      ["Hg.", "Haggai"],
+      ["Zec.", "Zechariah"],
+      ["Ml.", "Malachi"],
+      ["Matt.", "Matthew"],
+      ["Mk.", "Mark"],
+      ["Lk.", "Luke"],
+      ["Jn.", "John"],
+      ["Ac.", "Acts"],
+      ["Ro.", "Romans"],
+      ["1 Cor.", "1 Corinthians"],
+      ["2 Cor.", "2 Corinthians"],
+      ["Ga.", "Galatians"],
+      ["Eph.", "Ephesians"],
+      ["Php.", "Philippians"],
+      ["Col.", "Colossians"],
+      ["1 Thess.", "1 Thessalonians"],
+      ["2 Thess.", "2 Thessalonians"],
+      ["1 Tim.", "1 Timothy"],
+      ["2 Tim.", "2 Timothy"],
+      ["Tit.", "Titus"],
+      ["Phm.", "Philemon"],
+      ["Heb.", "Hebrews"],
+      ["Jas.", "James"],
+      ["1 Pet.", "1 Peter"],
+      ["2 Pet.", "2 Peter"],
+      ["1 Jn.", "1 John"],
+      ["2 John", "2 John"],
+      ["3 Jn.", "3 John"],
+      ["Rev.", "Revelation"],
+      ["Apocalypse", "Revelation"]
+    ] as const;
+
+    for (const [alias, book] of cases) {
+      assert.equal(contracts.normalizeBibleBookName(alias), book, alias);
+    }
+  });
+
+  it("expands Bible-book abbreviations for full-text search matching", () => {
+    assert.equal(contracts.expandBibleBookAliasesForSearchText("Gen. covenant"), "Genesis covenant");
+    assert.equal(contracts.expandBibleBookAliasesForSearchText("1 Sam 3"), "1 Samuel 3");
+    assert.equal(contracts.expandBibleBookAliasesForSearchText("2Cor comfort"), "2 Corinthians comfort");
+    assert.equal(contracts.expandBibleBookAliasesForSearchText("Ga false gospel"), "Galatians false gospel");
+    assert.equal(contracts.expandBibleBookAliasesForSearchText("Rev. trumpets"), "Revelation trumpets");
+    assert.equal(contracts.expandBibleBookAliasesForSearchText("Is. prophecy"), "Isaiah prophecy");
+    assert.equal(contracts.expandBibleBookAliasesForSearchText("Is 53"), "Isaiah 53");
+    assert.equal(contracts.expandBibleBookAliasesForSearchText("truth is precious"), "truth is precious");
+    assert.equal(contracts.expandBibleBookAliasesForSearchText("Am. judgment"), "Amos judgment");
+    assert.equal(contracts.expandBibleBookAliasesForSearchText("I am searching"), "I am searching");
+    assert.equal(contracts.expandBibleBookAliasesForSearchText("Romans 8"), "Romans 8");
+  });
+
   it("truncates by whole words", () => {
     assert.equal(contracts.truncateWords("one two three", 3), "one two three");
     assert.equal(contracts.truncateWords("one two three four", 3), "one two three...");

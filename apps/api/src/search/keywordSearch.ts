@@ -2,6 +2,7 @@ import { sql } from "drizzle-orm";
 import {
   bibleReferenceRangesOverlap,
   detectBibleBookIntroductionQuery,
+  expandBibleBookAliasesForSearchText,
   parseBibleReferenceQuery,
   type BibleBookIntroduction,
   type BibleStudyGuideTopic,
@@ -75,7 +76,7 @@ type GuideTopicRow = {
 export async function searchHybridDocuments(query: SearchQuery): Promise<SearchResponse> {
   const { db } = getDatabase();
   const parsedReference = parseBibleReferenceQuery(query.q);
-  const rankingQuery = expandBibleBookAliasesForSearch(query.q);
+  const rankingQuery = expandBibleBookAliasesForSearchText(query.q);
   const embeddingService = createEmbeddingService();
   const queryEmbedding = await embeddingService.embedText(rankingQuery);
   const queryTerms = getSimpleQueryTerms(rankingQuery);
@@ -241,18 +242,6 @@ export async function searchHybridDocuments(query: SearchQuery): Promise<SearchR
 
 export const searchKeywordDocuments = searchHybridDocuments;
 
-function expandBibleBookAliasesForSearch(query: string) {
-  const expansions = [
-    { pattern: /\b1\s*cor\.?\b/i, fullBook: "1 Corinthians" },
-    { pattern: /\b2\s*cor\.?\b/i, fullBook: "2 Corinthians" }
-  ];
-  const expandedTerms = expansions
-    .filter(({ pattern, fullBook }) => pattern.test(query) && !new RegExp(`\\b${escapeRegExp(fullBook)}\\b`, "i").test(query))
-    .map(({ fullBook }) => fullBook);
-
-  return expandedTerms.length > 0 ? `${query} ${expandedTerms.join(" ")}` : query;
-}
-
 function getSimpleQueryTerms(query: string) {
   return new Set(
     query
@@ -261,10 +250,6 @@ function getSimpleQueryTerms(query: string) {
       .map((term) => term.trim())
       .filter((term) => term.length > 1)
   );
-}
-
-function escapeRegExp(value: string) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
 function getMatchedKeywords(keywords: string[], queryTerms: Set<string>) {

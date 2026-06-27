@@ -69,88 +69,258 @@ const BIBLE_BOOKS = [
   "Revelation"
 ] as const;
 
-const BIBLE_BOOK_ALIASES: Record<string, string> = {
-  gen: "Genesis",
-  ex: "Exodus",
-  exod: "Exodus",
-  josh: "Joshua",
-  judg: "Judges",
-  "1 samuel": "1 Samuel",
-  "first samuel": "1 Samuel",
-  "i samuel": "1 Samuel",
-  "2 samuel": "2 Samuel",
-  "second samuel": "2 Samuel",
-  "ii samuel": "2 Samuel",
-  "1 kings": "1 Kings",
-  "first kings": "1 Kings",
-  "i kings": "1 Kings",
-  "2 kings": "2 Kings",
-  "second kings": "2 Kings",
-  "ii kings": "2 Kings",
-  "1 chronicles": "1 Chronicles",
-  "first chronicles": "1 Chronicles",
-  "i chronicles": "1 Chronicles",
-  "2 chronicles": "2 Chronicles",
-  "second chronicles": "2 Chronicles",
-  "ii chronicles": "2 Chronicles",
-  psalm: "Psalms",
-  ps: "Psalms",
-  prov: "Proverbs",
-  eccl: "Ecclesiastes",
-  "song of songs": "Song of Solomon",
-  canticles: "Song of Solomon",
-  isa: "Isaiah",
-  jer: "Jeremiah",
-  lam: "Lamentations",
-  ezek: "Ezekiel",
-  dan: "Daniel",
-  obad: "Obadiah",
-  zeph: "Zephaniah",
-  zech: "Zechariah",
-  mal: "Malachi",
-  matt: "Matthew",
-  mt: "Matthew",
-  rom: "Romans",
-  "1 cor": "1 Corinthians",
-  "1 cor.": "1 Corinthians",
-  "1 corinthians": "1 Corinthians",
-  "first corinthians": "1 Corinthians",
-  "i corinthians": "1 Corinthians",
-  "2 cor": "2 Corinthians",
-  "2 cor.": "2 Corinthians",
-  "2 corinthians": "2 Corinthians",
-  "second corinthians": "2 Corinthians",
-  "ii corinthians": "2 Corinthians",
-  "1 thessalonians": "1 Thessalonians",
-  "first thessalonians": "1 Thessalonians",
-  "i thessalonians": "1 Thessalonians",
-  "2 thessalonians": "2 Thessalonians",
-  "second thessalonians": "2 Thessalonians",
-  "ii thessalonians": "2 Thessalonians",
-  "1 timothy": "1 Timothy",
-  "first timothy": "1 Timothy",
-  "i timothy": "1 Timothy",
-  "2 timothy": "2 Timothy",
-  "second timothy": "2 Timothy",
-  "ii timothy": "2 Timothy",
-  "1 peter": "1 Peter",
-  "first peter": "1 Peter",
-  "i peter": "1 Peter",
-  "2 peter": "2 Peter",
-  "second peter": "2 Peter",
-  "ii peter": "2 Peter",
-  "1 john": "1 John",
-  "first john": "1 John",
-  "i john": "1 John",
-  "2 john": "2 John",
-  "second john": "2 John",
-  "ii john": "2 John",
-  "3 john": "3 John",
-  "third john": "3 John",
-  "iii john": "3 John",
-  rev: "Revelation",
-  apocalypse: "Revelation"
-};
+const BIBLE_BOOK_ALIAS_ENTRIES: Array<[string, string]> = [
+  ["gen", "Genesis"],
+  ["gen.", "Genesis"],
+  ["gn", "Genesis"],
+  ["gn.", "Genesis"],
+  ["ex", "Exodus"],
+  ["ex.", "Exodus"],
+  ["exod", "Exodus"],
+  ["exod.", "Exodus"],
+  ["lev", "Leviticus"],
+  ["lev.", "Leviticus"],
+  ["lv", "Leviticus"],
+  ["lv.", "Leviticus"],
+  ["num", "Numbers"],
+  ["num.", "Numbers"],
+  ["nm", "Numbers"],
+  ["nm.", "Numbers"],
+  ["deut", "Deuteronomy"],
+  ["deut.", "Deuteronomy"],
+  ["dt", "Deuteronomy"],
+  ["dt.", "Deuteronomy"],
+  ["josh", "Joshua"],
+  ["josh.", "Joshua"],
+  ["jos", "Joshua"],
+  ["jos.", "Joshua"],
+  ["jgs", "Joshua"],
+  ["jgs.", "Joshua"],
+  ["judg", "Judges"],
+  ["judg.", "Judges"],
+  ["jdg", "Judges"],
+  ["jdg.", "Judges"],
+  ["ru", "Ruth"],
+  ["ru.", "Ruth"],
+  ["1 sam", "1 Samuel"],
+  ["1 sam.", "1 Samuel"],
+  ["1 samuel", "1 Samuel"],
+  ["first samuel", "1 Samuel"],
+  ["i samuel", "1 Samuel"],
+  ["2 sam", "2 Samuel"],
+  ["2 sam.", "2 Samuel"],
+  ["2 samuel", "2 Samuel"],
+  ["second samuel", "2 Samuel"],
+  ["ii samuel", "2 Samuel"],
+  ["1 kgs", "1 Kings"],
+  ["1 kgs.", "1 Kings"],
+  ["1 kings", "1 Kings"],
+  ["first kings", "1 Kings"],
+  ["i kings", "1 Kings"],
+  ["2 kgs", "2 Kings"],
+  ["2 kgs.", "2 Kings"],
+  ["2 kings", "2 Kings"],
+  ["second kings", "2 Kings"],
+  ["ii kings", "2 Kings"],
+  ["1 chr", "1 Chronicles"],
+  ["1 chr.", "1 Chronicles"],
+  ["1 chron", "1 Chronicles"],
+  ["1 chron.", "1 Chronicles"],
+  ["1 chronicles", "1 Chronicles"],
+  ["first chronicles", "1 Chronicles"],
+  ["i chronicles", "1 Chronicles"],
+  ["2 chr", "2 Chronicles"],
+  ["2 chr.", "2 Chronicles"],
+  ["2 chron", "2 Chronicles"],
+  ["2 chron.", "2 Chronicles"],
+  ["2 chronicles", "2 Chronicles"],
+  ["second chronicles", "2 Chronicles"],
+  ["ii chronicles", "2 Chronicles"],
+  ["ezr", "Ezra"],
+  ["ezr.", "Ezra"],
+  ["neh", "Nehemiah"],
+  ["neh.", "Nehemiah"],
+  ["esth", "Esther"],
+  ["esth.", "Esther"],
+  ["est", "Esther"],
+  ["est.", "Esther"],
+  ["jb", "Job"],
+  ["jb.", "Job"],
+  ["psalm", "Psalms"],
+  ["ps", "Psalms"],
+  ["ps.", "Psalms"],
+  ["pss", "Psalms"],
+  ["pss.", "Psalms"],
+  ["prov", "Proverbs"],
+  ["prov.", "Proverbs"],
+  ["pr", "Proverbs"],
+  ["pr.", "Proverbs"],
+  ["prv", "Proverbs"],
+  ["prv.", "Proverbs"],
+  ["eccles", "Ecclesiastes"],
+  ["eccles.", "Ecclesiastes"],
+  ["eccl", "Ecclesiastes"],
+  ["eccl.", "Ecclesiastes"],
+  ["song", "Song of Solomon"],
+  ["song of songs", "Song of Solomon"],
+  ["canticles", "Song of Solomon"],
+  ["isa", "Isaiah"],
+  ["isa.", "Isaiah"],
+  ["is", "Isaiah"],
+  ["is.", "Isaiah"],
+  ["jer", "Jeremiah"],
+  ["jer.", "Jeremiah"],
+  ["lam", "Lamentations"],
+  ["lam.", "Lamentations"],
+  ["ezek", "Ezekiel"],
+  ["ezek.", "Ezekiel"],
+  ["ezk", "Ezekiel"],
+  ["ezk.", "Ezekiel"],
+  ["ez", "Ezekiel"],
+  ["ez.", "Ezekiel"],
+  ["dan", "Daniel"],
+  ["dan.", "Daniel"],
+  ["dn", "Daniel"],
+  ["dn.", "Daniel"],
+  ["hos", "Hosea"],
+  ["hos.", "Hosea"],
+  ["jl", "Joel"],
+  ["jl.", "Joel"],
+  ["am", "Amos"],
+  ["am.", "Amos"],
+  ["obad", "Obadiah"],
+  ["obad.", "Obadiah"],
+  ["ob", "Obadiah"],
+  ["ob.", "Obadiah"],
+  ["jon", "Jonah"],
+  ["jon.", "Jonah"],
+  ["mic", "Micah"],
+  ["mic.", "Micah"],
+  ["mi", "Micah"],
+  ["mi.", "Micah"],
+  ["nah", "Nahum"],
+  ["nah.", "Nahum"],
+  ["na", "Nahum"],
+  ["na.", "Nahum"],
+  ["hab", "Habakkuk"],
+  ["hab.", "Habakkuk"],
+  ["hb", "Habakkuk"],
+  ["hb.", "Habakkuk"],
+  ["zeph", "Zephaniah"],
+  ["zeph.", "Zephaniah"],
+  ["zep", "Zephaniah"],
+  ["zep.", "Zephaniah"],
+  ["hag", "Haggai"],
+  ["hag.", "Haggai"],
+  ["hg", "Haggai"],
+  ["hg.", "Haggai"],
+  ["zech", "Zechariah"],
+  ["zech.", "Zechariah"],
+  ["zec", "Zechariah"],
+  ["zec.", "Zechariah"],
+  ["mal", "Malachi"],
+  ["mal.", "Malachi"],
+  ["ml", "Malachi"],
+  ["ml.", "Malachi"],
+  ["matt", "Matthew"],
+  ["matt.", "Matthew"],
+  ["mt", "Matthew"],
+  ["mt.", "Matthew"],
+  ["mk", "Mark"],
+  ["mk.", "Mark"],
+  ["lk", "Luke"],
+  ["lk.", "Luke"],
+  ["jn", "John"],
+  ["jn.", "John"],
+  ["ac", "Acts"],
+  ["ac.", "Acts"],
+  ["rom", "Romans"],
+  ["rom.", "Romans"],
+  ["ro", "Romans"],
+  ["ro.", "Romans"],
+  ["1 cor", "1 Corinthians"],
+  ["1 cor.", "1 Corinthians"],
+  ["1 corinthians", "1 Corinthians"],
+  ["first corinthians", "1 Corinthians"],
+  ["i corinthians", "1 Corinthians"],
+  ["2 cor", "2 Corinthians"],
+  ["2 cor.", "2 Corinthians"],
+  ["2 corinthians", "2 Corinthians"],
+  ["second corinthians", "2 Corinthians"],
+  ["ii corinthians", "2 Corinthians"],
+  ["gal", "Galatians"],
+  ["gal.", "Galatians"],
+  ["ga", "Galatians"],
+  ["ga.", "Galatians"],
+  ["eph", "Ephesians"],
+  ["eph.", "Ephesians"],
+  ["phil", "Philippians"],
+  ["phil.", "Philippians"],
+  ["php", "Philippians"],
+  ["php.", "Philippians"],
+  ["col", "Colossians"],
+  ["col.", "Colossians"],
+  ["1 thess", "1 Thessalonians"],
+  ["1 thess.", "1 Thessalonians"],
+  ["1 thessalonians", "1 Thessalonians"],
+  ["first thessalonians", "1 Thessalonians"],
+  ["i thessalonians", "1 Thessalonians"],
+  ["2 thess", "2 Thessalonians"],
+  ["2 thess.", "2 Thessalonians"],
+  ["2 thessalonians", "2 Thessalonians"],
+  ["second thessalonians", "2 Thessalonians"],
+  ["ii thessalonians", "2 Thessalonians"],
+  ["1 tim", "1 Timothy"],
+  ["1 tim.", "1 Timothy"],
+  ["1 timothy", "1 Timothy"],
+  ["first timothy", "1 Timothy"],
+  ["i timothy", "1 Timothy"],
+  ["2 tim", "2 Timothy"],
+  ["2 tim.", "2 Timothy"],
+  ["2 timothy", "2 Timothy"],
+  ["second timothy", "2 Timothy"],
+  ["ii timothy", "2 Timothy"],
+  ["tit", "Titus"],
+  ["tit.", "Titus"],
+  ["philem", "Philemon"],
+  ["philem.", "Philemon"],
+  ["phm", "Philemon"],
+  ["phm.", "Philemon"],
+  ["heb", "Hebrews"],
+  ["heb.", "Hebrews"],
+  ["jas", "James"],
+  ["jas.", "James"],
+  ["1 pet", "1 Peter"],
+  ["1 pet.", "1 Peter"],
+  ["1 peter", "1 Peter"],
+  ["first peter", "1 Peter"],
+  ["i peter", "1 Peter"],
+  ["2 pet", "2 Peter"],
+  ["2 pet.", "2 Peter"],
+  ["2 peter", "2 Peter"],
+  ["second peter", "2 Peter"],
+  ["ii peter", "2 Peter"],
+  ["1 jn", "1 John"],
+  ["1 jn.", "1 John"],
+  ["1 john", "1 John"],
+  ["first john", "1 John"],
+  ["i john", "1 John"],
+  ["2 jn", "2 John"],
+  ["2 jn.", "2 John"],
+  ["2 john", "2 John"],
+  ["second john", "2 John"],
+  ["ii john", "2 John"],
+  ["3 jn", "3 John"],
+  ["3 jn.", "3 John"],
+  ["3 john", "3 John"],
+  ["third john", "3 John"],
+  ["iii john", "3 John"],
+  ["rev", "Revelation"],
+  ["rev.", "Revelation"],
+  ["apocalypse", "Revelation"]
+];
+
+const BIBLE_BOOK_ALIASES: Record<string, string> = Object.fromEntries(BIBLE_BOOK_ALIAS_ENTRIES);
 
 const BIBLE_BOOKS_BY_NORMALIZED_NAME = new Map<string, string>();
 
@@ -427,6 +597,20 @@ export function detectBibleBookIntroductionQuery(query: string) {
   return null;
 }
 
+export function expandBibleBookAliasesForSearchText(query: string) {
+  let expandedQuery = query;
+
+  for (const [alias, book] of BIBLE_BOOK_ALIAS_ENTRIES) {
+    if (bookAlreadyAppearsInSearchText(expandedQuery, book) || !aliasAppearsInSearchText(expandedQuery, alias)) {
+      continue;
+    }
+
+    expandedQuery = replaceAliasInSearchText(expandedQuery, alias, book);
+  }
+
+  return expandedQuery;
+}
+
 export type ParsedBibleReference = {
   bibleBook: string;
   startChapter: number;
@@ -601,6 +785,46 @@ function pointVerseValue(verse: number | null, boundary: "start" | "end") {
   return verse ?? (boundary === "start" ? 0 : Number.MAX_SAFE_INTEGER);
 }
 
+function aliasAppearsInSearchText(query: string, alias: string) {
+  const normalizedAlias = normalizeSearchAlias(alias);
+  const match = query.match(aliasSearchRegExp(alias));
+
+  if (!match) {
+    return false;
+  }
+
+  if (normalizedAlias === "is" || normalizedAlias === "am") {
+    const matchStart = match.index ?? 0;
+    return Boolean(match[2]) || /^\s*\d/.test(query.slice(matchStart + match[0].length));
+  }
+
+  return true;
+}
+
+function replaceAliasInSearchText(query: string, alias: string, book: string) {
+  return query.replace(aliasSearchRegExp(alias, "gi"), (_match, prefix: string, _period: string | undefined, suffix: string) => {
+    const trailingSpace = suffix && /\s/.test(suffix) ? suffix : `${suffix} `;
+    return `${prefix}${book}${trailingSpace}`;
+  }).replace(/\s+/g, " ").trim();
+}
+
+function aliasSearchRegExp(alias: string, flags = "i") {
+  const aliasPattern = normalizeSearchAlias(alias)
+    .split(/\s+/)
+    .map(escapeRegExp)
+    .join("\\s*");
+  return new RegExp(`(^|[^a-z0-9])${aliasPattern}(\\.)?($|[^a-z0-9])`, flags);
+}
+
+function normalizeSearchAlias(alias: string) {
+  return alias.trim().replace(/\./g, "");
+}
+
+function bookAlreadyAppearsInSearchText(query: string, book: string) {
+  const bookPattern = escapeRegExp(book).replace(/\s+/g, "\\s+");
+  return new RegExp(`(^|[^a-z0-9])${bookPattern}($|[^a-z0-9])`, "i").test(query);
+}
+
 function normalizeBibleBookSearchText(value: string) {
   return value
     .trim()
@@ -614,4 +838,8 @@ function normalizeBibleBookLookupKey(value: string) {
     .replace(/\b(?:the|book of)\b/g, " ")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+function escapeRegExp(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
