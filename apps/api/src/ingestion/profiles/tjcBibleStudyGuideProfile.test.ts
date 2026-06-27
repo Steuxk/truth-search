@@ -117,6 +117,7 @@ describe("parseTjcBibleStudyGuideProfile", () => {
   it("normalizes passage-reference punctuation and source labels", () => {
     assert.equal(normalizeBiblePassageReference("Gen 49:29-50:14", "Genesis"), "Genesis 49:29–50:14");
     assert.equal(normalizeBiblePassageReference("1Co 1:1-17", "1 Corinthians"), "1 Corinthians 1:1–17");
+    assert.equal(normalizeBiblePassageReference("2Co 1:1-11", "2 Corinthians"), "2 Corinthians 1:1–11");
     assert.equal(normalizeBiblePassageReference("Act 8:26-40", "Acts"), "Acts 8:26–40");
     assert.equal(normalizeBiblePassageReference("Acts 1:1-11", "Acts"), "Acts 1:1–11");
     assert.equal(normalizeBiblePassageReference("Rom 1:18-2:11", "Romans"), "Romans 1:18–2:11");

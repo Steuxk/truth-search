@@ -846,6 +846,7 @@ function fullBibleBookName(book: string | null) {
   const normalized = normalizeText(book ?? "").replace(/\.$/, "");
   const abbreviationMap: Record<string, string> = {
     "1co": "1 Corinthians",
+    "2co": "2 Corinthians",
     gen: "Genesis",
     ex: "Exodus",
     exod: "Exodus",
@@ -865,6 +866,7 @@ function fullBibleBookName(book: string | null) {
 function shortBibleBookName(book: string) {
   const map: Record<string, string> = {
     "1 Corinthians": "1Co",
+    "2 Corinthians": "2Co",
     Genesis: "Gen",
     Exodus: "Exod",
     Acts: "Act",

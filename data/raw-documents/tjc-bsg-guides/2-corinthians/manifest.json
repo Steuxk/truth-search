@@ -1,0 +1,122 @@
+{
+  "source": "tjc_bsg",
+  "guideTitle": "2 Corinthians",
+  "guideUrl": "https://bsg.tjc.org/tjc_bsg_guide/2-corinthians/",
+  "downloadedAt": "2026-06-27T19:25:01.658Z",
+  "outputDirectory": "data/raw-documents/tjc-bsg-guides/2-corinthians",
+  "pageCount": 16,
+  "pages": [
+    {
+      "order": 1,
+      "title": "Suggestions for Bible Study",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/2-corinthians/?type=suggest",
+      "fileName": "001-suggestions-for-bible-study.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-corinthians/001-suggestions-for-bible-study.html"
+    },
+    {
+      "order": 2,
+      "title": "Using This Guide",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/2-corinthians/?type=using",
+      "fileName": "002-using-this-guide.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-corinthians/002-using-this-guide.html"
+    },
+    {
+      "order": 3,
+      "title": "Grace and Ministry",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/2-corinthians/?type=intro",
+      "fileName": "003-grace-and-ministry.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-corinthians/003-grace-and-ministry.html"
+    },
+    {
+      "order": 4,
+      "title": "Comfort in Affliction",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/2-corinthians-2/?guide_id=1155",
+      "fileName": "004-comfort-in-affliction.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-corinthians/004-comfort-in-affliction.html"
+    },
+    {
+      "order": 5,
+      "title": "Simplicity and Godly Sincerity",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/2-corinthians-3/?guide_id=1155",
+      "fileName": "005-simplicity-and-godly-sincerity.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-corinthians/005-simplicity-and-godly-sincerity.html"
+    },
+    {
+      "order": 6,
+      "title": "A Glorious Ministry (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/2-corinthians-4/?guide_id=1155",
+      "fileName": "006-a-glorious-ministry-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-corinthians/006-a-glorious-ministry-1.html"
+    },
+    {
+      "order": 7,
+      "title": "A Glorious Ministry (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/2-corinthians-5/?guide_id=1155",
+      "fileName": "007-a-glorious-ministry-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-corinthians/007-a-glorious-ministry-2.html"
+    },
+    {
+      "order": 8,
+      "title": "Treasure in Jars of Clay",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/2-corinthians-6/?guide_id=1155",
+      "fileName": "008-treasure-in-jars-of-clay.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-corinthians/008-treasure-in-jars-of-clay.html"
+    },
+    {
+      "order": 9,
+      "title": "Ambassadors for Christ",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/2-corinthians-7/?guide_id=1155",
+      "fileName": "009-ambassadors-for-christ.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-corinthians/009-ambassadors-for-christ.html"
+    },
+    {
+      "order": 10,
+      "title": "Appeal and Joy",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/2-corinthians-8/?guide_id=1155",
+      "fileName": "010-appeal-and-joy.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-corinthians/010-appeal-and-joy.html"
+    },
+    {
+      "order": 11,
+      "title": "Giving Earnestly",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/2-corinthians-9/?guide_id=1155",
+      "fileName": "011-giving-earnestly.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-corinthians/011-giving-earnestly.html"
+    },
+    {
+      "order": 12,
+      "title": "Giving Cheerfully",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/2-corinthians-10/?guide_id=1155",
+      "fileName": "012-giving-cheerfully.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-corinthians/012-giving-cheerfully.html"
+    },
+    {
+      "order": 13,
+      "title": "Boldness and Approval",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/2-corinthians-11/?guide_id=1155",
+      "fileName": "013-boldness-and-approval.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-corinthians/013-boldness-and-approval.html"
+    },
+    {
+      "order": 14,
+      "title": "Paul and the False Apostles",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/2-corinthians-12/?guide_id=1155",
+      "fileName": "014-paul-and-the-false-apostles.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-corinthians/014-paul-and-the-false-apostles.html"
+    },
+    {
+      "order": 15,
+      "title": "Boasting of Weaknesses",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/2-corinthians-13/?guide_id=1155",
+      "fileName": "015-boasting-of-weaknesses.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-corinthians/015-boasting-of-weaknesses.html"
+    },
+    {
+      "order": 16,
+      "title": "Preparing for the Third Visit",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/2-corinthians-14/?guide_id=1155",
+      "fileName": "016-preparing-for-the-third-visit.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-corinthians/016-preparing-for-the-third-visit.html"
+    }
+  ]
+}
