@@ -1,4 +1,5 @@
 import { PlaceholderEmbeddingService } from "./placeholderEmbeddingService.js";
+import { TransformersEmbeddingService } from "./transformersEmbeddingService.js";
 import type { EmbeddingService } from "./EmbeddingService.js";
 
 export function createEmbeddingService(): EmbeddingService {
@@ -8,7 +9,11 @@ export function createEmbeddingService(): EmbeddingService {
     return new PlaceholderEmbeddingService();
   }
 
-  throw new Error(`Unsupported EMBEDDING_PROVIDER "${provider}". Supported providers: placeholder.`);
+  if (provider === "transformers") {
+    return new TransformersEmbeddingService();
+  }
+
+  throw new Error(`Unsupported EMBEDDING_PROVIDER "${provider}". Supported providers: placeholder, transformers.`);
 }
 
 export type { EmbeddingService };

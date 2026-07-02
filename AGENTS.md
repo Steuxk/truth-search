@@ -31,19 +31,22 @@ Main implemented surfaces:
 - Local Postgres/pgvector compose file: `infra/docker-compose.yml`
 - Drizzle migrations: `apps/api/drizzle`
 
-## Known Blocker
+## Integration Status
 
-Docker was not available in the previous session, so the full DB-backed integration flow has not been run yet. Once Docker Desktop or another Docker-compatible runtime is installed and visible on `PATH`, run:
+Docker/Postgres integration has run successfully in this environment. Drizzle migrations have been applied, imports have been exercised, and the local database has been fully vectorized with the Transformers embedding provider.
+
+For a fresh database, run:
 
 ```bash
 cp apps/api/.env.example apps/api/.env
 npm run compose:up
 npm run db:migrate
 npm run import:documents
-npm run reindex:embeddings
 npm run dev:api
 curl "http://localhost:3001/search?q=foot%20washing"
 ```
+
+The import CLI scripts and `/admin/import-*` endpoints automatically run a missing-only embedding reindex after they import chunks. Use `npm run reindex:embeddings` manually only to repair missing embeddings, verify coverage, or regenerate vectors after changing embedding provider/model settings.
 
 Then start the frontend:
 
@@ -51,9 +54,9 @@ Then start the frontend:
 npm run dev:web
 ```
 
-## Verification Known To Pass Without Docker
+## Verification Known To Pass
 
-These checks passed in the previous session:
+These checks passed in the current implementation:
 
 ```bash
 npm run typecheck
@@ -61,6 +64,8 @@ npm run build
 npm run db:generate
 npm run embedding:smoke
 ```
+
+The DB-backed embedding sweep also completed with `8250 / 8250` chunks embedded.
 
 Note: `tsx` scripts may need to run outside the managed sandbox because `tsx` opens an IPC pipe. This affected commands such as `npm run embedding:smoke`, `npm run import:documents`, and dev-server scripts.
 
@@ -84,10 +89,8 @@ Note: `tsx` scripts may need to run outside the managed sandbox because `tsx` op
 
 ## Likely Next Work
 
-After Docker/Postgres is available:
+For future polish:
 
-- Run the full integration sweep listed above.
-- Fix any migration/import/search issues found against real Postgres.
 - Manually verify the frontend search, document list, document detail, and chunk context flows.
-- Consider replacing the placeholder embedding provider with a real local or hosted embedding provider behind the existing `EmbeddingService` boundary.
+- Keep the local Transformers embedding provider behind the existing `EmbeddingService` boundary; switch providers only deliberately.
 - Consider adding PDF/DOCX ingestion only after the text/Markdown workflow is verified.

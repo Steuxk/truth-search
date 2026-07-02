@@ -40,6 +40,7 @@
   },
   "dependencies": {
     "@fastify/cors": "^10.1.0",
+    "@huggingface/transformers": "^4.2.0",
     "@truth-search/shared": "file:../../packages/shared",
     "dotenv": "^17.4.2",
     "drizzle-orm": "^0.45.2",

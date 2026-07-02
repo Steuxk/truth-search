@@ -484,11 +484,11 @@ function getScoreExplanation(row: SearchRow) {
   const semanticScore = Number(row.semanticScore);
 
   if (keywordScore > 0 && semanticScore > 0) {
-    return "Keyword and placeholder semantic signals both contributed.";
+    return "Keyword and semantic similarity signals both contributed.";
   }
 
   if (semanticScore > 0) {
-    return "Placeholder semantic match; no direct keyword match was found.";
+    return "Semantic similarity match; no direct keyword match was found.";
   }
 
   return "Keyword match; no stored embedding contributed.";

@@ -5,7 +5,7 @@ import { chunks } from "../db/schema.js";
 import { createEmbeddingService } from "./index.js";
 
 export async function reindexChunkEmbeddings(
-  options: ReindexEmbeddingsRequest = { all: false, batchSize: 50 }
+  options: ReindexEmbeddingsRequest = { all: false, batchSize: 10 }
 ): Promise<ReindexEmbeddingsResponse> {
   const { db } = getDatabase();
   const embeddingService = createEmbeddingService();

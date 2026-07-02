@@ -28,6 +28,7 @@ import { importLocalDocuments } from "./import/importDocuments.js";
 import { searchHybridDocuments } from "./search/keywordSearch.js";
 import { importTjcOrgArticles } from "./import/importTjcOrgArticles.js";
 import { importTjcBibleStudyGuides } from "./import/importTjcBibleStudyGuides.js";
+import { reindexMissingEmbeddingsAfterImport } from "./import/reindexAfterImport.js";
 
 export function buildApp() {
   const app = Fastify({
@@ -92,16 +93,19 @@ export function buildApp() {
 
   app.post("/admin/import-documents", async (): Promise<ImportDocumentsResponse> => {
     const response = await importLocalDocuments({ logger: app.log });
+    await reindexMissingEmbeddingsAfterImport(response, app.log);
     return importDocumentsResponseSchema.parse(response);
   });
 
   app.post("/admin/import-tjc-org", async (): Promise<ImportDocumentsResponse> => {
     const response = await importTjcOrgArticles({ logger: app.log });
+    await reindexMissingEmbeddingsAfterImport(response, app.log);
     return importDocumentsResponseSchema.parse(response);
   });
 
   app.post("/admin/import-tjc-bsg", async (): Promise<ImportDocumentsResponse> => {
     const response = await importTjcBibleStudyGuides({ logger: app.log });
+    await reindexMissingEmbeddingsAfterImport(response, app.log);
     return importDocumentsResponseSchema.parse(response);
   });
 

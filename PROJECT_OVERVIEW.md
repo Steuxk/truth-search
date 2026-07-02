@@ -11,21 +11,23 @@ The MVP checkpoint sequence has been implemented through Checkpoint 7:
 * Checkpoint 3: Markdown/text import from `data/documents`, chunking, document upsert, chunk replacement, CLI import, and `POST /admin/import-documents`.
 * Checkpoint 4: PostgreSQL full-text keyword search and frontend result cards.
 * Checkpoint 5: document list/detail and chunk context endpoints/views.
-* Checkpoint 6: `EmbeddingService` abstraction, deterministic placeholder embeddings, embedding reindex path, and pgvector semantic query helper.
+* Checkpoint 6: `EmbeddingService` abstraction, local Transformers embeddings with placeholder fallback, embedding reindex path, and pgvector semantic query helper.
 * Checkpoint 7: hybrid search combining keyword and semantic signals with score explanation fields.
 
-Known handoff blocker:
+Integration status:
 
-* Docker was not available in the current environment, so real Postgres migrations, imports, reindexing, and live hybrid search queries still need an integration sweep.
+* Docker/Postgres integration has run successfully in this environment.
+* Drizzle migrations have been applied.
+* The local database has been fully vectorized with the Transformers embedding provider.
+* Normal import scripts and `/admin/import-*` endpoints automatically run a missing-only embedding reindex after they import chunks.
 
-Recommended next verification after Docker is installed:
+Recommended fresh-database verification:
 
 ```bash
 cp apps/api/.env.example apps/api/.env
 npm run compose:up
 npm run db:migrate
 npm run import:documents
-npm run reindex:embeddings
 npm run dev:api
 curl "http://localhost:3001/search?q=foot%20washing"
 ```

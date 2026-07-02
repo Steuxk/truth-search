@@ -401,7 +401,7 @@ export type ImportDocumentsResponse = z.infer<typeof importDocumentsResponseSche
 export const reindexEmbeddingsRequestSchema = z
   .object({
     all: z.boolean().default(false),
-    batchSize: z.number().int().min(1).max(200).default(50)
+    batchSize: z.number().int().min(1).max(200).default(10)
   })
   .default({});
 

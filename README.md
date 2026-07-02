@@ -2,7 +2,7 @@
 
 Truth Search is a local-first Christian research document search tool. The long-term goal is source-based retrieval across private research documents, with clear citations and context for every result.
 
-This repository is currently at **Checkpoint 7: hybrid search**. It has the monorepo shape, a Vite frontend, a Fastify backend, a shared Zod contract package, local Postgres infrastructure configuration, Drizzle ORM setup, local Markdown/text import, PostgreSQL full-text keyword search, source-oriented document/chunk browsing, placeholder embedding generation, and hybrid keyword/semantic ranking. It does not include authentication, chatbot behavior, or AI summaries.
+This repository is currently at **Checkpoint 7: hybrid search**. It has the monorepo shape, a Vite frontend, a Fastify backend, a shared Zod contract package, local Postgres infrastructure configuration, Drizzle ORM setup, local Markdown/text import, PostgreSQL full-text keyword search, source-oriented document/chunk browsing, local embedding generation, and hybrid keyword/semantic ranking. It does not include authentication, chatbot behavior, or AI summaries.
 
 ## What Exists Now
 
@@ -17,21 +17,20 @@ This repository is currently at **Checkpoint 7: hybrid search**. It has the mono
 
 ## Handoff Status
 
-The planned MVP checkpoints are implemented through Checkpoint 7. The remaining work is mostly verification and polish:
+The planned MVP checkpoints are implemented through Checkpoint 7. The remaining work is mostly polish:
 
-- Docker/Postgres integration has not been run in this environment because Docker was not available on `PATH`.
-- TypeScript checks, production builds, Drizzle schema drift checks, route validation checks, and the placeholder embedding smoke test have passed.
+- Docker/Postgres integration has run successfully in this environment.
+- Migrations have been applied, import/reindex flows have been exercised, and the local database has been fully vectorized.
+- TypeScript checks, API tests, production builds, Drizzle schema drift checks, route validation checks, and the embedding smoke test have passed.
 - `PROJECT_OVERVIEW.md` and `data/` are local context/sample data and may remain untracked.
-- A later session should run the full integration sweep after Docker Desktop or another Docker-compatible runtime is installed.
 
-Recommended integration sweep:
+Recommended fresh-database integration sweep:
 
 ```bash
 cp apps/api/.env.example apps/api/.env
 npm run compose:up
 npm run db:migrate
 npm run import:documents
-npm run reindex:embeddings
 npm run dev:api
 curl "http://localhost:3001/search?q=foot%20washing"
 ```
@@ -112,7 +111,7 @@ Run the local import command:
 npm run import:documents
 ```
 
-The command prints each imported file and its chunk count, then prints a JSON summary.
+The command prints each imported file and its chunk count, runs a missing-only embedding reindex for newly imported chunks, then prints a JSON summary.
 
 You can also start the backend and call the admin endpoint:
 
@@ -172,7 +171,7 @@ Import approved/reviewed TRC units into Postgres:
 npm run import:approved
 ```
 
-The TRC import stores one `documents` row for the original PDF and imports proposal units as searchable chunks. Each chunk keeps proposal text intact by default and stores metadata such as profile, unit id, meeting details, proposal details, page range, and chunk part information. Re-running the import replaces chunks for the same source document instead of duplicating them.
+The TRC import stores one `documents` row for the original PDF, imports proposal units as searchable chunks, and runs a missing-only embedding reindex for the newly imported chunks. Each chunk keeps proposal text intact by default and stores metadata such as profile, unit id, meeting details, proposal details, page range, and chunk part information. Re-running the import replaces chunks for the same source document instead of duplicating them.
 
 ## Staged IA TRC Resolutions Ingestion
 
@@ -195,7 +194,7 @@ Import the IA review file by passing it to the approved-import command:
 INGESTION_REVIEW_JSON_PATH=data/processed/review/IA-TRC-Resolutions-English-2025-Edition.review.json npm run import:approved
 ```
 
-The IA profile groups the handbook into section summaries and imports each numbered resolution unit as a searchable chunk with IA official-source metadata.
+The IA profile groups the handbook into section summaries and imports each numbered resolution unit as a searchable chunk with IA official-source metadata. The import command also runs missing-only embedding reindexing.
 
 ## Staged Offering and Feast Ingestion
 
@@ -220,6 +219,8 @@ Import the reviewed Offering and Feast chunks into Postgres:
 npm run import:offering-feast
 ```
 
+The import command also runs missing-only embedding reindexing for the imported chunks.
+
 ## IA / tjc.org Article Import
 
 Text-like IA website source files can be imported from:
@@ -240,6 +241,8 @@ Run the import after Postgres is running and migrations have been applied:
 ```bash
 npm run import:tjc-org
 ```
+
+The import command also runs missing-only embedding reindexing for the imported chunks.
 
 ## Download TJC Bible Study Guide HTML
 
@@ -306,16 +309,17 @@ The combined score is intentionally simple and easy to tune:
 - semantic score weight: `0.35`
 - chunks without embeddings receive a semantic score of `0`
 
-The current semantic score uses the local deterministic placeholder embedding provider. It is useful for exercising the vector search path, but it is not a high-quality semantic model and should not be treated as theological interpretation or generated analysis.
+Semantic scoring uses stored chunk embeddings and a query embedding generated by the API. This is retrieval only: it helps find source chunks by similarity, but it is not theological interpretation or generated analysis.
 
-Run migrations, import documents, and populate embeddings:
+Run migrations and import documents:
 
 ```bash
 npm run compose:up
 npm run db:migrate
 npm run import:documents
-npm run reindex:embeddings
 ```
+
+Normal import commands automatically populate missing embeddings after they write chunks.
 
 Then start the backend and call the search endpoint:
 
@@ -326,7 +330,7 @@ curl "http://localhost:3001/search?q=foot%20washing"
 
 The response includes each result's chunk id, document id, heading/topic, document title, document type, date when available, excerpt, source file name, matched keywords when available, combined rank score, keyword score, semantic score, match source, and a short score explanation.
 
-If you have imported documents but have not run `npm run reindex:embeddings` yet, search still works. Keyword matches continue to rank and return normally, while semantic score fields show that no stored embedding contributed.
+If chunks are ever inserted outside the standard import commands and do not have embeddings yet, search still works. Keyword matches continue to rank and return normally, while semantic score fields show that no stored embedding contributed until `npm run reindex:embeddings` is run.
 
 The frontend calls the backend REST endpoint through `VITE_API_BASE_URL`, which defaults to `http://localhost:3001` in `apps/web/.env.example`. It never connects directly to Postgres.
 
@@ -341,11 +345,25 @@ The API has an `EmbeddingService` boundary:
 - `embedText(text: string): Promise<number[]>`
 - `embedBatch(texts: string[]): Promise<number[][]>`
 
-Provider selection is controlled by `EMBEDDING_PROVIDER`. The current supported provider is:
+Provider selection is controlled by `EMBEDDING_PROVIDER`. The supported providers are:
 
+- `transformers`: a local Transformers.js provider using `Xenova/all-MiniLM-L6-v2` by default. It returns normalized 384-dimensional vectors compatible with `chunks.embedding vector(384)`.
 - `placeholder`: a local deterministic development provider that hashes words into a normalized 384-dimensional vector.
 
-The placeholder provider is intentionally not a high-quality semantic model. It exists so the embedding/reindex code paths, vector storage, and pgvector query shape can be exercised without network access or API keys. A future local model or hosted embedding provider can be added behind the same interface.
+The default `.env.example` uses `EMBEDDING_PROVIDER=transformers`. The first run downloads model files and caches them under `.cache/transformers` by default. You can override:
+
+```bash
+EMBEDDING_MODEL=Xenova/all-MiniLM-L6-v2
+EMBEDDING_DEVICE=auto
+EMBEDDING_DTYPE=q8
+TRANSFORMERS_CACHE_DIR=.cache/transformers
+```
+
+`EMBEDDING_DEVICE=auto` lets Transformers.js choose the best available local execution provider, such as CoreML on macOS, CUDA on supported Linux hosts, DirectML on Windows, WebGPU where available, or CPU as the safe fallback. `EMBEDDING_DEVICE=cpu` is the safest local deployment path. `EMBEDDING_DEVICE=webgpu`, `cuda`, `dml`, or `coreml` ask for a specific accelerator and may fail if the runtime does not support it.
+
+`EMBEDDING_DTYPE=q8` uses the quantized ONNX weights for lower CPU, memory, and download cost. Set `EMBEDDING_DTYPE=fp32` or `auto` only if a different model requires it.
+
+The placeholder provider remains available for offline tests and development fallback. It exists so the embedding/reindex code paths, vector storage, and pgvector query shape can be exercised without downloading a model.
 
 Run a no-database smoke check:
 
@@ -353,16 +371,22 @@ Run a no-database smoke check:
 npm run embedding:smoke
 ```
 
-After importing documents, populate missing chunk embeddings:
+Normal import commands automatically run this missing-only reindex after writing chunks:
 
 ```bash
 npm run reindex:embeddings
 ```
 
-To regenerate every chunk embedding:
+Run it manually if chunks were inserted outside the import scripts, if an earlier import was interrupted, or if you want to verify/repair missing embeddings. To regenerate every chunk embedding after changing provider/model settings:
 
 ```bash
 npm run reindex:embeddings -w @truth-search/api -- --all
+```
+
+The CLI accepts a laptop-friendly batch size override:
+
+```bash
+npm run reindex:embeddings -w @truth-search/api -- --batch-size 5
 ```
 
 You can also start the backend and call:
@@ -370,12 +394,12 @@ You can also start the backend and call:
 ```bash
 curl -X POST http://localhost:3001/admin/reindex \
   -H "Content-Type: application/json" \
-  -d '{"all": false, "batchSize": 50}'
+  -d '{"all": false, "batchSize": 10}'
 ```
 
 The reindex response includes the provider name, embedding dimensions, total chunk count, how many chunks needed embeddings, processed count, skipped count, and updated count.
 
-After reindexing, `GET /search` automatically includes semantic candidates for chunks that have embeddings. There is no separate frontend search mode.
+After chunks have embeddings, `GET /search` automatically includes semantic candidates. There is no separate frontend search mode.
 
 ## Document And Chunk Views
 
@@ -417,7 +441,7 @@ Checkpoint 2 creates two tables:
 - `documents`: source-level metadata such as title, source file name/path, document type, date, description, and timestamps.
 - `chunks`: searchable document sections with heading/topic text, excerpt, Bible references, keywords, JSON metadata, and a nullable `embedding` vector column.
 
-The first migration enables the Postgres `vector` extension. The `chunks.embedding` column uses `vector(384)`, matching the current placeholder embedding provider and leaving room for a later real embedding model with the same dimension.
+The first migration enables the Postgres `vector` extension. The `chunks.embedding` column uses `vector(384)`, matching the configured MiniLM embedding model and the placeholder development provider.
 
 Checkpoint 4 adds a GIN full-text index on chunk heading, topic, keywords, and chunk text. Searches use `websearch_to_tsquery`, weighted `to_tsvector` fields, and `ts_rank_cd` so the ranking stays readable and close to standard PostgreSQL behavior.
 
@@ -450,18 +474,17 @@ npm run typecheck
 npm run build
 ```
 
-Checkpoint 7 should keep typecheck/build passing. The placeholder provider can be verified without Docker/Postgres:
+Checkpoint 7 should keep typecheck/build passing. The configured embedding provider can be verified without Docker/Postgres:
 
 ```bash
 npm run embedding:smoke
 ```
 
-When Docker/Postgres is available, import local Markdown/text files, populate missing embeddings, and test hybrid search with:
+When Docker/Postgres is available, import local Markdown/text files and test hybrid search with:
 
 ```bash
 npm run compose:up
 npm run db:migrate
 npm run import:documents
-npm run reindex:embeddings
 curl "http://localhost:3001/search?q=foot%20washing"
 ```
