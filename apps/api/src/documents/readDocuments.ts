@@ -170,7 +170,8 @@ async function getSearchContext(chunkId: string, query: ChunkDetailQuery): Promi
 
   const searchResponse = await searchHybridDocuments({
     q: query.q,
-    limit: query.limit
+    limit: query.limit,
+    sourceFilters: query.sourceFilters
   });
   const visibleResults = [...searchResponse.featuredResults, ...searchResponse.results];
   const currentResultIndex = visibleResults.findIndex((result) => result.chunkId === chunkId);

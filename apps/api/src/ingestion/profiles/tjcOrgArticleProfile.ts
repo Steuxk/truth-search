@@ -2,11 +2,16 @@ import path from "node:path";
 import { chunkText, type TextChunk } from "../../import/chunkText.js";
 
 export const TJC_ORG_ARTICLE_PROFILE = "tjc_org_article" as const;
+export const TJC_ORG_BASIC_BELIEF_SOURCE_URL = "https://tjc.org/intro-to-basic-beliefs/";
+export const TJC_ORG_BASIC_BELIEF_SOURCE_LINE = "Basic belief, IA site";
 
 export const TJC_ORG_SOURCE_METADATA = {
   source_type: "ia_official",
-  source_name: "tjc.org",
-  source_priority: "official"
+  source_name: "IA site",
+  source_priority: "official",
+  source_label: TJC_ORG_BASIC_BELIEF_SOURCE_LINE,
+  source_line: TJC_ORG_BASIC_BELIEF_SOURCE_LINE,
+  source_url: TJC_ORG_BASIC_BELIEF_SOURCE_URL
 } as const;
 
 export type TjcOrgArticleSource = {

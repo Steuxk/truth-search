@@ -256,25 +256,43 @@ const BIBLE_BOOK_ALIAS_ENTRIES: Array<[string, string]> = [
   ["eph.", "Ephesians"],
   ["phil", "Philippians"],
   ["phil.", "Philippians"],
+  ["phl", "Philippians"],
+  ["phl.", "Philippians"],
   ["php", "Philippians"],
   ["php.", "Philippians"],
   ["col", "Colossians"],
   ["col.", "Colossians"],
+  ["1ts", "1 Thessalonians"],
+  ["1ts.", "1 Thessalonians"],
+  ["1 ts", "1 Thessalonians"],
+  ["1 ts.", "1 Thessalonians"],
   ["1 thess", "1 Thessalonians"],
   ["1 thess.", "1 Thessalonians"],
   ["1 thessalonians", "1 Thessalonians"],
   ["first thessalonians", "1 Thessalonians"],
   ["i thessalonians", "1 Thessalonians"],
+  ["2ts", "2 Thessalonians"],
+  ["2ts.", "2 Thessalonians"],
+  ["2 ts", "2 Thessalonians"],
+  ["2 ts.", "2 Thessalonians"],
   ["2 thess", "2 Thessalonians"],
   ["2 thess.", "2 Thessalonians"],
   ["2 thessalonians", "2 Thessalonians"],
   ["second thessalonians", "2 Thessalonians"],
   ["ii thessalonians", "2 Thessalonians"],
+  ["1ti", "1 Timothy"],
+  ["1ti.", "1 Timothy"],
+  ["1 ti", "1 Timothy"],
+  ["1 ti.", "1 Timothy"],
   ["1 tim", "1 Timothy"],
   ["1 tim.", "1 Timothy"],
   ["1 timothy", "1 Timothy"],
   ["first timothy", "1 Timothy"],
   ["i timothy", "1 Timothy"],
+  ["2ti", "2 Timothy"],
+  ["2ti.", "2 Timothy"],
+  ["2 ti", "2 Timothy"],
+  ["2 ti.", "2 Timothy"],
   ["2 tim", "2 Timothy"],
   ["2 tim.", "2 Timothy"],
   ["2 timothy", "2 Timothy"],
@@ -290,11 +308,19 @@ const BIBLE_BOOK_ALIAS_ENTRIES: Array<[string, string]> = [
   ["heb.", "Hebrews"],
   ["jas", "James"],
   ["jas.", "James"],
+  ["1pe", "1 Peter"],
+  ["1pe.", "1 Peter"],
+  ["1 pe", "1 Peter"],
+  ["1 pe.", "1 Peter"],
   ["1 pet", "1 Peter"],
   ["1 pet.", "1 Peter"],
   ["1 peter", "1 Peter"],
   ["first peter", "1 Peter"],
   ["i peter", "1 Peter"],
+  ["2pe", "2 Peter"],
+  ["2pe.", "2 Peter"],
+  ["2 pe", "2 Peter"],
+  ["2 pe.", "2 Peter"],
   ["2 pet", "2 Peter"],
   ["2 pet.", "2 Peter"],
   ["2 peter", "2 Peter"],
@@ -315,6 +341,8 @@ const BIBLE_BOOK_ALIAS_ENTRIES: Array<[string, string]> = [
   ["3 john", "3 John"],
   ["third john", "3 John"],
   ["iii john", "3 John"],
+  ["jud", "Jude"],
+  ["jud.", "Jude"],
   ["rev", "Revelation"],
   ["rev.", "Revelation"],
   ["apocalypse", "Revelation"]
@@ -392,14 +420,91 @@ export const reindexEmbeddingsResponseSchema = z.object({
 export type ReindexEmbeddingsRequest = z.infer<typeof reindexEmbeddingsRequestSchema>;
 export type ReindexEmbeddingsResponse = z.infer<typeof reindexEmbeddingsResponseSchema>;
 
-export const searchQuerySchema = z.object({
-  q: z
-    .string()
-    .trim()
-    .min(1, "Search query is required")
-    .max(200, "Search query must be 200 characters or less"),
-  limit: z.coerce.number().int().min(1).max(50).default(20)
-});
+export const SOURCE_FILTERS = [
+  { id: "all", label: "All sources" },
+  { id: "tr_minutes_usga", label: "TR-minutes USGA" },
+  { id: "tr_ia", label: "TR IA" },
+  { id: "tjc_org", label: "IA site" },
+  { id: "tjc_sg", label: "tjc.SG site" },
+  { id: "bsg", label: "BSG site" }
+] as const;
+
+export const SOURCE_FILTER_PROFILE_MAP = {
+  tr_minutes_usga: ["trc_meeting_minutes"],
+  tr_ia: ["ia_trc_resolutions"],
+  tjc_org: ["tjc_org_article", "offering_feast"],
+  tjc_sg: ["tjc_sg_belief", "tjc_sg_bible_reading", "tjc_sg_doctrine_article"],
+  bsg: ["tjc_bible_study_guide"]
+} as const;
+
+export const sourceFilterIdSchema = z.enum(["all", "tr_minutes_usga", "tr_ia", "tjc_org", "tjc_sg", "bsg"]);
+
+export type SourceFilterId = z.infer<typeof sourceFilterIdSchema>;
+
+const SOURCE_FILTER_ID_SET = new Set<SourceFilterId>(SOURCE_FILTERS.map((filter) => filter.id));
+
+export function normalizeSourceFilters(value: unknown): SourceFilterId[] {
+  const values = Array.isArray(value)
+    ? value
+    : typeof value === "string"
+      ? value.split(",")
+      : value == null
+        ? ["all"]
+        : [];
+  const validFilters = values
+    .map((item) => (typeof item === "string" ? item.trim() : ""))
+    .filter((item): item is SourceFilterId => SOURCE_FILTER_ID_SET.has(item as SourceFilterId));
+
+  if (validFilters.length === 0 || validFilters.includes("all")) {
+    return ["all"];
+  }
+
+  return [...new Set(validFilters)];
+}
+
+export function toggleSourceFilter(selectedFilters: SourceFilterId[], toggledFilter: SourceFilterId): SourceFilterId[] {
+  const normalizedSelectedFilters = normalizeSourceFilters(selectedFilters);
+
+  if (toggledFilter === "all") {
+    return ["all"];
+  }
+
+  const specificFilters = normalizedSelectedFilters.filter((filter) => filter !== "all");
+  const nextFilters = specificFilters.includes(toggledFilter)
+    ? specificFilters.filter((filter) => filter !== toggledFilter)
+    : [...specificFilters, toggledFilter];
+
+  return nextFilters.length > 0 ? nextFilters : ["all"];
+}
+
+export function sourceFiltersAllowBsg(selectedFilters: SourceFilterId[]) {
+  const normalizedFilters = normalizeSourceFilters(selectedFilters);
+  return normalizedFilters.includes("all") || normalizedFilters.includes("bsg");
+}
+
+export function getSourceFilterLabels(selectedFilters: SourceFilterId[]) {
+  const normalizedFilters = normalizeSourceFilters(selectedFilters);
+  return SOURCE_FILTERS.filter((filter) => normalizedFilters.includes(filter.id)).map((filter) => filter.label);
+}
+
+const sourceFiltersParamSchema = z.preprocess(normalizeSourceFilters, z.array(sourceFilterIdSchema).min(1));
+
+export const searchQuerySchema = z
+  .object({
+    q: z
+      .string()
+      .trim()
+      .min(1, "Search query is required")
+      .max(200, "Search query must be 200 characters or less"),
+    limit: z.coerce.number().int().min(1).max(50).default(20),
+    sources: sourceFiltersParamSchema.optional(),
+    sourceFilters: sourceFiltersParamSchema.optional()
+  })
+  .transform(({ q, limit, sources, sourceFilters }) => ({
+    q,
+    limit,
+    sourceFilters: normalizeSourceFilters(sourceFilters ?? sources)
+  }));
 
 export type SearchQuery = z.infer<typeof searchQuerySchema>;
 
@@ -434,6 +539,7 @@ export const bibleBookIntroductionSchema = z.object({
   recipients: z.string().nullable(),
   date: z.string().nullable(),
   purpose: z.string().nullable(),
+  setting: z.string().nullable(),
   uniqueCharacteristics: z.string().nullable(),
   centralVerse: z.string().nullable(),
   survey: z.string().nullable(),
@@ -480,8 +586,15 @@ export type UuidRouteParam = z.infer<typeof uuidRouteParamSchema>;
 export const chunkDetailQuerySchema = z.object({
   q: z.string().trim().min(1).max(200).optional(),
   rank: z.coerce.number().int().min(1).max(50).optional(),
-  limit: z.coerce.number().int().min(1).max(50).default(20)
-});
+  limit: z.coerce.number().int().min(1).max(50).default(20),
+  sources: sourceFiltersParamSchema.optional(),
+  sourceFilters: sourceFiltersParamSchema.optional()
+}).transform(({ q, rank, limit, sources, sourceFilters }) => ({
+  q,
+  rank,
+  limit,
+  sourceFilters: normalizeSourceFilters(sourceFilters ?? sources)
+}));
 
 export type ChunkDetailQuery = z.infer<typeof chunkDetailQuerySchema>;
 

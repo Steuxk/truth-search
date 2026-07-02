@@ -16,6 +16,7 @@ describe("shared API contracts", () => {
         recipients: "The saints in Rome.",
         date: null,
         purpose: null,
+        setting: null,
         uniqueCharacteristics: null,
         centralVerse: null,
         survey: null,
@@ -78,11 +79,43 @@ describe("shared API contracts", () => {
   it("coerces and bounds public query parameters", () => {
     assert.deepEqual(contracts.searchQuerySchema.parse({ q: "  baptism  ", limit: "3" }), {
       q: "baptism",
-      limit: 3
+      limit: 3,
+      sourceFilters: ["all"]
     });
+    assert.deepEqual(contracts.searchQuerySchema.parse({ q: "baptism", sources: "bsg,tjc_org" }).sourceFilters, [
+      "bsg",
+      "tjc_org"
+    ]);
+    assert.deepEqual(contracts.searchQuerySchema.parse({ q: "baptism", sources: "" }).sourceFilters, ["all"]);
 
     assert.equal(contracts.searchQuerySchema.safeParse({ q: "", limit: 20 }).success, false);
     assert.equal(contracts.searchQuerySchema.safeParse({ q: "valid", limit: 51 }).success, false);
+  });
+
+  it("keeps source-filter mappings centralized and independent of display labels", () => {
+    assert.deepEqual(contracts.SOURCE_FILTER_PROFILE_MAP.tr_minutes_usga, ["trc_meeting_minutes"]);
+    assert.deepEqual(contracts.SOURCE_FILTER_PROFILE_MAP.tr_ia, ["ia_trc_resolutions"]);
+    assert.deepEqual(contracts.SOURCE_FILTER_PROFILE_MAP.tjc_org, ["tjc_org_article", "offering_feast"]);
+    assert.deepEqual(contracts.SOURCE_FILTER_PROFILE_MAP.tjc_sg, [
+      "tjc_sg_belief",
+      "tjc_sg_bible_reading",
+      "tjc_sg_doctrine_article"
+    ]);
+    assert.deepEqual(contracts.SOURCE_FILTER_PROFILE_MAP.bsg, ["tjc_bible_study_guide"]);
+    assert.deepEqual(contracts.normalizeSourceFilters(["missing", "bsg"]), ["bsg"]);
+    assert.deepEqual(contracts.normalizeSourceFilters(["missing"]), ["all"]);
+    assert.deepEqual(contracts.normalizeSourceFilters(["all", "bsg"]), ["all"]);
+  });
+
+  it("normalizes source-filter selection state without allowing empty selection", () => {
+    assert.deepEqual(contracts.normalizeSourceFilters(undefined), ["all"]);
+    assert.deepEqual(contracts.toggleSourceFilter(["all"], "bsg"), ["bsg"]);
+    assert.deepEqual(contracts.toggleSourceFilter(["bsg"], "tjc_org"), ["bsg", "tjc_org"]);
+    assert.deepEqual(contracts.toggleSourceFilter(["bsg", "tjc_org"], "all"), ["all"]);
+    assert.deepEqual(contracts.toggleSourceFilter(["bsg"], "bsg"), ["all"]);
+    assert.equal(contracts.sourceFiltersAllowBsg(["all"]), true);
+    assert.equal(contracts.sourceFiltersAllowBsg(["bsg"]), true);
+    assert.equal(contracts.sourceFiltersAllowBsg(["tr_ia"]), false);
   });
 
   it("detects exact Bible-book introduction queries without matching longer searches", () => {
@@ -164,21 +197,29 @@ describe("shared API contracts", () => {
       ["2 Cor.", "2 Corinthians"],
       ["Ga.", "Galatians"],
       ["Eph.", "Ephesians"],
+      ["Phl.", "Philippians"],
       ["Php.", "Philippians"],
       ["Col.", "Colossians"],
+      ["1Ts", "1 Thessalonians"],
       ["1 Thess.", "1 Thessalonians"],
+      ["2Ts", "2 Thessalonians"],
       ["2 Thess.", "2 Thessalonians"],
+      ["1Ti", "1 Timothy"],
       ["1 Tim.", "1 Timothy"],
+      ["2Ti", "2 Timothy"],
       ["2 Tim.", "2 Timothy"],
       ["Tit.", "Titus"],
       ["Phm.", "Philemon"],
       ["Heb.", "Hebrews"],
       ["Jas.", "James"],
+      ["1Pe", "1 Peter"],
       ["1 Pet.", "1 Peter"],
+      ["2Pe", "2 Peter"],
       ["2 Pet.", "2 Peter"],
       ["1 Jn.", "1 John"],
       ["2 John", "2 John"],
       ["3 Jn.", "3 John"],
+      ["Jud.", "Jude"],
       ["Rev.", "Revelation"],
       ["Apocalypse", "Revelation"]
     ] as const;

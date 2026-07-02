@@ -180,7 +180,7 @@ h1 {
   margin: 0 auto;
 }
 
-.search-form label {
+.search-form > label {
   display: block;
   margin-bottom: 10px;
   color: var(--ink);
@@ -191,7 +191,8 @@ h1 {
 
 .search-row {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
   gap: 12px;
   border: 1px solid var(--line-dark);
   border-radius: 999px;
@@ -232,6 +233,117 @@ h1 {
 
 .search-row button:hover {
   background: var(--navy-soft);
+}
+
+.source-filter-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  min-height: 54px;
+}
+
+.search-row .source-filter-trigger {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  min-height: 42px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0;
+  background: transparent;
+  color: var(--muted-ink);
+}
+
+.search-row .source-filter-trigger:hover,
+.search-row .source-filter-trigger:focus-visible,
+.search-row .source-filter-trigger.active {
+  border-color: var(--line-dark);
+  background: var(--paper);
+  color: var(--navy);
+}
+
+.source-filter-trigger svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.source-filter-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--navy);
+}
+
+.source-filter-dropdown {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 0;
+  right: auto;
+  z-index: 5;
+  min-width: 230px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  background: var(--paper-strong);
+  box-shadow: 0 16px 40px rgb(31 54 92 / 14%);
+  text-align: left;
+}
+
+.source-filter-dropdown p {
+  margin: 0 0 8px;
+  color: var(--faint-ink);
+  font-family: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.source-filter-option {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 34px;
+  border-radius: 6px;
+  padding: 4px 6px;
+  line-height: 1.2;
+  text-align: left;
+  color: var(--ink);
+  font-size: 0.93rem;
+  cursor: pointer;
+}
+
+.source-filter-option:hover {
+  background: var(--paper-muted);
+}
+
+.source-filter-option input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--navy);
+}
+
+.source-filter-option span {
+  display: inline-block;
+  flex: 1 1 auto;
+  min-width: 0;
+  line-height: 1.2;
+  text-align: left;
+  white-space: nowrap;
 }
 
 .basic-beliefs {
@@ -816,6 +928,64 @@ h1 {
   margin-bottom: 0;
 }
 
+.source-text h1,
+.source-text h2,
+.source-text h3,
+.source-text h4 {
+  margin: 26px 0 12px;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.source-text h1:first-child,
+.source-text h2:first-child,
+.source-text h3:first-child,
+.source-text h4:first-child {
+  margin-top: 0;
+}
+
+.source-text h1 {
+  font-size: 1.6rem;
+}
+
+.source-text h2 {
+  font-size: 1.45rem;
+}
+
+.source-text h3 {
+  font-size: 1.2rem;
+}
+
+.source-text .with-divider {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+
+.source-text h4 {
+  font-size: 1.05rem;
+}
+
+.source-text blockquote {
+  margin: 14px 0 18px;
+  border-left: 3px solid var(--navy);
+  padding-left: 16px;
+  color: var(--muted-ink);
+}
+
+.source-text ul,
+.source-text ol {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+
+.source-text code {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1px 5px;
+  background: rgba(255, 255, 255, 0.65);
+  font-size: 0.94em;
+}
+
 .nearby-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -873,14 +1043,26 @@ h1 {
   }
 
   .search-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr auto;
     border-radius: 24px;
     padding: 8px;
   }
 
-  .search-row input,
-  .search-row button {
+  .search-row input {
     width: 100%;
+  }
+
+  .search-row > button[type="submit"] {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .search-row .source-filter-trigger {
+    width: 42px;
+  }
+
+  .source-filter-dropdown {
+    left: 0;
   }
 
   .results-summary,

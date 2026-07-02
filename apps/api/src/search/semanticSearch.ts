@@ -1,8 +1,15 @@
 import { sql } from "drizzle-orm";
-import type { SearchQuery, SearchResponse } from "@truth-search/shared";
+import { normalizeSourceFilters, type SearchQuery, type SearchResponse } from "@truth-search/shared";
 import { getDatabase } from "../db/client.js";
 import { createEmbeddingService } from "../embeddings/index.js";
 import { formatVector } from "../embeddings/reindexEmbeddings.js";
+import { buildSourceProfileFilterSql } from "./sourceFilters.js";
+
+const TJC_ORG_BASIC_BELIEF_SOURCE_LABEL = "Basic belief, IA site";
+const TJC_ORG_BASIC_BELIEF_SOURCE_URL = "https://tjc.org/intro-to-basic-beliefs/";
+const OFFERING_FEAST_SOURCE_LABEL = "Offering and Feast, IA site";
+const OFFERING_FEAST_SOURCE_URL =
+  "https://ia.tjc.org/elibrary/ContentDetail.aspx?ItemID=14133&TOC=14133;14116;14117;14118;14119;14120;14121;14122;14124;14125;14126;14129;14130;14131&langid=1";
 
 type SemanticSearchRow = {
   chunkId: string;
@@ -28,6 +35,7 @@ export async function searchSemanticDocuments(query: SearchQuery): Promise<Searc
   const { db } = getDatabase();
   const embeddingService = createEmbeddingService();
   const queryEmbedding = await embeddingService.embedText(query.q);
+  const sourceProfileFilter = buildSourceProfileFilterSql(normalizeSourceFilters(query.sourceFilters));
 
   const rows = await db.execute<SemanticSearchRow>(sql`
     select
@@ -44,14 +52,15 @@ export async function searchSemanticDocuments(query: SearchQuery): Promise<Searc
       c.metadata ->> 'source_type' as "sourceType",
       c.metadata ->> 'source_name' as "sourceName",
       c.metadata ->> 'source_priority' as "sourcePriority",
-      c.metadata ->> 'source_label' as "sourceLabel",
-      c.metadata ->> 'source_url' as "sourceUrl",
+      ${canonicalSourceLabelSql()} as "sourceLabel",
+      ${canonicalSourceUrlSql()} as "sourceUrl",
       c.keywords,
       c.embedding <=> ${formatVector(queryEmbedding)}::vector as distance
     from chunks c
     inner join documents d on d.id = c.document_id
     where c.embedding is not null
       and coalesce(c.metadata ->> 'unit_type', '') not in ('book_introduction', 'guide_topic')
+      and ${sourceProfileFilter}
     order by c.embedding <=> ${formatVector(queryEmbedding)}::vector, "documentTitle" asc, "chunkId" asc
     limit ${query.limit}
   `);
@@ -89,4 +98,31 @@ export async function searchSemanticDocuments(query: SearchQuery): Promise<Searc
     featuredResults: [],
     results
   };
+}
+
+function canonicalSourceLabelSql() {
+  return sql`
+    coalesce(
+      c.metadata ->> 'source_line',
+      c.metadata ->> 'source_label',
+      case
+        when c.metadata ->> 'profile' = 'tjc_org_article' then ${TJC_ORG_BASIC_BELIEF_SOURCE_LABEL}
+        when c.metadata ->> 'profile' = 'offering_feast' then ${OFFERING_FEAST_SOURCE_LABEL}
+        else null
+      end
+    )
+  `;
+}
+
+function canonicalSourceUrlSql() {
+  return sql`
+    coalesce(
+      c.metadata ->> 'source_url',
+      case
+        when c.metadata ->> 'profile' = 'tjc_org_article' then ${TJC_ORG_BASIC_BELIEF_SOURCE_URL}
+        when c.metadata ->> 'profile' = 'offering_feast' then ${OFFERING_FEAST_SOURCE_URL}
+        else null
+      end
+    )
+  `;
 }

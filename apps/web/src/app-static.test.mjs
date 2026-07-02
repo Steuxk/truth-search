@@ -44,3 +44,59 @@ describe("Bible Study Guide topic UI", () => {
     assert.equal(styles.includes(".guide-topic-list"), true);
   });
 });
+
+describe("source text rendering", () => {
+  it("does not hardcode belief article dividers to one sample heading", async () => {
+    const appSource = await readFile(join(srcDir, "App.tsx"), "utf8");
+
+    assert.equal(appSource.includes('content === "A Day of Rest"'), false);
+    assert.equal(appSource.includes("headingIndex > 0 ? \"with-divider\""), true);
+  });
+
+  it("links known external source details through the shared View source CTA", async () => {
+    const appSource = await readFile(join(srcDir, "App.tsx"), "utf8");
+
+    assert.equal(appSource.includes("basicBeliefSourceLine"), true);
+    assert.equal(appSource.includes("Basic belief, IA site"), true);
+    assert.equal(appSource.includes("basicBeliefSourceUrl"), true);
+    assert.equal(appSource.includes("https://tjc.org/intro-to-basic-beliefs/"), true);
+    assert.equal(appSource.includes("offeringFeastSourceUrl"), true);
+    assert.equal(appSource.includes("ContentDetail.aspx?ItemID=14133"), true);
+    assert.equal(appSource.includes("sourceUrl ? ("), true);
+    assert.equal(appSource.includes("View source"), true);
+  });
+
+  it("renders common Markdown formatting in source details", async () => {
+    const appSource = await readFile(join(srcDir, "App.tsx"), "utf8");
+    const styles = await readFile(join(srcDir, "styles.css"), "utf8");
+
+    assert.equal(appSource.includes("renderInlineMarkdown"), true);
+    assert.equal(appSource.includes("<ol key={key}>"), true);
+    assert.equal(appSource.includes("<strong"), true);
+    assert.equal(appSource.includes("<code"), true);
+    assert.equal(styles.includes(".source-text ol"), true);
+    assert.equal(styles.includes(".source-text code"), true);
+  });
+});
+
+describe("source filter UI", () => {
+  it("renders a subtle source-filter menu inside the search row", async () => {
+    const appSource = await readFile(join(srcDir, "App.tsx"), "utf8");
+
+    assert.equal(appSource.includes("SourceFilterMenu"), true);
+    assert.equal(appSource.includes('aria-label="Filter sources"'), true);
+    assert.equal(appSource.includes("Filter sources:"), true);
+    assert.equal(appSource.includes("SOURCE_FILTERS.map"), true);
+    assert.equal(appSource.includes('searchUrl.searchParams.set("sources"'), true);
+    assert.equal(appSource.includes("parseSourceFiltersFromLocation"), true);
+  });
+
+  it("keeps source-filter styles compact and tied to the search bar", async () => {
+    const styles = await readFile(join(srcDir, "styles.css"), "utf8");
+
+    assert.equal(styles.includes(".source-filter-trigger"), true);
+    assert.equal(styles.includes(".source-filter-dropdown"), true);
+    assert.equal(styles.includes("grid-template-columns: 1fr auto auto"), true);
+    assert.equal(styles.includes(".source-filter-dot"), true);
+  });
+});

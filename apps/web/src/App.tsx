@@ -1,9 +1,13 @@
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, useEffect, useRef, useState, type ReactNode } from "react";
 import {
+  getSourceFilterLabels,
+  normalizeSourceFilters,
   chunkDetailResponseSchema,
   documentDetailResponseSchema,
   documentsListResponseSchema,
   searchResponseSchema,
+  SOURCE_FILTERS,
+  toggleSourceFilter,
   truncateWords,
   type BibleBookIntroduction,
   type BibleStudyGuideTopic,
@@ -11,6 +15,7 @@ import {
   type ChunkDetailResponse,
   type DocumentDetailResponse,
   type DocumentSummary,
+  type SourceFilterId,
   type SearchResult
 } from "@truth-search/shared";
 
@@ -27,6 +32,11 @@ const basicBeliefs = [
   "Coming of Christ"
 ];
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:3001";
+const basicBeliefSourceLine = "Basic belief, IA site";
+const basicBeliefSourceUrl = "https://tjc.org/intro-to-basic-beliefs/";
+const offeringFeastSourceLine = "Offering and Feast, IA site";
+const offeringFeastSourceUrl =
+  "https://ia.tjc.org/elibrary/ContentDetail.aspx?ItemID=14133&TOC=14133;14116;14117;14118;14119;14120;14121;14122;14124;14125;14126;14129;14130;14131&langid=1";
 
 type View = "search" | "documents" | "document-detail" | "chunk-detail";
 type LoadStatus = "idle" | "loading" | "success" | "error";
@@ -34,6 +44,7 @@ type SearchNavigationContext = {
   query: string;
   rank: number;
   limit: number;
+  sourceFilters: SourceFilterId[];
 };
 
 export function App() {
@@ -46,6 +57,7 @@ export function App() {
   const [resultCount, setResultCount] = useState(0);
   const [searchStatus, setSearchStatus] = useState<LoadStatus>("idle");
   const [searchError, setSearchError] = useState("");
+  const [selectedSourceFilters, setSelectedSourceFilters] = useState<SourceFilterId[]>(["all"]);
 
   const [documents, setDocuments] = useState<DocumentSummary[]>([]);
   const [documentsStatus, setDocumentsStatus] = useState<LoadStatus>("idle");
@@ -91,7 +103,8 @@ export function App() {
         ? {
             query: location.searchParams.get("q") ?? "",
             rank: parsePositiveInteger(location.searchParams.get("rank"), 1),
-            limit: parsePositiveInteger(location.searchParams.get("limit"), 20)
+            limit: parsePositiveInteger(location.searchParams.get("limit"), 20),
+            sourceFilters: parseSourceFiltersFromLocation(location)
           }
         : undefined;
 
@@ -101,16 +114,22 @@ export function App() {
 
     const urlQuery = location.searchParams.get("q");
     if ((location.pathname === "/search" || location.pathname === "/") && urlQuery) {
-      await runSearch(urlQuery, options);
+      await runSearch(urlQuery, options, parseSourceFiltersFromLocation(location));
       return;
     }
 
     setView("search");
   }
 
-  async function runSearch(nextQuery: string, options: { replaceHistory?: boolean } = {}) {
+  async function runSearch(
+    nextQuery: string,
+    options: { replaceHistory?: boolean } = {},
+    nextSourceFilters: SourceFilterId[] = selectedSourceFilters
+  ) {
     const trimmedQuery = nextQuery.trim();
+    const normalizedSourceFilters = normalizeSourceFilters(nextSourceFilters);
     setQuery(nextQuery);
+    setSelectedSourceFilters(normalizedSourceFilters);
 
     if (!trimmedQuery) {
       setResults([]);
@@ -126,11 +145,16 @@ export function App() {
     setSearchStatus("loading");
     setSearchError("");
     setView("search");
-    writeLocation(`/search?q=${encodeURIComponent(trimmedQuery)}`, options.replaceHistory);
+    writeLocation(buildSearchPath(trimmedQuery, normalizedSourceFilters), options.replaceHistory);
 
     try {
       const searchUrl = new URL("/search", apiBaseUrl);
       searchUrl.searchParams.set("q", trimmedQuery);
+      const sourcesParam = buildSourcesParam(normalizedSourceFilters);
+
+      if (sourcesParam) {
+        searchUrl.searchParams.set("sources", sourcesParam);
+      }
 
       const response = await fetch(searchUrl);
 
@@ -205,6 +229,10 @@ export function App() {
     searchContext?: SearchNavigationContext,
     options: { replaceHistory?: boolean } = {}
   ) {
+    if (searchContext) {
+      setSelectedSourceFilters(normalizeSourceFilters(searchContext.sourceFilters));
+    }
+
     setChunkBackView(backView);
     setView("chunk-detail");
     setChunkStatus("loading");
@@ -219,6 +247,11 @@ export function App() {
         chunkUrl.searchParams.set("q", searchContext.query);
         chunkUrl.searchParams.set("rank", String(searchContext.rank));
         chunkUrl.searchParams.set("limit", String(searchContext.limit));
+        const sourcesParam = buildSourcesParam(searchContext.sourceFilters);
+
+        if (sourcesParam) {
+          chunkUrl.searchParams.set("sources", sourcesParam);
+        }
       }
 
       const response = await fetch(chunkUrl);
@@ -245,6 +278,7 @@ export function App() {
     setResultCount(0);
     setSearchStatus("idle");
     setSearchError("");
+    setSelectedSourceFilters(["all"]);
     setView("search");
     writeLocation("/");
   }
@@ -291,7 +325,9 @@ export function App() {
             query={query}
             resultCount={resultCount}
             results={results}
-            runSearch={runSearch}
+            runSearch={(nextQuery) => runSearch(nextQuery)}
+            selectedSourceFilters={selectedSourceFilters}
+            setSelectedSourceFilters={setSelectedSourceFilters}
             setQuery={setQuery}
             status={searchStatus}
             onOpenChunk={(chunkId, searchContext) => void openChunk(chunkId, "search", searchContext)}
@@ -324,8 +360,8 @@ export function App() {
             errorMessage={chunkError}
             onBack={() => {
               if (chunkDetail?.searchContext) {
-                writeLocation(`/search?q=${encodeURIComponent(chunkDetail.searchContext.query)}`);
-                void runSearch(chunkDetail.searchContext.query, { replaceHistory: true });
+                writeLocation(buildSearchPath(chunkDetail.searchContext.query, selectedSourceFilters));
+                void runSearch(chunkDetail.searchContext.query, { replaceHistory: true }, selectedSourceFilters);
                 return;
               }
 
@@ -337,7 +373,8 @@ export function App() {
               void openChunk(result.chunkId, "search", {
                 query: chunkDetail?.searchContext?.query ?? query,
                 rank,
-                limit: chunkDetail?.searchContext?.resultCount ?? resultCount
+                limit: chunkDetail?.searchContext?.resultCount ?? resultCount,
+                sourceFilters: selectedSourceFilters
               })
             }
             status={chunkStatus}
@@ -359,6 +396,8 @@ type SearchViewProps = {
   resultCount: number;
   results: SearchResult[];
   runSearch: (query: string) => Promise<void>;
+  selectedSourceFilters: SourceFilterId[];
+  setSelectedSourceFilters: (sourceFilters: SourceFilterId[]) => void;
   setQuery: (query: string) => void;
   status: LoadStatus;
   onOpenChunk: (chunkId: string, searchContext: SearchNavigationContext) => void;
@@ -374,6 +413,8 @@ function SearchView({
   resultCount,
   results,
   runSearch,
+  selectedSourceFilters,
+  setSelectedSourceFilters,
   setQuery,
   status,
   onOpenChunk
@@ -396,6 +437,10 @@ function SearchView({
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Try foot washing, baptism, or Sabbath"
           />
+          <SourceFilterMenu
+            selectedSourceFilters={selectedSourceFilters}
+            onChange={setSelectedSourceFilters}
+          />
           <button type="submit">Search</button>
         </div>
       </form>
@@ -410,6 +455,7 @@ function SearchView({
         query={query}
         resultCount={resultCount}
         results={results}
+        selectedSourceFilters={selectedSourceFilters}
         status={status}
         onOpenChunk={onOpenChunk}
       />
@@ -418,6 +464,86 @@ function SearchView({
 
       <SearchFooter />
     </>
+  );
+}
+
+function SourceFilterMenu({
+  selectedSourceFilters,
+  onChange
+}: {
+  selectedSourceFilters: SourceFilterId[];
+  onChange: (sourceFilters: SourceFilterId[]) => void;
+}) {
+  const [isOpen, setIsOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement | null>(null);
+  const normalizedFilters = normalizeSourceFilters(selectedSourceFilters);
+  const hasActiveFilters = !normalizedFilters.includes("all");
+
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+
+    function handlePointerDown(event: MouseEvent) {
+      if (event.target instanceof Node && menuRef.current?.contains(event.target)) {
+        return;
+      }
+
+      setIsOpen(false);
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+      }
+    }
+    function handleSubmit() {
+      setIsOpen(false);
+    }
+
+    const form = menuRef.current?.closest("form");
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    form?.addEventListener("submit", handleSubmit);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+      form?.removeEventListener("submit", handleSubmit);
+    };
+  }, [isOpen]);
+
+  return (
+    <div className="source-filter-menu" ref={menuRef}>
+      <button
+        className={hasActiveFilters ? "source-filter-trigger active" : "source-filter-trigger"}
+        type="button"
+        aria-label="Filter sources"
+        aria-haspopup="menu"
+        aria-expanded={isOpen}
+        onClick={() => setIsOpen((current) => !current)}
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+          <path d="M4 6h16M7 12h10M10 18h4" />
+        </svg>
+        {hasActiveFilters ? <span className="source-filter-dot" aria-hidden="true" /> : null}
+      </button>
+
+      {isOpen ? (
+        <div className="source-filter-dropdown" role="menu" aria-label="Source filters">
+          <p>Filter sources:</p>
+          {SOURCE_FILTERS.map((filter) => (
+            <label key={filter.id} className="source-filter-option" role="menuitemcheckbox" aria-checked={normalizedFilters.includes(filter.id)}>
+              <input
+                type="checkbox"
+                checked={normalizedFilters.includes(filter.id)}
+                onChange={() => onChange(toggleSourceFilter(normalizedFilters, filter.id))}
+              />
+              <span>{filter.label}</span>
+            </label>
+          ))}
+        </div>
+      ) : null}
+    </div>
   );
 }
 
@@ -454,6 +580,7 @@ type SearchResultsProps = {
   query: string;
   resultCount: number;
   results: SearchResult[];
+  selectedSourceFilters: SourceFilterId[];
   status: LoadStatus;
   onOpenChunk: (chunkId: string, searchContext: SearchNavigationContext) => void;
 };
@@ -466,9 +593,14 @@ function SearchResults({
   query,
   resultCount,
   results,
+  selectedSourceFilters,
   status,
   onOpenChunk
 }: SearchResultsProps) {
+  const normalizedSourceFilters = normalizeSourceFilters(selectedSourceFilters);
+  const hasActiveSourceFilters = !normalizedSourceFilters.includes("all");
+  const sourceFilterSummary = getSourceFilterLabels(normalizedSourceFilters).join(" and ");
+
   if (status === "idle") {
     return null;
   }
@@ -482,7 +614,13 @@ function SearchResults({
   }
 
   if (!bookIntroduction && guideTopics.length === 0 && featuredResults.length === 0 && results.length === 0) {
-    return <p className="notice-state">No results found. Try a related word or phrase from the source document.</p>;
+    return (
+      <p className="notice-state">
+        {hasActiveSourceFilters
+          ? "No results found in the selected sources. Switch back to all sources or try a related word."
+          : "No results found. Try a related word or phrase from the source document."}
+      </p>
+    );
   }
 
   return (
@@ -491,7 +629,7 @@ function SearchResults({
         <h2>
           {resultCount} result{resultCount === 1 ? "" : "s"}
         </h2>
-        <p>Hybrid ranking from imported source chunks</p>
+        <p>{hasActiveSourceFilters ? `Searching ${sourceFilterSummary}` : "Hybrid ranking from imported source chunks"}</p>
       </div>
 
       {guideTopics.length > 0 ? <GuideTopicsSection guideTopics={guideTopics} query={query} /> : null}
@@ -501,8 +639,8 @@ function SearchResults({
       {featuredResults.length > 0 ? (
         <section className="featured-results" aria-label="Official IA source results">
           <div>
-            <p className="eyebrow">Official / IA Source</p>
-            <h2>Featured from tjc.org</h2>
+            <p className="eyebrow">Official source</p>
+            <h2>Featured result</h2>
           </div>
           <div className="result-list">
             {featuredResults.map((result, index) => (
@@ -512,6 +650,7 @@ function SearchResults({
                 resultCount={resultCount}
                 resultIndex={index}
                 query={query}
+                sourceFilters={normalizedSourceFilters}
                 onOpenChunk={onOpenChunk}
                 featured
               />
@@ -530,6 +669,7 @@ function SearchResults({
             resultCount={resultCount}
             resultIndex={featuredResults.length + index}
             query={query}
+            sourceFilters={normalizedSourceFilters}
             onOpenChunk={onOpenChunk}
           />
         ))}
@@ -577,7 +717,8 @@ function BookIntroductionCard({ introduction }: { introduction: BibleBookIntrodu
     ["Author", introduction.author],
     ["Recipients", introduction.recipients],
     ["Date", introduction.date],
-    ["Purpose", introduction.purpose]
+    ["Purpose", introduction.purpose],
+    ["Setting", introduction.setting]
   ] as const;
   const modalOnlyFields = [introduction.uniqueCharacteristics, introduction.centralVerse, introduction.survey];
   const hasPreviewContent = previewFields.some(([, value]) => Boolean(value));
@@ -640,6 +781,7 @@ function BookIntroductionDialog({
     ["Recipients", introduction.recipients],
     ["Date", introduction.date],
     ["Purpose", introduction.purpose],
+    ["Setting", introduction.setting],
     ["Unique Characteristics", introduction.uniqueCharacteristics],
     ["Central Verse", introduction.centralVerse],
     ["Survey", introduction.survey]
@@ -746,7 +888,8 @@ function SearchResultCard({
   query,
   result,
   resultCount,
-  resultIndex
+  resultIndex,
+  sourceFilters
 }: {
   featured?: boolean;
   onOpenChunk: (chunkId: string, searchContext: SearchNavigationContext) => void;
@@ -754,6 +897,7 @@ function SearchResultCard({
   result: SearchResult;
   resultCount: number;
   resultIndex: number;
+  sourceFilters: SourceFilterId[];
 }) {
   return (
     <article className={featured ? "result-card featured-card" : "result-card"}>
@@ -775,7 +919,8 @@ function SearchResultCard({
           onOpenChunk(result.chunkId, {
             query,
             rank: resultIndex + 1,
-            limit: resultCount || 20
+            limit: resultCount || 20,
+            sourceFilters
           })
         }
       >
@@ -906,6 +1051,7 @@ function ChunkDetailView({
   onOpenNearbySearch
 }: ChunkDetailViewProps) {
   const searchContext = detail?.searchContext ?? null;
+  const sourceUrl = detail ? getChunkExternalSourceUrl(detail.chunk) : null;
 
   return (
     <section className="stacked-view" aria-label="Chunk context">
@@ -929,15 +1075,19 @@ function ChunkDetailView({
             <p className="source-line">
               {formatChunkSourceLine(detail.chunk, detail.document.title, [detail.document.documentType, detail.document.date])}
             </p>
-            <button className="secondary-button" type="button" onClick={() => onOpenDocument(detail.document.id)}>
-              Open document
-            </button>
+            {sourceUrl ? (
+              <a className="context-link" href={sourceUrl} target="_blank" rel="noopener noreferrer">
+                View source
+              </a>
+            ) : (
+              <button className="secondary-button" type="button" onClick={() => onOpenDocument(detail.document.id)}>
+                Open document
+              </button>
+            )}
           </div>
 
           <article className="source-text">
-            {detail.chunk.chunkText.split(/\n{2,}/).map((paragraph, index) => (
-              <p key={`${paragraph.slice(0, 20)}-${index}`}>{paragraph}</p>
-            ))}
+            {renderSourceText(detail.chunk.chunkText)}
           </article>
 
           <ChunkTags chunk={detail.chunk} />
@@ -1118,6 +1268,131 @@ function renderParagraphs(text: string) {
   return text.split(/\n{2,}/).map((paragraph, index) => <p key={`${paragraph.slice(0, 20)}-${index}`}>{paragraph}</p>);
 }
 
+function renderSourceText(text: string) {
+  const blocks = text
+    .trim()
+    .replace(/(^|\n)(#{1,6}\s+[^\n]+)(?=\n|$)/g, "\n\n$2\n\n")
+    .replace(/(^|\n)((?:\d+\.\s+[^\n]+(?:\n|$))+)/g, "\n\n$2\n")
+    .replace(/(^|\n)((?:[-*]\s+[^\n]+(?:\n|$))+)/g, "\n\n$2\n")
+    .replace(/(^|\n)((?:>\s+[^\n]+(?:\n|$))+)/g, "\n\n$2\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim()
+    .split(/\n{2,}/)
+    .filter(Boolean);
+  let headingIndex = 0;
+
+  return blocks.map((block, index) => {
+    const key = `${block.slice(0, 20)}-${index}`;
+    const headingMatch = /^(#{1,6})\s+(.+)$/.exec(block);
+
+    if (headingMatch) {
+      const level = headingMatch[1].length;
+      const content = headingMatch[2];
+      const headingClassName = headingIndex > 0 ? "with-divider" : undefined;
+      headingIndex += 1;
+
+      if (level === 1) {
+        return (
+          <h1 key={key} className={headingClassName}>
+            {renderInlineMarkdown(content)}
+          </h1>
+        );
+      }
+
+      if (level === 2) {
+        return (
+          <h2 key={key} className={headingClassName}>
+            {renderInlineMarkdown(content)}
+          </h2>
+        );
+      }
+
+      if (level === 3) {
+        return (
+          <h3 key={key} className={headingClassName}>
+            {renderInlineMarkdown(content)}
+          </h3>
+        );
+      }
+
+      return (
+        <h4 key={key} className={headingClassName}>
+          {renderInlineMarkdown(content)}
+        </h4>
+      );
+    }
+
+    if (block.startsWith("> ")) {
+      return <blockquote key={key}>{renderInlineMarkdown(block.replace(/^>\s+/gm, ""))}</blockquote>;
+    }
+
+    if (/^[-*]\s+/m.test(block)) {
+      return (
+        <ul key={key}>
+          {block
+            .split("\n")
+            .map((item) => item.replace(/^[-*]\s+/, "").trim())
+            .filter(Boolean)
+            .map((item) => (
+              <li key={item}>{renderInlineMarkdown(item)}</li>
+            ))}
+        </ul>
+      );
+    }
+
+    if (/^\d+\.\s+/m.test(block)) {
+      return (
+        <ol key={key}>
+          {block
+            .split("\n")
+            .map((item) => item.replace(/^\d+\.\s+/, "").trim())
+            .filter(Boolean)
+            .map((item) => (
+              <li key={item}>{renderInlineMarkdown(item)}</li>
+            ))}
+        </ol>
+      );
+    }
+
+    return <p key={key}>{renderInlineMarkdown(block)}</p>;
+  });
+}
+
+function renderInlineMarkdown(text: string): ReactNode[] {
+  const nodes: ReactNode[] = [];
+  const pattern = /(\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|`([^`]+)`|\*\*([^*]+)\*\*|\*([^*]+)\*)/g;
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = pattern.exec(text))) {
+    if (match.index > lastIndex) {
+      nodes.push(text.slice(lastIndex, match.index));
+    }
+
+    if (match[2] && match[3]) {
+      nodes.push(
+        <a key={`${match.index}-link`} href={match[3]} target="_blank" rel="noopener noreferrer">
+          {match[2]}
+        </a>
+      );
+    } else if (match[4]) {
+      nodes.push(<code key={`${match.index}-code`}>{match[4]}</code>);
+    } else if (match[5]) {
+      nodes.push(<strong key={`${match.index}-strong`}>{match[5]}</strong>);
+    } else if (match[6]) {
+      nodes.push(<em key={`${match.index}-em`}>{match[6]}</em>);
+    }
+
+    lastIndex = pattern.lastIndex;
+  }
+
+  if (lastIndex < text.length) {
+    nodes.push(text.slice(lastIndex));
+  }
+
+  return nodes;
+}
+
 function truncateHighlightedText(text: string, maxCharacters: number) {
   const parts = text.split(/(\[\[|\]\])/);
   const segments: Array<{ highlighted: boolean; text: string }> = [];
@@ -1183,8 +1458,33 @@ function buildChunkPath(chunkId: string, searchContext?: SearchNavigationContext
     rank: String(searchContext.rank),
     limit: String(searchContext.limit)
   });
+  const sourcesParam = buildSourcesParam(searchContext.sourceFilters);
+
+  if (sourcesParam) {
+    params.set("sources", sourcesParam);
+  }
 
   return `${path}?${params.toString()}`;
+}
+
+function buildSearchPath(query: string, sourceFilters: SourceFilterId[]) {
+  const params = new URLSearchParams({ q: query });
+  const sourcesParam = buildSourcesParam(sourceFilters);
+
+  if (sourcesParam) {
+    params.set("sources", sourcesParam);
+  }
+
+  return `/search?${params.toString()}`;
+}
+
+function buildSourcesParam(sourceFilters: SourceFilterId[]) {
+  const normalizedSourceFilters = normalizeSourceFilters(sourceFilters);
+  return normalizedSourceFilters.includes("all") ? "" : normalizedSourceFilters.join(",");
+}
+
+function parseSourceFiltersFromLocation(location: URL) {
+  return normalizeSourceFilters(location.searchParams.get("sources"));
 }
 
 function parsePositiveInteger(value: string | null, fallback: number) {
@@ -1215,8 +1515,33 @@ function formatSearchResultSourceLine(result: SearchResult) {
 }
 
 function formatChunkSourceLine(chunk: ChunkContext, fallbackTitle: string, metadataParts: Array<string | null>) {
-  const sourceLabel = getStringMetadata(chunk.metadata, "source_label");
-  return sourceLabel ?? `${fallbackTitle}${formatMetadata(metadataParts)}`;
+  const sourceLine = getStringMetadata(chunk.metadata, "source_line") ?? getStringMetadata(chunk.metadata, "source_label");
+  const profile = getStringMetadata(chunk.metadata, "profile");
+
+  if (profile === "tjc_org_article") {
+    return sourceLine ?? basicBeliefSourceLine;
+  }
+
+  if (profile === "offering_feast") {
+    return sourceLine ?? offeringFeastSourceLine;
+  }
+
+  return sourceLine ?? `${fallbackTitle}${formatMetadata(metadataParts)}`;
+}
+
+function getChunkExternalSourceUrl(chunk: ChunkContext) {
+  const sourceUrl = getStringMetadata(chunk.metadata, "source_url");
+  const profile = getStringMetadata(chunk.metadata, "profile");
+
+  if (profile === "tjc_org_article") {
+    return sourceUrl ?? basicBeliefSourceUrl;
+  }
+
+  if (profile === "offering_feast") {
+    return sourceUrl ?? offeringFeastSourceUrl;
+  }
+
+  return sourceUrl;
 }
 
 function getStringMetadata(metadata: Record<string, unknown>, key: string) {
