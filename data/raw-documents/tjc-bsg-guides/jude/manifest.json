@@ -1,0 +1,38 @@
+{
+  "source": "tjc_bsg",
+  "guideTitle": "Jude",
+  "guideUrl": "https://bsg.tjc.org/tjc_bsg_guide/jude/",
+  "downloadedAt": "2026-06-29T14:25:27.224Z",
+  "outputDirectory": "data/raw-documents/tjc-bsg-guides/jude",
+  "pageCount": 4,
+  "pages": [
+    {
+      "order": 1,
+      "title": "Suggestions for Bible Study",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/jude/?type=suggest",
+      "fileName": "001-suggestions-for-bible-study.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/jude/001-suggestions-for-bible-study.html"
+    },
+    {
+      "order": 2,
+      "title": "Using This Guide",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/jude/?type=using",
+      "fileName": "002-using-this-guide.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/jude/002-using-this-guide.html"
+    },
+    {
+      "order": 3,
+      "title": "Keep Yourselves in the Love of God",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/jude/?type=intro",
+      "fileName": "003-keep-yourselves-in-the-love-of-god.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/jude/003-keep-yourselves-in-the-love-of-god.html"
+    },
+    {
+      "order": 4,
+      "title": "Keep Yourselves in the Love of God",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/jude-1/?guide_id=480",
+      "fileName": "004-keep-yourselves-in-the-love-of-god.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/jude/004-keep-yourselves-in-the-love-of-god.html"
+    }
+  ]
+}

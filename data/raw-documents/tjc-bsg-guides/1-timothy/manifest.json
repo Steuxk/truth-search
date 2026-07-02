@@ -1,0 +1,80 @@
+{
+  "source": "tjc_bsg",
+  "guideTitle": "1 Timothy",
+  "guideUrl": "https://bsg.tjc.org/tjc_bsg_guide/1-timothy/",
+  "downloadedAt": "2026-06-28T14:52:02.996Z",
+  "outputDirectory": "data/raw-documents/tjc-bsg-guides/1-timothy",
+  "pageCount": 10,
+  "pages": [
+    {
+      "order": 1,
+      "title": "Suggestions for Bible Study",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/1-timothy/?type=suggest",
+      "fileName": "001-suggestions-for-bible-study.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-timothy/001-suggestions-for-bible-study.html"
+    },
+    {
+      "order": 2,
+      "title": "Using This Guide",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/1-timothy/?type=using",
+      "fileName": "002-using-this-guide.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-timothy/002-using-this-guide.html"
+    },
+    {
+      "order": 3,
+      "title": "Wage the Good Warfare",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/1-timothy/?type=intro",
+      "fileName": "003-wage-the-good-warfare.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-timothy/003-wage-the-good-warfare.html"
+    },
+    {
+      "order": 4,
+      "title": "Ministry of the Gospel",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/1-timothy-13/?guide_id=513",
+      "fileName": "004-ministry-of-the-gospel.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-timothy/004-ministry-of-the-gospel.html"
+    },
+    {
+      "order": 5,
+      "title": "Prayer and Public Worship",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/1-timothy-14/?guide_id=513",
+      "fileName": "005-prayer-and-public-worship.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-timothy/005-prayer-and-public-worship.html"
+    },
+    {
+      "order": 6,
+      "title": "Church Ministers",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/1-timothy-4/?guide_id=513",
+      "fileName": "006-church-ministers.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-timothy/006-church-ministers.html"
+    },
+    {
+      "order": 7,
+      "title": "Sound Teaching and Example",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/1-timothy-5/?guide_id=513",
+      "fileName": "007-sound-teaching-and-example.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-timothy/007-sound-teaching-and-example.html"
+    },
+    {
+      "order": 8,
+      "title": "Pastoral Duties to Various Groups",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/1-timothy-6/?guide_id=513",
+      "fileName": "008-pastoral-duties-to-various-groups.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-timothy/008-pastoral-duties-to-various-groups.html"
+    },
+    {
+      "order": 9,
+      "title": "Closing Instructions",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/1-timothy-7/?guide_id=513",
+      "fileName": "009-closing-instructions.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-timothy/009-closing-instructions.html"
+    },
+    {
+      "order": 10,
+      "title": "References",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/1-timothy/?type=ref",
+      "fileName": "010-references.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-timothy/010-references.html"
+    }
+  ]
+}

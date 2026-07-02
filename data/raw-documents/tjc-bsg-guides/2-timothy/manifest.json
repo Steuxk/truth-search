@@ -1,0 +1,66 @@
+{
+  "source": "tjc_bsg",
+  "guideTitle": "2 Timothy",
+  "guideUrl": "https://bsg.tjc.org/tjc_bsg_guide/2-timothy/",
+  "downloadedAt": "2026-06-28T15:22:38.301Z",
+  "outputDirectory": "data/raw-documents/tjc-bsg-guides/2-timothy",
+  "pageCount": 8,
+  "pages": [
+    {
+      "order": 1,
+      "title": "Suggestions for Bible Study",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/2-timothy/?type=suggest",
+      "fileName": "001-suggestions-for-bible-study.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-timothy/001-suggestions-for-bible-study.html"
+    },
+    {
+      "order": 2,
+      "title": "Using This Guide",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/2-timothy/?type=using",
+      "fileName": "002-using-this-guide.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-timothy/002-using-this-guide.html"
+    },
+    {
+      "order": 3,
+      "title": "Preach the Word",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/2-timothy/?type=intro",
+      "fileName": "003-preach-the-word.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-timothy/003-preach-the-word.html"
+    },
+    {
+      "order": 4,
+      "title": "Be Not Ashamed of the Gospel",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/2-timothy-2/?guide_id=524",
+      "fileName": "004-be-not-ashamed-of-the-gospel.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-timothy/004-be-not-ashamed-of-the-gospel.html"
+    },
+    {
+      "order": 5,
+      "title": "A Good Worker of Jesus Christ",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/2-timothy-3/?guide_id=524",
+      "fileName": "005-a-good-worker-of-jesus-christ.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-timothy/005-a-good-worker-of-jesus-christ.html"
+    },
+    {
+      "order": 6,
+      "title": "Faithfulness in Perilous Times",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/2-timothy-4/?guide_id=524",
+      "fileName": "006-faithfulness-in-perilous-times.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-timothy/006-faithfulness-in-perilous-times.html"
+    },
+    {
+      "order": 7,
+      "title": "Parting Words",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/2-timothy-5/?guide_id=524",
+      "fileName": "007-parting-words.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-timothy/007-parting-words.html"
+    },
+    {
+      "order": 8,
+      "title": "References",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/2-timothy/?type=ref",
+      "fileName": "008-references.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-timothy/008-references.html"
+    }
+  ]
+}

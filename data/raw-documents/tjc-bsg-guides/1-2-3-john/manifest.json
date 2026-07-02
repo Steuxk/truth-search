@@ -1,0 +1,101 @@
+{
+  "source": "tjc_bsg",
+  "guideTitle": "1, 2, 3 John",
+  "guideUrl": "https://bsg.tjc.org/tjc_bsg_guide/1-2-3-john/",
+  "downloadedAt": "2026-06-29T13:10:40.214Z",
+  "outputDirectory": "data/raw-documents/tjc-bsg-guides/1-2-3-john",
+  "pageCount": 13,
+  "pages": [
+    {
+      "order": 1,
+      "title": "Suggestions for Bible Study",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/1-2-3-john/?type=suggest",
+      "fileName": "001-suggestions-for-bible-study.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-2-3-john/001-suggestions-for-bible-study.html"
+    },
+    {
+      "order": 2,
+      "title": "Using This Guide",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/1-2-3-john/?type=using",
+      "fileName": "002-using-this-guide.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-2-3-john/002-using-this-guide.html"
+    },
+    {
+      "order": 3,
+      "title": "Fellowship with God",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/1-2-3-john/?type=intro",
+      "fileName": "003-fellowship-with-god.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-2-3-john/003-fellowship-with-god.html"
+    },
+    {
+      "order": 4,
+      "title": "Fellowship through the Word of Life",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/1-john-2/?guide_id=481",
+      "fileName": "004-fellowship-through-the-word-of-life.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-2-3-john/004-fellowship-through-the-word-of-life.html"
+    },
+    {
+      "order": 5,
+      "title": "Walking in the Light",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/1-john-3/?guide_id=481",
+      "fileName": "005-walking-in-the-light.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-2-3-john/005-walking-in-the-light.html"
+    },
+    {
+      "order": 6,
+      "title": "Abiding in Christ",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/1-john-4/?guide_id=481",
+      "fileName": "006-abiding-in-christ.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-2-3-john/006-abiding-in-christ.html"
+    },
+    {
+      "order": 7,
+      "title": "Warnings against the Antichrist",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/1-john-5/?guide_id=481",
+      "fileName": "007-warnings-against-the-antichrist.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-2-3-john/007-warnings-against-the-antichrist.html"
+    },
+    {
+      "order": 8,
+      "title": "Beloved Children of God (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/1-john-6/?guide_id=481",
+      "fileName": "008-beloved-children-of-god-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-2-3-john/008-beloved-children-of-god-1.html"
+    },
+    {
+      "order": 9,
+      "title": "Beloved Children of God (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/1-john-7/?guide_id=481",
+      "fileName": "009-beloved-children-of-god-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-2-3-john/009-beloved-children-of-god-2.html"
+    },
+    {
+      "order": 10,
+      "title": "Truth and Love",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/1-john-8/?guide_id=481",
+      "fileName": "010-truth-and-love.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-2-3-john/010-truth-and-love.html"
+    },
+    {
+      "order": 11,
+      "title": "Eternal Life in Jesus Christ",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/1-john-9/?guide_id=481",
+      "fileName": "011-eternal-life-in-jesus-christ.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-2-3-john/011-eternal-life-in-jesus-christ.html"
+    },
+    {
+      "order": 12,
+      "title": "Truth and the Believer",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/2-john-1/?guide_id=481",
+      "fileName": "012-truth-and-the-believer.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-2-3-john/012-truth-and-the-believer.html"
+    },
+    {
+      "order": 13,
+      "title": "Fellow Workers for the Truth",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/3-john-1/?guide_id=481",
+      "fileName": "013-fellow-workers-for-the-truth.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-2-3-john/013-fellow-workers-for-the-truth.html"
+    }
+  ]
+}

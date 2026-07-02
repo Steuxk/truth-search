@@ -1,0 +1,66 @@
+{
+  "source": "tjc_bsg",
+  "guideTitle": "Colossians",
+  "guideUrl": "https://bsg.tjc.org/tjc_bsg_guide/colossians/",
+  "downloadedAt": "2026-06-28T10:44:01.360Z",
+  "outputDirectory": "data/raw-documents/tjc-bsg-guides/colossians",
+  "pageCount": 8,
+  "pages": [
+    {
+      "order": 1,
+      "title": "Suggestions for Bible Study",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/colossians/?type=suggest",
+      "fileName": "001-suggestions-for-bible-study.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/colossians/001-suggestions-for-bible-study.html"
+    },
+    {
+      "order": 2,
+      "title": "Using This Guide",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/colossians/?type=using",
+      "fileName": "002-using-this-guide.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/colossians/002-using-this-guide.html"
+    },
+    {
+      "order": 3,
+      "title": "Christ Is All and in All",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/colossians/?type=intro",
+      "fileName": "003-christ-is-all-and-in-all.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/colossians/003-christ-is-all-and-in-all.html"
+    },
+    {
+      "order": 4,
+      "title": "Thanksgiving and Intercession",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/colossians-2/?guide_id=555",
+      "fileName": "004-thanksgiving-and-intercession.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/colossians/004-thanksgiving-and-intercession.html"
+    },
+    {
+      "order": 5,
+      "title": "The Preeminence of Christ",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/colossians-3/?guide_id=555",
+      "fileName": "005-the-preeminence-of-christ.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/colossians/005-the-preeminence-of-christ.html"
+    },
+    {
+      "order": 6,
+      "title": "Guarding against Deception",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/colossians-4/?guide_id=555",
+      "fileName": "006-guarding-against-deception.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/colossians/006-guarding-against-deception.html"
+    },
+    {
+      "order": 7,
+      "title": "The Christian Life",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/colossians-5/?guide_id=555",
+      "fileName": "007-the-christian-life.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/colossians/007-the-christian-life.html"
+    },
+    {
+      "order": 8,
+      "title": "Christian Daily Living and Final Greetings",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/colossians-6/?guide_id=555",
+      "fileName": "008-christian-daily-living-and-final-greetings.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/colossians/008-christian-daily-living-and-final-greetings.html"
+    }
+  ]
+}

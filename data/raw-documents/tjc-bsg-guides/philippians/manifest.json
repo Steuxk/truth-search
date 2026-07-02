@@ -1,0 +1,80 @@
+{
+  "source": "tjc_bsg",
+  "guideTitle": "Philippians",
+  "guideUrl": "https://bsg.tjc.org/tjc_bsg_guide/philippians/",
+  "downloadedAt": "2026-06-28T09:10:39.990Z",
+  "outputDirectory": "data/raw-documents/tjc-bsg-guides/philippians",
+  "pageCount": 10,
+  "pages": [
+    {
+      "order": 1,
+      "title": "Suggestions for Bible Study",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/philippians/?type=suggest",
+      "fileName": "001-suggestions-for-bible-study.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/philippians/001-suggestions-for-bible-study.html"
+    },
+    {
+      "order": 2,
+      "title": "Using This Guide",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/philippians/?type=using",
+      "fileName": "002-using-this-guide.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/philippians/002-using-this-guide.html"
+    },
+    {
+      "order": 3,
+      "title": "Joy in Christ",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/philippians/?type=intro",
+      "fileName": "003-joy-in-christ.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/philippians/003-joy-in-christ.html"
+    },
+    {
+      "order": 4,
+      "title": "“I Have You in My Heart”",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/philippians-2/?guide_id=539",
+      "fileName": "004-i-have-you-in-my-heart.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/philippians/004-i-have-you-in-my-heart.html"
+    },
+    {
+      "order": 5,
+      "title": "“To Live Is Christ”",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/philippians-3/?guide_id=539",
+      "fileName": "005-to-live-is-christ.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/philippians/005-to-live-is-christ.html"
+    },
+    {
+      "order": 6,
+      "title": "“Let Your Conduct Be Worthy of the Gospel of Christ” (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/philippians-4/?guide_id=539",
+      "fileName": "006-let-your-conduct-be-worthy-of-the-gospel-of-christ-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/philippians/006-let-your-conduct-be-worthy-of-the-gospel-of-christ-1.html"
+    },
+    {
+      "order": 7,
+      "title": "“Let Your Conduct Be Worthy of the Gospel of Christ” (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/philippians-5/?guide_id=539",
+      "fileName": "007-let-your-conduct-be-worthy-of-the-gospel-of-christ-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/philippians/007-let-your-conduct-be-worthy-of-the-gospel-of-christ-2.html"
+    },
+    {
+      "order": 8,
+      "title": "“That I May Gain Christ”",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/philippians-6/?guide_id=539",
+      "fileName": "008-that-i-may-gain-christ.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/philippians/008-that-i-may-gain-christ.html"
+    },
+    {
+      "order": 9,
+      "title": "“Rejoice in the Lord”",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/philippians-7/?guide_id=539",
+      "fileName": "009-rejoice-in-the-lord.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/philippians/009-rejoice-in-the-lord.html"
+    },
+    {
+      "order": 10,
+      "title": "“I Can Do All Things Through Christ Who Strengthens Me”",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/philippians-8/?guide_id=539",
+      "fileName": "010-i-can-do-all-things-through-christ-who-strengthens-me.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/philippians/010-i-can-do-all-things-through-christ-who-strengthens-me.html"
+    }
+  ]
+}

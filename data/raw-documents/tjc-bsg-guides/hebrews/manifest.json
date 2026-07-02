@@ -1,0 +1,157 @@
+{
+  "source": "tjc_bsg",
+  "guideTitle": "Hebrews",
+  "guideUrl": "https://bsg.tjc.org/tjc_bsg_guide/hebrews/",
+  "downloadedAt": "2026-06-28T20:01:35.008Z",
+  "outputDirectory": "data/raw-documents/tjc-bsg-guides/hebrews",
+  "pageCount": 21,
+  "pages": [
+    {
+      "order": 1,
+      "title": "Suggestions for Bible Study",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/hebrews/?type=suggest",
+      "fileName": "001-suggestions-for-bible-study.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/hebrews/001-suggestions-for-bible-study.html"
+    },
+    {
+      "order": 2,
+      "title": "Using This Guide",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/hebrews/?type=using",
+      "fileName": "002-using-this-guide.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/hebrews/002-using-this-guide.html"
+    },
+    {
+      "order": 3,
+      "title": "Hold Fast to Jesus Christ",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/hebrews/?type=intro",
+      "fileName": "003-hold-fast-to-jesus-christ.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/hebrews/003-hold-fast-to-jesus-christ.html"
+    },
+    {
+      "order": 4,
+      "title": "God Has Spoken to Us by His Son",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/hebrews-1/?guide_id=396",
+      "fileName": "004-god-has-spoken-to-us-by-his-son.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/hebrews/004-god-has-spoken-to-us-by-his-son.html"
+    },
+    {
+      "order": 5,
+      "title": "Jesus Our Redeemer",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/hebrews-2/?guide_id=396",
+      "fileName": "005-jesus-our-redeemer.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/hebrews/005-jesus-our-redeemer.html"
+    },
+    {
+      "order": 6,
+      "title": "Being Steadfast in Christ",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/hebrews-3/?guide_id=396",
+      "fileName": "006-being-steadfast-in-christ.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/hebrews/006-being-steadfast-in-christ.html"
+    },
+    {
+      "order": 7,
+      "title": "Entering God’s Rest",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/hebrews-4/?guide_id=396",
+      "fileName": "007-entering-god-s-rest.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/hebrews/007-entering-god-s-rest.html"
+    },
+    {
+      "order": 8,
+      "title": "Jesus Our Great High Priest",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/hebrews-5/?guide_id=396",
+      "fileName": "008-jesus-our-great-high-priest.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/hebrews/008-jesus-our-great-high-priest.html"
+    },
+    {
+      "order": 9,
+      "title": "Going on to Perfection",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/hebrews-6/?guide_id=396",
+      "fileName": "009-going-on-to-perfection.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/hebrews/009-going-on-to-perfection.html"
+    },
+    {
+      "order": 10,
+      "title": "Diligence and Assurance",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/hebrews-7/?guide_id=396",
+      "fileName": "010-diligence-and-assurance.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/hebrews/010-diligence-and-assurance.html"
+    },
+    {
+      "order": 11,
+      "title": "Jesus, Surety of A Better Covenant",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/hebrews-8/?guide_id=396",
+      "fileName": "011-jesus-surety-of-a-better-covenant.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/hebrews/011-jesus-surety-of-a-better-covenant.html"
+    },
+    {
+      "order": 12,
+      "title": "A More Excellent Ministry",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/hebrews-9/?guide_id=396",
+      "fileName": "012-a-more-excellent-ministry.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/hebrews/012-a-more-excellent-ministry.html"
+    },
+    {
+      "order": 13,
+      "title": "Jesus, High Priest of the True Tabernacle",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/hebrews-10/?guide_id=396",
+      "fileName": "013-jesus-high-priest-of-the-true-tabernacle.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/hebrews/013-jesus-high-priest-of-the-true-tabernacle.html"
+    },
+    {
+      "order": 14,
+      "title": "The Better Sacrifice (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/hebrews-11/?guide_id=396",
+      "fileName": "014-the-better-sacrifice-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/hebrews/014-the-better-sacrifice-1.html"
+    },
+    {
+      "order": 15,
+      "title": "The Better Sacrifice (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/hebrews-12/?guide_id=396",
+      "fileName": "015-the-better-sacrifice-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/hebrews/015-the-better-sacrifice-2.html"
+    },
+    {
+      "order": 16,
+      "title": "Hold Fast to Our Confidence",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/hebrews-13/?guide_id=396",
+      "fileName": "016-hold-fast-to-our-confidence.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/hebrews/016-hold-fast-to-our-confidence.html"
+    },
+    {
+      "order": 17,
+      "title": "Examples of Faith (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/hebrews-14/?guide_id=396",
+      "fileName": "017-examples-of-faith-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/hebrews/017-examples-of-faith-1.html"
+    },
+    {
+      "order": 18,
+      "title": "Examples of Faith (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/hebrews-15/?guide_id=396",
+      "fileName": "018-examples-of-faith-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/hebrews/018-examples-of-faith-2.html"
+    },
+    {
+      "order": 19,
+      "title": "Endurance of Faith (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/hebrews-16/?guide_id=396",
+      "fileName": "019-endurance-of-faith-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/hebrews/019-endurance-of-faith-1.html"
+    },
+    {
+      "order": 20,
+      "title": "Endurance of Faith (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/hebrews-17/?guide_id=396",
+      "fileName": "020-endurance-of-faith-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/hebrews/020-endurance-of-faith-2.html"
+    },
+    {
+      "order": 21,
+      "title": "Faith in Practice",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/hebrews-18/?guide_id=396",
+      "fileName": "021-faith-in-practice.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/hebrews/021-faith-in-practice.html"
+    }
+  ]
+}

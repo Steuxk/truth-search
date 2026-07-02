@@ -1,0 +1,73 @@
+{
+  "source": "tjc_bsg",
+  "guideTitle": "1 Peter",
+  "guideUrl": "https://bsg.tjc.org/tjc_bsg_guide/1-peter/",
+  "downloadedAt": "2026-06-29T07:23:25.914Z",
+  "outputDirectory": "data/raw-documents/tjc-bsg-guides/1-peter",
+  "pageCount": 9,
+  "pages": [
+    {
+      "order": 1,
+      "title": "Suggestions for Bible Study",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/1-peter/?type=suggest",
+      "fileName": "001-suggestions-for-bible-study.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-peter/001-suggestions-for-bible-study.html"
+    },
+    {
+      "order": 2,
+      "title": "Using This Guide",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/1-peter/?type=using",
+      "fileName": "002-using-this-guide.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-peter/002-using-this-guide.html"
+    },
+    {
+      "order": 3,
+      "title": "Joy in Suffering",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/1-peter/?type=intro",
+      "fileName": "003-joy-in-suffering.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-peter/003-joy-in-suffering.html"
+    },
+    {
+      "order": 4,
+      "title": "The Hope of Salvation",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/1-peter-1/?guide_id=463",
+      "fileName": "004-the-hope-of-salvation.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-peter/004-the-hope-of-salvation.html"
+    },
+    {
+      "order": 5,
+      "title": "The Life of A Sojourner",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/1-peter-2/?guide_id=463",
+      "fileName": "005-the-life-of-a-sojourner.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-peter/005-the-life-of-a-sojourner.html"
+    },
+    {
+      "order": 6,
+      "title": "The Gracious Lord and the Chosen People",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/1-peter-3/?guide_id=463",
+      "fileName": "006-the-gracious-lord-and-the-chosen-people.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-peter/006-the-gracious-lord-and-the-chosen-people.html"
+    },
+    {
+      "order": 7,
+      "title": "A Life of Submission",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/1-peter-14/?guide_id=463",
+      "fileName": "007-a-life-of-submission.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-peter/007-a-life-of-submission.html"
+    },
+    {
+      "order": 8,
+      "title": "Attitude in Suffering",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/1-peter-6/?guide_id=463",
+      "fileName": "008-attitude-in-suffering.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-peter/008-attitude-in-suffering.html"
+    },
+    {
+      "order": 9,
+      "title": "Suffering and Glory",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/1-peter-7/?guide_id=463",
+      "fileName": "009-suffering-and-glory.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-peter/009-suffering-and-glory.html"
+    }
+  ]
+}

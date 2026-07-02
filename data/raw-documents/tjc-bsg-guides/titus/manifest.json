@@ -1,0 +1,66 @@
+{
+  "source": "tjc_bsg",
+  "guideTitle": "Titus",
+  "guideUrl": "https://bsg.tjc.org/tjc_bsg_guide/titus/",
+  "downloadedAt": "2026-06-28T16:55:16.471Z",
+  "outputDirectory": "data/raw-documents/tjc-bsg-guides/titus",
+  "pageCount": 8,
+  "pages": [
+    {
+      "order": 1,
+      "title": "Suggestions for Bible Study",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/titus/?type=suggest",
+      "fileName": "001-suggestions-for-bible-study.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/titus/001-suggestions-for-bible-study.html"
+    },
+    {
+      "order": 2,
+      "title": "Using This Guide",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/titus/?type=using",
+      "fileName": "002-using-this-guide.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/titus/002-using-this-guide.html"
+    },
+    {
+      "order": 3,
+      "title": "Setting the Church in Order",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/titus/?type=intro",
+      "fileName": "003-setting-the-church-in-order.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/titus/003-setting-the-church-in-order.html"
+    },
+    {
+      "order": 4,
+      "title": "Appointment of Elders",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/titus-1/?guide_id=525",
+      "fileName": "004-appointment-of-elders.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/titus/004-appointment-of-elders.html"
+    },
+    {
+      "order": 5,
+      "title": "Silencing False Teachers",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/titus-3-2/?guide_id=525",
+      "fileName": "005-silencing-false-teachers.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/titus/005-silencing-false-teachers.html"
+    },
+    {
+      "order": 6,
+      "title": "Adorning the Doctrine of God",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/titus-3/?guide_id=525",
+      "fileName": "006-adorning-the-doctrine-of-god.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/titus/006-adorning-the-doctrine-of-god.html"
+    },
+    {
+      "order": 7,
+      "title": "Doing Good Works",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/titus-4/?guide_id=525",
+      "fileName": "007-doing-good-works.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/titus/007-doing-good-works.html"
+    },
+    {
+      "order": 8,
+      "title": "References",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/titus/?type=ref",
+      "fileName": "008-references.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/titus/008-references.html"
+    }
+  ]
+}

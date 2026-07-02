@@ -9,7 +9,8 @@ import {
   mergeBibleStudyGuideTopics,
   parseTjcBibleStudyGuideProfile,
   TJC_BIBLE_STUDY_GUIDE_PROFILE,
-  TJC_BIBLE_STUDY_GUIDE_SOURCE_METADATA
+  TJC_BIBLE_STUDY_GUIDE_SOURCE_METADATA,
+  type TjcBibleStudyGuideDocument
 } from "../ingestion/profiles/tjcBibleStudyGuideProfile.js";
 import { repositoryRoot, toRepositoryRelativePath } from "../ingestion/paths.js";
 
@@ -55,6 +56,7 @@ export async function importTjcBibleStudyGuides(options: ImportOptions = {}): Pr
   const skippedFiles: ImportDocumentsResponse["skippedFiles"] = [];
   const bookIntroductions: BibleBookIntroduction[] = [];
   const guideTopics: BibleStudyGuideTopic[] = [];
+  const parsedGuides: TjcBibleStudyGuideDocument[] = [];
   const { db } = getDatabase();
 
   for (const sourceFile of sourceFiles) {
@@ -67,6 +69,7 @@ export async function importTjcBibleStudyGuides(options: ImportOptions = {}): Pr
       guideTitle: sourceFile.guideTitle,
       order: sourceFile.order
     });
+    parsedGuides.push(guide);
     if (guide.bookIntroduction) {
       bookIntroductions.push(guide.bookIntroduction);
     }
@@ -145,6 +148,8 @@ export async function importTjcBibleStudyGuides(options: ImportOptions = {}): Pr
       `Imported ${sourceFile.sourceFilePath}: ${importableChunks.length} chunk(s), ${TJC_BIBLE_STUDY_GUIDE_SOURCE_METADATA.source_name}`
     );
   }
+
+  bookIntroductions.push(...createCombinedJohnBookIntroductions(bookIntroductions, parsedGuides));
 
   for (const introduction of mergeBibleBookIntroductions(bookIntroductions)) {
     const importedDocument = await importBookIntroduction(introduction);
@@ -300,6 +305,7 @@ async function importBookIntroduction(introduction: BibleBookIntroduction): Prom
         recipients: introduction.recipients,
         date: introduction.date,
         purpose: introduction.purpose,
+        setting: introduction.setting,
         unique_characteristics: introduction.uniqueCharacteristics,
         central_verse: introduction.centralVerse,
         survey: introduction.survey,
@@ -325,6 +331,7 @@ function formatBookIntroductionText(introduction: BibleBookIntroduction) {
     ["Recipients", introduction.recipients],
     ["Date", introduction.date],
     ["Purpose", introduction.purpose],
+    ["Setting", introduction.setting],
     ["Unique Characteristics", introduction.uniqueCharacteristics],
     ["Central Verse", introduction.centralVerse],
     ["Survey", introduction.survey]
@@ -332,6 +339,46 @@ function formatBookIntroductionText(introduction: BibleBookIntroduction) {
     .filter((entry): entry is [string, string] => Boolean(entry[1]))
     .map(([label, text]) => `${label}\n${text}`)
     .join("\n\n");
+}
+
+function createCombinedJohnBookIntroductions(
+  introductions: BibleBookIntroduction[],
+  guides: TjcBibleStudyGuideDocument[]
+): BibleBookIntroduction[] {
+  const base = introductions.find((introduction) => introduction.bibleBook === "1 John");
+
+  if (!base || !isCombinedJohnGuide(guides)) {
+    return [];
+  }
+
+  return ["2 John", "3 John"].flatMap((bibleBook) => {
+    const guide = guides.find((candidate) => candidate.bibleBook === bibleBook && candidate.lessonSetting);
+
+    if (!guide?.lessonSetting) {
+      return [];
+    }
+
+    return [
+      {
+        bibleBook,
+        author: base.author,
+        recipients: base.recipients,
+        date: base.date,
+        purpose: base.purpose,
+        setting: guide.lessonSetting,
+        uniqueCharacteristics: null,
+        centralVerse: null,
+        survey: null,
+        sourceLabel: `Bible study guide, ${bibleBook}`,
+        sourceFileName: guide.sourceFileName,
+        sourceUrl: guide.sourceUrl
+      }
+    ];
+  });
+}
+
+function isCombinedJohnGuide(guides: TjcBibleStudyGuideDocument[]) {
+  return guides.some((guide) => guide.guideTitle === "1, 2, 3 John");
 }
 
 function groupGuideTopicsByBook(topics: BibleStudyGuideTopic[]) {

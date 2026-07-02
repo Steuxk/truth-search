@@ -1,0 +1,80 @@
+{
+  "source": "tjc_bsg",
+  "guideTitle": "1 Thessalonians",
+  "guideUrl": "https://bsg.tjc.org/tjc_bsg_guide/1-thessalonians/",
+  "downloadedAt": "2026-06-28T13:06:45.735Z",
+  "outputDirectory": "data/raw-documents/tjc-bsg-guides/1-thessalonians",
+  "pageCount": 10,
+  "pages": [
+    {
+      "order": 1,
+      "title": "Suggestions for Bible Study",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/1-thessalonians/?type=suggest",
+      "fileName": "001-suggestions-for-bible-study.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-thessalonians/001-suggestions-for-bible-study.html"
+    },
+    {
+      "order": 2,
+      "title": "Using This Guide",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/1-thessalonians/?type=using",
+      "fileName": "002-using-this-guide.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-thessalonians/002-using-this-guide.html"
+    },
+    {
+      "order": 3,
+      "title": "Remembrance and Expectancy",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/1-thessalonians/?type=intro",
+      "fileName": "003-remembrance-and-expectancy.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-thessalonians/003-remembrance-and-expectancy.html"
+    },
+    {
+      "order": 4,
+      "title": "An Exemplary Church",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/1-thessalonians-2/?guide_id=515",
+      "fileName": "004-an-exemplary-church.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-thessalonians/004-an-exemplary-church.html"
+    },
+    {
+      "order": 5,
+      "title": "The Faithful Minister",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/1-thessalonians-3/?guide_id=515",
+      "fileName": "005-the-faithful-minister.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-thessalonians/005-the-faithful-minister.html"
+    },
+    {
+      "order": 6,
+      "title": "Longing and Joy",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/1-thessalonians-4/?guide_id=515",
+      "fileName": "006-longing-and-joy.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-thessalonians/006-longing-and-joy.html"
+    },
+    {
+      "order": 7,
+      "title": "Living to Please God",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/1-thessalonians-5/?guide_id=515",
+      "fileName": "007-living-to-please-god.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-thessalonians/007-living-to-please-god.html"
+    },
+    {
+      "order": 8,
+      "title": "The Coming of the Lord",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/1-thessalonians-6/?guide_id=515",
+      "fileName": "008-the-coming-of-the-lord.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-thessalonians/008-the-coming-of-the-lord.html"
+    },
+    {
+      "order": 9,
+      "title": "Closing Exhortations",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/1-thessalonians-7/?guide_id=515",
+      "fileName": "009-closing-exhortations.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-thessalonians/009-closing-exhortations.html"
+    },
+    {
+      "order": 10,
+      "title": "References",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/1-thessalonians/?type=ref",
+      "fileName": "010-references.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/1-thessalonians/010-references.html"
+    }
+  ]
+}

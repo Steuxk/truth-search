@@ -1,0 +1,80 @@
+{
+  "source": "tjc_bsg",
+  "guideTitle": "Ephesians",
+  "guideUrl": "https://bsg.tjc.org/tjc_bsg_guide/ephesians/",
+  "downloadedAt": "2026-06-28T07:33:51.738Z",
+  "outputDirectory": "data/raw-documents/tjc-bsg-guides/ephesians",
+  "pageCount": 10,
+  "pages": [
+    {
+      "order": 1,
+      "title": "Suggestions for Bible Study",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/ephesians/?type=suggest",
+      "fileName": "001-suggestions-for-bible-study.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/ephesians/001-suggestions-for-bible-study.html"
+    },
+    {
+      "order": 2,
+      "title": "Using This Guide",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/ephesians/?type=using",
+      "fileName": "002-using-this-guide.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/ephesians/002-using-this-guide.html"
+    },
+    {
+      "order": 3,
+      "title": "Christ and the Church",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/ephesians/?type=intro",
+      "fileName": "003-christ-and-the-church.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/ephesians/003-christ-and-the-church.html"
+    },
+    {
+      "order": 4,
+      "title": "A Spiritual Perspective",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/ephesians-2/?guide_id=510",
+      "fileName": "004-a-spiritual-perspective.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/ephesians/004-a-spiritual-perspective.html"
+    },
+    {
+      "order": 5,
+      "title": "Salvation and Reconciliation",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/ephesians-3/?guide_id=510",
+      "fileName": "005-salvation-and-reconciliation.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/ephesians/005-salvation-and-reconciliation.html"
+    },
+    {
+      "order": 6,
+      "title": "The Testimony and Prayer of a Minister of the Gospel",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/ephesians-4/?guide_id=510",
+      "fileName": "006-the-testimony-and-prayer-of-a-minister-of-the-gospel.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/ephesians/006-the-testimony-and-prayer-of-a-minister-of-the-gospel.html"
+    },
+    {
+      "order": 7,
+      "title": "Unity and Growth of the Church",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/ephesians-5/?guide_id=510",
+      "fileName": "007-unity-and-growth-of-the-church.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/ephesians/007-unity-and-growth-of-the-church.html"
+    },
+    {
+      "order": 8,
+      "title": "The Daily Walk of Believers (1)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/ephesians-6/?guide_id=510",
+      "fileName": "008-the-daily-walk-of-believers-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/ephesians/008-the-daily-walk-of-believers-1.html"
+    },
+    {
+      "order": 9,
+      "title": "The Daily Walk of Believers (2)",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/ephesians-7/?guide_id=510",
+      "fileName": "009-the-daily-walk-of-believers-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/ephesians/009-the-daily-walk-of-believers-2.html"
+    },
+    {
+      "order": 10,
+      "title": "The Armor of God",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/ephesians-8/?guide_id=510",
+      "fileName": "010-the-armor-of-god.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/ephesians/010-the-armor-of-god.html"
+    }
+  ]
+}

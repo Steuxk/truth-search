@@ -281,6 +281,51 @@ describe("parseTjcBibleStudyGuideProfile", () => {
     assert.equal(parsedIntro.bookIntroduction?.sourceLabel, "Bible study guide, Revelation");
   });
 
+  it("extracts introduction content from guide metadata section ids", () => {
+    const parsedIntro = parseTjcBibleStudyGuideProfile({
+      rawHtml: `
+        <html>
+          <body>
+            <div class="book-verses-wrapper bsg-guide" title="Philippians"></div>
+            <div class="entry-content">
+              <div id="author" class="bsg-section">
+                <h3>Author</h3>
+                <p>The apostle Paul.</p>
+              </div>
+              <div id="recipient" class="bsg-section">
+                <h3>Recipient</h3>
+                <p>Believers in Philippi.</p>
+              </div>
+              <div id="purpose" class="bsg-section">
+                <h3>Purpose/Occasion</h3>
+                <p>To thank them for their gift and exhort them to rejoice.</p>
+              </div>
+              <div id="central_verse" class="bsg-section">
+                <h3>Central Verse</h3>
+                <p>Rejoice in the Lord always.</p>
+              </div>
+              <div id="themes" class="bsg-section">
+                <h3>Themes</h3>
+                <p>This should not become part of the central verse.</p>
+              </div>
+            </div>
+          </body>
+        </html>
+      `,
+      sourceFileName: "003-joy-in-christ.html",
+      sourceFilePath: "data/raw-documents/tjc-bsg-guides/philippians/003-joy-in-christ.html",
+      guideTitle: "Philippians",
+      sourceUrl: "https://bsg.tjc.org/tjc_bsg_guide/philippians/?type=intro",
+      order: 3
+    });
+
+    assert.equal(parsedIntro.bookIntroduction?.bibleBook, "Philippians");
+    assert.equal(parsedIntro.bookIntroduction?.author, "The apostle Paul.");
+    assert.equal(parsedIntro.bookIntroduction?.recipients, "Believers in Philippi.");
+    assert.equal(parsedIntro.bookIntroduction?.purpose, "To thank them for their gift and exhort them to rejoice.");
+    assert.equal(parsedIntro.bookIntroduction?.centralVerse, "Rejoice in the Lord always.");
+  });
+
   it("deduplicates book introductions and merges missing fields safely", () => {
     const merged = mergeBibleBookIntroductions([
       {
@@ -289,6 +334,7 @@ describe("parseTjcBibleStudyGuideProfile", () => {
         recipients: null,
         date: null,
         purpose: "Purpose text.",
+        setting: null,
         uniqueCharacteristics: null,
         centralVerse: null,
         survey: null,
@@ -302,6 +348,7 @@ describe("parseTjcBibleStudyGuideProfile", () => {
         recipients: "Believers in Rome.",
         date: "About A.D. 57.",
         purpose: null,
+        setting: null,
         uniqueCharacteristics: null,
         centralVerse: null,
         survey: null,
@@ -379,6 +426,52 @@ describe("parseTjcBibleStudyGuideProfile", () => {
     assert.equal(parsedTopics.guideTopics[3].topicTitle, "Abounding Grace of Jesus Christ");
     assert.equal(parsedTopics.guideTopics[3].passageLabel, "Romans 5:1–21");
     assert.equal(parsedTopics.guideTopics[3].sourceUrl, "https://bsg.tjc.org/tjc_bsg_lesson/romans-9/?guide_id=636");
+  });
+
+  it("uses each TOC lesson URL to infer books in combined Bible Study Guides", () => {
+    const parsedTopics = parseTjcBibleStudyGuideProfile({
+      rawHtml: `
+        <html>
+          <body>
+            <div class="book">1 Jn</div>
+            <div class="bsg-section bsg-guide-toc">
+              <ul>
+                <li>
+                  <span class="toc-chapter">1</span>
+                  <a class="toc-item" href="https://bsg.tjc.org/tjc_bsg_lesson/1-john-2/?guide_id=481">Fellowship through the Word of Life</a>
+                  <span class="bsg-lesson-verses right">(1:1-4)</span>
+                </li>
+                <li>
+                  <span class="toc-chapter">2</span>
+                  <a class="toc-item" href="https://bsg.tjc.org/tjc_bsg_lesson/2-john-1/?guide_id=481">Truth and the Believer</a>
+                  <span class="bsg-lesson-verses right">(1:1-13)</span>
+                </li>
+                <li>
+                  <span class="toc-chapter">3</span>
+                  <a class="toc-item" href="https://bsg.tjc.org/tjc_bsg_lesson/3-john-1/?guide_id=481">Fellow Workers for the Truth</a>
+                  <span class="bsg-lesson-verses right">(1:1-15)</span>
+                </li>
+              </ul>
+            </div>
+            <div class="bsg-nav"></div>
+          </body>
+        </html>
+      `,
+      sourceFileName: "003-fellowship-with-god.html",
+      sourceFilePath: "data/raw-documents/tjc-bsg-guides/1-2-3-john/003-fellowship-with-god.html",
+      guideTitle: "1, 2, 3 John",
+      sourceUrl: "https://bsg.tjc.org/tjc_bsg_guide/1-2-3-john/?type=intro",
+      order: 3
+    });
+
+    assert.deepEqual(
+      parsedTopics.guideTopics.map((topic) => [topic.bibleBook, topic.passageLabel]),
+      [
+        ["1 John", "1 John 1:1–4"],
+        ["2 John", "2 John 1:1–13"],
+        ["3 John", "3 John 1:1–15"]
+      ]
+    );
   });
 
   it("merges repeated guide-topic entries while preserving canonical order", () => {

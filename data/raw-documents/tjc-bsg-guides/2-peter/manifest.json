@@ -1,0 +1,52 @@
+{
+  "source": "tjc_bsg",
+  "guideTitle": "2 Peter",
+  "guideUrl": "https://bsg.tjc.org/tjc_bsg_guide/2-peter/",
+  "downloadedAt": "2026-06-29T07:46:51.596Z",
+  "outputDirectory": "data/raw-documents/tjc-bsg-guides/2-peter",
+  "pageCount": 6,
+  "pages": [
+    {
+      "order": 1,
+      "title": "Suggestions for Bible Study",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/2-peter/?type=suggest",
+      "fileName": "001-suggestions-for-bible-study.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-peter/001-suggestions-for-bible-study.html"
+    },
+    {
+      "order": 2,
+      "title": "Using This Guide",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/2-peter/?type=using",
+      "fileName": "002-using-this-guide.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-peter/002-using-this-guide.html"
+    },
+    {
+      "order": 3,
+      "title": "Steadfastness in the Faith",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/2-peter/?type=intro",
+      "fileName": "003-steadfastness-in-the-faith.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-peter/003-steadfastness-in-the-faith.html"
+    },
+    {
+      "order": 4,
+      "title": "The Knowledge of God",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/2-peter-1/?guide_id=464",
+      "fileName": "004-the-knowledge-of-god.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-peter/004-the-knowledge-of-god.html"
+    },
+    {
+      "order": 5,
+      "title": "False Teachers and Their End",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/2-peter-2/?guide_id=464",
+      "fileName": "005-false-teachers-and-their-end.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-peter/005-false-teachers-and-their-end.html"
+    },
+    {
+      "order": 6,
+      "title": "The Coming of the Lord",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/2-peter-3/?guide_id=464",
+      "fileName": "006-the-coming-of-the-lord.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-peter/006-the-coming-of-the-lord.html"
+    }
+  ]
+}

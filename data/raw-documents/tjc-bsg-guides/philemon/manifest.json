@@ -1,0 +1,38 @@
+{
+  "source": "tjc_bsg",
+  "guideTitle": "Philemon",
+  "guideUrl": "https://bsg.tjc.org/tjc_bsg_guide/philemon/",
+  "downloadedAt": "2026-06-28T19:27:30.632Z",
+  "outputDirectory": "data/raw-documents/tjc-bsg-guides/philemon",
+  "pageCount": 4,
+  "pages": [
+    {
+      "order": 1,
+      "title": "Suggestions for Bible Study",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/philemon/?type=suggest",
+      "fileName": "001-suggestions-for-bible-study.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/philemon/001-suggestions-for-bible-study.html"
+    },
+    {
+      "order": 2,
+      "title": "Using This Guide",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/philemon/?type=using",
+      "fileName": "002-using-this-guide.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/philemon/002-using-this-guide.html"
+    },
+    {
+      "order": 3,
+      "title": "Introduction to Philemon",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/philemon/?type=intro",
+      "fileName": "003-introduction-to-philemon.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/philemon/003-introduction-to-philemon.html"
+    },
+    {
+      "order": 4,
+      "title": "Appeal for Forgiveness and Acceptance",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/philemon/?guide_id=559",
+      "fileName": "004-appeal-for-forgiveness-and-acceptance.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/philemon/004-appeal-for-forgiveness-and-acceptance.html"
+    }
+  ]
+}

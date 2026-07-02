@@ -46,6 +46,7 @@ export type TjcBibleStudyGuideDocument = {
   passageReference: string | null;
   sourceLabel: string;
   bookIntroduction: BibleBookIntroduction | null;
+  lessonSetting: string | null;
   guideTopics: BibleStudyGuideTopic[];
   chunks: TjcBibleStudyGuideChunk[];
 };
@@ -74,6 +75,7 @@ export function parseTjcBibleStudyGuideProfile(source: TjcBibleStudyGuideSource)
     sourceFileName: source.sourceFileName,
     sourceUrl
   });
+  const lessonSetting = extractLessonSetting(source.rawHtml);
   const guideTopics = extractBibleStudyGuideTopics(source.rawHtml, {
     bibleBook,
     sourceFileName: source.sourceFileName,
@@ -148,6 +150,7 @@ export function parseTjcBibleStudyGuideProfile(source: TjcBibleStudyGuideSource)
     passageReference,
     sourceLabel,
     bookIntroduction,
+    lessonSetting,
     guideTopics,
     chunks
   };
@@ -412,8 +415,19 @@ function extractBookIntroduction(
   }
 
   const sections = createEmptyIntroductionSections();
+  const sectionBackedFields = new Set<IntroductionField>();
   let currentField: IntroductionField | null = null;
   let hasStartedIntroduction = false;
+
+  for (const [sectionId, field] of INTRODUCTION_SECTION_IDS) {
+    const sectionHtml = extractSectionHtml(html, sectionId);
+    if (!sectionHtml) {
+      continue;
+    }
+
+    pushIntroductionText(sections, field, stripFirstHeading(sectionHtml));
+    sectionBackedFields.add(field);
+  }
 
   for (const block of extractTextBlocks(extractContentHtml(html))) {
     if (block.label) {
@@ -422,7 +436,9 @@ function extractBookIntroduction(
       if (field) {
         currentField = field;
         hasStartedIntroduction = true;
-        pushIntroductionText(sections, currentField, block.content);
+        if (!sectionBackedFields.has(currentField)) {
+          pushIntroductionText(sections, currentField, block.content);
+        }
         continue;
       }
 
@@ -431,7 +447,7 @@ function extractBookIntroduction(
       }
     }
 
-    if (currentField && block.text) {
+    if (currentField && block.text && !sectionBackedFields.has(currentField)) {
       pushIntroductionText(sections, currentField, block.text);
     }
   }
@@ -442,6 +458,7 @@ function extractBookIntroduction(
     recipients: normalizeIntroductionSection(sections.recipients),
     date: normalizeIntroductionSection(sections.date),
     purpose: normalizeIntroductionSection(sections.purpose),
+    setting: normalizeIntroductionSection(sections.setting),
     uniqueCharacteristics: normalizeIntroductionSection(sections.uniqueCharacteristics),
     centralVerse: normalizeIntroductionSection(sections.centralVerse),
     survey: normalizeIntroductionSection(sections.survey),
@@ -486,12 +503,6 @@ function extractBibleStudyGuideTopics(
       continue;
     }
 
-    const passage = parseBiblePassageRange(passageText, bibleBook);
-
-    if (!passage) {
-      continue;
-    }
-
     const anchorMatch =
       itemHtml.match(/<a\b[^>]*class=["'][^"']*\btoc-item\b[^"']*["'][^>]*>([\s\S]*?)<\/a>/i) ??
       itemHtml.match(/<a\b[^>]*class=["'][^"']*\bno-link\b[^"']*["'][^>]*>([\s\S]*?)<\/a>/i);
@@ -504,13 +515,22 @@ function extractBibleStudyGuideTopics(
 
     const href = anchorHtml.match(/\bhref=(["'])(.*?)\1/i)?.[2] ?? null;
     const sourceUrl = href ? normalizeBsgSourceUrl(decodeHtmlEntities(href)) : source.sourceUrl;
+    const topicBibleBook = inferBibleBookFromBsgSourceUrl(sourceUrl) ?? bibleBook;
+    const passage = parseBiblePassageRange(passageText, topicBibleBook);
+
+    if (!passage) {
+      continue;
+    }
+
     const orderText = htmlToPlainText(
       itemHtml.match(/<span\b[^>]*class=["'][^"']*\btoc-chapter\b[^"']*["'][^>]*>([\s\S]*?)<\/span>/i)?.[1] ?? ""
     );
     const parsedOrder = Number(orderText);
     const orderIndex = Number.isInteger(parsedOrder) && parsedOrder > 0 ? parsedOrder : topics.length + 1;
 
-    topics.push(createBibleStudyGuideTopic({ bibleBook, topicTitle, passage, sourceUrl, sourceFileName: source.sourceFileName, orderIndex }));
+    topics.push(
+      createBibleStudyGuideTopic({ bibleBook: topicBibleBook, topicTitle, passage, sourceUrl, sourceFileName: source.sourceFileName, orderIndex })
+    );
   }
 
   return mergeBibleStudyGuideTopics(topics);
@@ -527,6 +547,11 @@ function extractGuideTocHtml(html: string) {
   const nextNavigation = html.slice(start + startMatch[0].length).search(/<div\b[^>]*class=["'][^"']*\bbsg-nav\b/i);
   const end = nextNavigation === -1 ? html.length : start + startMatch[0].length + nextNavigation;
   return html.slice(start, end);
+}
+
+function extractLessonSetting(html: string) {
+  const settingHtml = extractSectionHtml(html, "lesson-setting");
+  return settingHtml ? stripFirstHeading(settingHtml) : null;
 }
 
 function createBibleStudyGuideTopic(fields: {
@@ -565,6 +590,21 @@ function normalizeBsgSourceUrl(href: string) {
     }
 
     return url.href;
+  } catch {
+    return null;
+  }
+}
+
+function inferBibleBookFromBsgSourceUrl(sourceUrl: string | null) {
+  if (!sourceUrl) {
+    return null;
+  }
+
+  try {
+    const url = new URL(sourceUrl);
+    const lessonSlug = url.pathname.match(/^\/tjc_bsg_lesson\/([^/]+)/)?.[1] ?? "";
+    const bookSlug = lessonSlug.replace(/-\d+$/, "");
+    return normalizeBibleBookName(bookSlug.replace(/-/g, " "));
   } catch {
     return null;
   }
@@ -693,9 +733,22 @@ const INTRODUCTION_FIELDS: IntroductionField[] = [
   "recipients",
   "date",
   "purpose",
+  "setting",
   "uniqueCharacteristics",
   "centralVerse",
   "survey"
+];
+
+const INTRODUCTION_SECTION_IDS: Array<[string, IntroductionField]> = [
+  ["author", "author"],
+  ["recipient", "recipients"],
+  ["recipients", "recipients"],
+  ["date", "date"],
+  ["purpose", "purpose"],
+  ["setting", "setting"],
+  ["unique_characteristics", "uniqueCharacteristics"],
+  ["central_verse", "centralVerse"],
+  ["survey", "survey"]
 ];
 
 function createEmptyIntroductionSections() {
@@ -704,6 +757,7 @@ function createEmptyIntroductionSections() {
     recipients: [] as string[],
     date: [] as string[],
     purpose: [] as string[],
+    setting: [] as string[],
     uniqueCharacteristics: [] as string[],
     centralVerse: [] as string[],
     survey: [] as string[]
@@ -718,6 +772,8 @@ function getIntroductionField(heading: string): IntroductionField | null {
     recipients: "recipients",
     date: "date",
     purpose: "purpose",
+    purposeoccasion: "purpose",
+    setting: "setting",
     uniquecharacteristic: "uniqueCharacteristics",
     uniquecharacteristics: "uniqueCharacteristics",
     centralverse: "centralVerse",
@@ -725,6 +781,10 @@ function getIntroductionField(heading: string): IntroductionField | null {
   };
 
   return map[normalized] ?? null;
+}
+
+function stripFirstHeading(html: string) {
+  return htmlToPlainText(html.replace(/<h[1-6]\b[^>]*>[\s\S]*?<\/h[1-6]>/i, ""));
 }
 
 function pushIntroductionText(sections: ReturnType<typeof createEmptyIntroductionSections>, field: IntroductionField, text: string) {

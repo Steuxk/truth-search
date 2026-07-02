@@ -1,0 +1,59 @@
+{
+  "source": "tjc_bsg",
+  "guideTitle": "2 Thessalonians",
+  "guideUrl": "https://bsg.tjc.org/tjc_bsg_guide/2-thessalonians/",
+  "downloadedAt": "2026-06-28T14:46:40.187Z",
+  "outputDirectory": "data/raw-documents/tjc-bsg-guides/2-thessalonians",
+  "pageCount": 7,
+  "pages": [
+    {
+      "order": 1,
+      "title": "Suggestions for Bible Study",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/2-thessalonians/?type=suggest",
+      "fileName": "001-suggestions-for-bible-study.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-thessalonians/001-suggestions-for-bible-study.html"
+    },
+    {
+      "order": 2,
+      "title": "Using This Guide",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/2-thessalonians/?type=using",
+      "fileName": "002-using-this-guide.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-thessalonians/002-using-this-guide.html"
+    },
+    {
+      "order": 3,
+      "title": "Expectation of the Lord’s Return",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/2-thessalonians/?type=intro",
+      "fileName": "003-expectation-of-the-lord-s-return.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-thessalonians/003-expectation-of-the-lord-s-return.html"
+    },
+    {
+      "order": 4,
+      "title": "Patience and Faith in Persecutions",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/2-thessalonians-9/?guide_id=516",
+      "fileName": "004-patience-and-faith-in-persecutions.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-thessalonians/004-patience-and-faith-in-persecutions.html"
+    },
+    {
+      "order": 5,
+      "title": "Assurance about the Lord’s Coming",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/2-thessalonians-10/?guide_id=516",
+      "fileName": "005-assurance-about-the-lord-s-coming.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-thessalonians/005-assurance-about-the-lord-s-coming.html"
+    },
+    {
+      "order": 6,
+      "title": "Closing Appeals",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/2-thessalonians-11/?guide_id=516",
+      "fileName": "006-closing-appeals.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-thessalonians/006-closing-appeals.html"
+    },
+    {
+      "order": 7,
+      "title": "References",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/2-thessalonians/?type=ref",
+      "fileName": "007-references.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/2-thessalonians/007-references.html"
+    }
+  ]
+}

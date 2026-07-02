@@ -1,0 +1,87 @@
+{
+  "source": "tjc_bsg",
+  "guideTitle": "James",
+  "guideUrl": "https://bsg.tjc.org/tjc_bsg_guide/james/",
+  "downloadedAt": "2026-06-29T07:40:21.929Z",
+  "outputDirectory": "data/raw-documents/tjc-bsg-guides/james",
+  "pageCount": 11,
+  "pages": [
+    {
+      "order": 1,
+      "title": "Suggestions for Bible Study",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/james/?type=suggest",
+      "fileName": "001-suggestions-for-bible-study.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/james/001-suggestions-for-bible-study.html"
+    },
+    {
+      "order": 2,
+      "title": "Using This Guide",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/james/?type=using",
+      "fileName": "002-using-this-guide.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/james/002-using-this-guide.html"
+    },
+    {
+      "order": 3,
+      "title": "A Living Faith",
+      "url": "https://bsg.tjc.org/tjc_bsg_guide/james/?type=intro",
+      "fileName": "003-a-living-faith.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/james/003-a-living-faith.html"
+    },
+    {
+      "order": 4,
+      "title": "Testing of Faith",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/james-2/?guide_id=437",
+      "fileName": "004-testing-of-faith.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/james/004-testing-of-faith.html"
+    },
+    {
+      "order": 5,
+      "title": "Be Doers of the Word",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/james-3/?guide_id=437",
+      "fileName": "005-be-doers-of-the-word.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/james/005-be-doers-of-the-word.html"
+    },
+    {
+      "order": 6,
+      "title": "The Sin of Partiality",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/james-4/?guide_id=437",
+      "fileName": "006-the-sin-of-partiality.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/james/006-the-sin-of-partiality.html"
+    },
+    {
+      "order": 7,
+      "title": "Faith and Works",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/james-5/?guide_id=437",
+      "fileName": "007-faith-and-works.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/james/007-faith-and-works.html"
+    },
+    {
+      "order": 8,
+      "title": "Taming the Tongue",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/james-6/?guide_id=437",
+      "fileName": "008-taming-the-tongue.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/james/008-taming-the-tongue.html"
+    },
+    {
+      "order": 9,
+      "title": "The Meekness of Wisdom",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/james-7/?guide_id=437",
+      "fileName": "009-the-meekness-of-wisdom.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/james/009-the-meekness-of-wisdom.html"
+    },
+    {
+      "order": 10,
+      "title": "Concerning The Future",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/james-8/?guide_id=437",
+      "fileName": "010-concerning-the-future.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/james/010-concerning-the-future.html"
+    },
+    {
+      "order": 11,
+      "title": "Helping One Another",
+      "url": "https://bsg.tjc.org/tjc_bsg_lesson/james-9/?guide_id=437",
+      "fileName": "011-helping-one-another.html",
+      "sourceFilePath": "data/raw-documents/tjc-bsg-guides/james/011-helping-one-another.html"
+    }
+  ]
+}
