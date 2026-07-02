@@ -46,6 +46,17 @@ export const iaTrcResolutionsPaths = {
   importedJsonPath: path.join(processedDirectories.imported, "IA-TRC-Resolutions-English-2025-Edition.imported.json")
 };
 
+export const offeringFeastPaths = {
+  sourceMarkdownPath: "data/raw-documents/offering_feast.md",
+  extractedTextPath: path.join(processedDirectories.extracted, "Offering-and-Feast.extracted.txt"),
+  cleanedTextPath: path.join(processedDirectories.cleaned, "Offering-and-Feast.cleaned.txt"),
+  parsedSectionsPath: path.join(processedDirectories.parsed, "Offering-and-Feast.sections.json"),
+  reviewJsonPath: path.join(processedDirectories.review, "Offering-and-Feast.review.json"),
+  reviewMarkdownPath: path.join(processedDirectories.review, "Offering-and-Feast.review.md"),
+  approvedJsonPath: path.join(processedDirectories.approved, "Offering-and-Feast.review.json"),
+  importedJsonPath: path.join(processedDirectories.imported, "Offering-and-Feast.imported.json")
+};
+
 export async function ensureProcessedDirectories() {
   await Promise.all(Object.values(processedDirectories).map((directory) => mkdir(directory, { recursive: true })));
 }

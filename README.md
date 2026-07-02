@@ -197,6 +197,29 @@ INGESTION_REVIEW_JSON_PATH=data/processed/review/IA-TRC-Resolutions-English-2025
 
 The IA profile groups the handbook into section summaries and imports each numbered resolution unit as a searchable chunk with IA official-source metadata.
 
+## Staged Offering and Feast Ingestion
+
+`data/raw-documents/offering_feast.md` is kept as the canonical source file. The ingestion pipeline reads the Markdown file, parses the outline into content units, and writes lightweight review artifacts before import:
+
+```bash
+npm run ingest:offering-feast
+```
+
+The review stage writes:
+
+```bash
+data/processed/review/Offering-and-Feast.review.json
+data/processed/review/Offering-and-Feast.review.md
+```
+
+The parser stores one document named `Offering and Feast` and splits the Markdown source into source-traceable chunks such as `Burnt Offering`, `Passover`, and the remaining offering/feast outline sections. Each chunk keeps `source_label` and `source_line` as `Offering and Feast, IA site`.
+
+Import the reviewed Offering and Feast chunks into Postgres:
+
+```bash
+npm run import:offering-feast
+```
+
 ## IA / tjc.org Article Import
 
 Text-like IA website source files can be imported from:

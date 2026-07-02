@@ -1,0 +1,18 @@
+{
+  "importedAt": "2026-07-01T19:21:35.185Z",
+  "profile": "offering_feast",
+  "reviewJsonPath": "data/processed/review/Offering-and-Feast.review.json",
+  "document": {
+    "id": "ba718b65-6658-4d95-af52-e5bd944eab03",
+    "title": "Offering and Feast",
+    "sourceFilePath": "data/raw-documents/offering_feast.md",
+    "sourceFileName": "offering_feast.md"
+  },
+  "stats": {
+    "meetingsDetected": 6,
+    "proposalsDetected": 22,
+    "resolutionsDetected": 22,
+    "chunksGenerated": 22,
+    "warningCount": 0
+  }
+}

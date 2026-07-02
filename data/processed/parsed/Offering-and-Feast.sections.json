@@ -1,0 +1,248 @@
+{
+  "profile": "offering_feast",
+  "sourcePdfPath": "data/raw-documents/offering_feast.md",
+  "extractedTextPath": "data/processed/cleaned/Offering-and-Feast.cleaned.txt",
+  "stats": {
+    "sectionsDetected": 6,
+    "unitsDetected": 22,
+    "chunksGenerated": 22
+  },
+  "sections": [
+    {
+      "sectionIndex": 0,
+      "section_id": "I",
+      "section_title": "Introduction",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "unitCount": 1,
+      "units": [
+        {
+          "unitIndex": 0,
+          "unitLocalIndex": 0,
+          "unit_id": "I",
+          "unit_title": "Introduction",
+          "pageStart": 1,
+          "pageEnd": 1
+        }
+      ]
+    },
+    {
+      "sectionIndex": 1,
+      "section_id": "II",
+      "section_title": "Summary of Offering",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "unitCount": 1,
+      "units": [
+        {
+          "unitIndex": 1,
+          "unitLocalIndex": 0,
+          "unit_id": "II",
+          "unit_title": "Summary of Offering",
+          "pageStart": 1,
+          "pageEnd": 1
+        }
+      ]
+    },
+    {
+      "sectionIndex": 2,
+      "section_id": "III",
+      "section_title": "The meaning of the five sacrifices",
+      "pageStart": 1,
+      "pageEnd": 6,
+      "unitCount": 5,
+      "units": [
+        {
+          "unitIndex": 2,
+          "unitLocalIndex": 0,
+          "unit_id": "III.A",
+          "unit_title": "Burnt Offering",
+          "pageStart": 1,
+          "pageEnd": 1
+        },
+        {
+          "unitIndex": 3,
+          "unitLocalIndex": 1,
+          "unit_id": "III.B",
+          "unit_title": "Grain Offering",
+          "pageStart": 1,
+          "pageEnd": 1
+        },
+        {
+          "unitIndex": 4,
+          "unitLocalIndex": 2,
+          "unit_id": "III.C",
+          "unit_title": "Peace Offering",
+          "pageStart": 1,
+          "pageEnd": 4
+        },
+        {
+          "unitIndex": 5,
+          "unitLocalIndex": 3,
+          "unit_id": "III.D",
+          "unit_title": "Sin Offering",
+          "pageStart": 4,
+          "pageEnd": 5
+        },
+        {
+          "unitIndex": 6,
+          "unitLocalIndex": 4,
+          "unit_id": "III.E",
+          "unit_title": "Guilt Offering",
+          "pageStart": 5,
+          "pageEnd": 6
+        }
+      ]
+    },
+    {
+      "sectionIndex": 3,
+      "section_id": "IV",
+      "section_title": "Regulations of the priest",
+      "pageStart": 6,
+      "pageEnd": 8,
+      "unitCount": 5,
+      "units": [
+        {
+          "unitIndex": 7,
+          "unitLocalIndex": 0,
+          "unit_id": "IV",
+          "unit_title": "Regulations of the priest",
+          "pageStart": 6,
+          "pageEnd": 6
+        },
+        {
+          "unitIndex": 8,
+          "unitLocalIndex": 1,
+          "unit_id": "IV.A",
+          "unit_title": "The duty of the priest",
+          "pageStart": 6,
+          "pageEnd": 7
+        },
+        {
+          "unitIndex": 9,
+          "unitLocalIndex": 2,
+          "unit_id": "IV.B",
+          "unit_title": "The calling of the priest",
+          "pageStart": 7,
+          "pageEnd": 7
+        },
+        {
+          "unitIndex": 10,
+          "unitLocalIndex": 3,
+          "unit_id": "IV.C",
+          "unit_title": "The priest carries on the sacrament of the holy position",
+          "pageStart": 7,
+          "pageEnd": 7
+        },
+        {
+          "unitIndex": 11,
+          "unitLocalIndex": 4,
+          "unit_id": "IV.D",
+          "unit_title": "Priest would depart from secular world and become holy (Chapter 21)",
+          "pageStart": 7,
+          "pageEnd": 8
+        }
+      ]
+    },
+    {
+      "sectionIndex": 4,
+      "section_id": "V",
+      "section_title": "The Regulations of cleansing (Regulations of food, birth, leprosy, and discharges)",
+      "pageStart": 8,
+      "pageEnd": 10,
+      "unitCount": 2,
+      "units": [
+        {
+          "unitIndex": 12,
+          "unitLocalIndex": 0,
+          "unit_id": "V.A",
+          "unit_title": "Regulation of Food",
+          "pageStart": 8,
+          "pageEnd": 9
+        },
+        {
+          "unitIndex": 13,
+          "unitLocalIndex": 1,
+          "unit_id": "V.B",
+          "unit_title": "Regulations toward leprosy",
+          "pageStart": 9,
+          "pageEnd": 10
+        }
+      ]
+    },
+    {
+      "sectionIndex": 5,
+      "section_id": "VI",
+      "section_title": "Regulations of the Feasts",
+      "pageStart": 10,
+      "pageEnd": 14,
+      "unitCount": 8,
+      "units": [
+        {
+          "unitIndex": 14,
+          "unitLocalIndex": 0,
+          "unit_id": "VI",
+          "unit_title": "Regulations of the Feasts",
+          "pageStart": 10,
+          "pageEnd": 11
+        },
+        {
+          "unitIndex": 15,
+          "unitLocalIndex": 1,
+          "unit_id": "VI.A",
+          "unit_title": "Passover (Lev 23:4-5; Ex 12:1-14; Num 9:9-14)",
+          "pageStart": 11,
+          "pageEnd": 11
+        },
+        {
+          "unitIndex": 16,
+          "unitLocalIndex": 2,
+          "unit_id": "VI.B",
+          "unit_title": "Feast of the Unleavened Bread (Lev 23:6-8; Ex 12:12-20, 13:6)",
+          "pageStart": 11,
+          "pageEnd": 11
+        },
+        {
+          "unitIndex": 17,
+          "unitLocalIndex": 3,
+          "unit_id": "VI.C",
+          "unit_title": "Feast of the First Fruits (Lev 23:9-14)",
+          "pageStart": 11,
+          "pageEnd": 12
+        },
+        {
+          "unitIndex": 18,
+          "unitLocalIndex": 4,
+          "unit_id": "VI.D",
+          "unit_title": "Pentecost (Lev 23:15-22) also called feast of weeks.",
+          "pageStart": 12,
+          "pageEnd": 12
+        },
+        {
+          "unitIndex": 19,
+          "unitLocalIndex": 5,
+          "unit_id": "VI.E",
+          "unit_title": "Feast of the trumpet (Lev 23:23-25; Num 29:1-6)",
+          "pageStart": 12,
+          "pageEnd": 13
+        },
+        {
+          "unitIndex": 20,
+          "unitLocalIndex": 6,
+          "unit_id": "VI.F",
+          "unit_title": "Day of Atonement (Lev 23:26-32; Num 29:7-11; Lev 16)",
+          "pageStart": 13,
+          "pageEnd": 13
+        },
+        {
+          "unitIndex": 21,
+          "unitLocalIndex": 7,
+          "unit_id": "VI.G",
+          "unit_title": "Feast of the Tabernacle (Lev 23:33-34; Num 29:12-40)",
+          "pageStart": 13,
+          "pageEnd": 14
+        }
+      ]
+    }
+  ]
+}

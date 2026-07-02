@@ -1,4 +1,4 @@
-export type IngestionProfileName = "trc_meeting_minutes" | "ia_trc_resolutions" | "tjc_org_article";
+export type IngestionProfileName = "trc_meeting_minutes" | "ia_trc_resolutions" | "tjc_org_article" | "offering_feast";
 
 export type IngestionWarningCode =
   | "meeting_missing_date"
@@ -6,6 +6,9 @@ export type IngestionWarningCode =
   | "proposal_missing_resolution"
   | "proposal_suspiciously_short"
   | "proposal_extremely_long"
+  | "content_missing_heading"
+  | "content_suspiciously_short"
+  | "content_extremely_long"
   | "duplicate_proposal_id"
   | "resolution_marker_unattached"
   | "page_range_missing"
@@ -30,8 +33,9 @@ export type DocumentUnitChunk = {
     source_type?: string;
     source_name?: string;
     source_priority?: string;
+    source_line?: string;
     source_pdf: string;
-    unit_type: "proposal" | "resolution";
+    unit_type: "proposal" | "resolution" | "outline_section";
     unit_id: string;
     meeting_index: number;
     meeting_title: string;
@@ -46,7 +50,7 @@ export type DocumentUnitChunk = {
     section_title?: string | null;
     page_start: number | null;
     page_end: number | null;
-    section_type: "proposal" | "resolution";
+    section_type: "proposal" | "resolution" | "outline_section";
     chunk_part_index: number;
     chunk_part_count: number;
   };
@@ -54,7 +58,7 @@ export type DocumentUnitChunk = {
 
 export type DocumentUnit = {
   unitId: string;
-  unitType: "proposal" | "resolution";
+  unitType: "proposal" | "resolution" | "outline_section";
   meetingIndex: number;
   proposalIndex: number;
   proposalLocalIndex: number;

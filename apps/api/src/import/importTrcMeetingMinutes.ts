@@ -5,6 +5,7 @@ import { chunks, documents } from "../db/schema.js";
 import {
   ensureProcessedDirectories,
   iaTrcResolutionsPaths,
+  offeringFeastPaths,
   resolveFromRepositoryRoot,
   toRepositoryRelativePath,
   trcMeetingMinutesPaths
@@ -21,6 +22,18 @@ const IA_TRC_SOURCE_METADATA = {
   source_type: "ia_official",
   source_name: "IA TRC Resolutions",
   source_priority: "official"
+} as const;
+
+const OFFERING_FEAST_SOURCE_URL =
+  "https://ia.tjc.org/elibrary/ContentDetail.aspx?ItemID=14133&TOC=14133;14116;14117;14118;14119;14120;14121;14122;14124;14125;14126;14129;14130;14131&langid=1";
+
+const OFFERING_FEAST_SOURCE_METADATA = {
+  source_type: "ia_official",
+  source_name: "IA site",
+  source_priority: "official",
+  source_label: "Offering and Feast, IA site",
+  source_url: OFFERING_FEAST_SOURCE_URL,
+  source_line: "Offering and Feast, IA site"
 } as const;
 
 type Logger = {
@@ -60,16 +73,21 @@ export async function importTrcMeetingMinutes(
   const totalChunkCount = review.units.reduce((count, unit) => count + unit.chunks.length, 0);
   const chunksSkipped = totalChunkCount - importableChunks.length;
   const description = createExcerpt(importableChunks[0]?.chunkText ?? review.documentName);
+  const documentType = documentTypeForProfile(review.profile);
   const { db } = getDatabase();
 
   const importedDocument = await db.transaction(async (transaction) => {
+    for (const obsoleteSourceFilePath of obsoleteSourceFilePathsForProfile(review.profile)) {
+      await transaction.delete(documents).where(eq(documents.sourceFilePath, obsoleteSourceFilePath));
+    }
+
     const [document] = await transaction
       .insert(documents)
       .values({
         title: review.documentName,
         sourceFileName: review.sourceFileName,
         sourceFilePath: review.sourcePdfPath,
-        documentType: "pdf",
+        documentType,
         description
       })
       .onConflictDoUpdate({
@@ -77,7 +95,7 @@ export async function importTrcMeetingMinutes(
         set: {
           title: review.documentName,
           sourceFileName: review.sourceFileName,
-          documentType: "pdf",
+          documentType,
           description,
           updatedAt: sql`now()`
         }
@@ -150,7 +168,7 @@ async function resolveReviewJsonPath(reviewJsonPath?: string) {
 async function readReviewArtifact(reviewJsonPath: string) {
   const review = JSON.parse(await readFile(reviewJsonPath, "utf8")) as IngestionReviewArtifact;
 
-  if (review.profile !== "trc_meeting_minutes" && review.profile !== "ia_trc_resolutions") {
+  if (review.profile !== "trc_meeting_minutes" && review.profile !== "ia_trc_resolutions" && review.profile !== "offering_feast") {
     throw new Error(`Unsupported ingestion profile for approved import: ${review.profile}`);
   }
 
@@ -160,11 +178,19 @@ async function readReviewArtifact(reviewJsonPath: string) {
 
 function validateReviewChunks(chunksToImport: DocumentUnitChunk[]) {
   for (const chunk of chunksToImport) {
-    if (chunk.metadata.profile !== "trc_meeting_minutes" && chunk.metadata.profile !== "ia_trc_resolutions") {
+    if (
+      chunk.metadata.profile !== "trc_meeting_minutes" &&
+      chunk.metadata.profile !== "ia_trc_resolutions" &&
+      chunk.metadata.profile !== "offering_feast"
+    ) {
       throw new Error(`Unsupported chunk profile: ${chunk.metadata.profile}`);
     }
 
-    if (chunk.metadata.unit_type !== "proposal" && chunk.metadata.unit_type !== "resolution") {
+    if (
+      chunk.metadata.unit_type !== "proposal" &&
+      chunk.metadata.unit_type !== "resolution" &&
+      chunk.metadata.unit_type !== "outline_section"
+    ) {
       throw new Error(`Unsupported TRC unit type: ${chunk.metadata.unit_type}`);
     }
   }
@@ -198,6 +224,10 @@ function importedMarkerPathForProfile(profile: IngestionReviewArtifact["profile"
     return iaTrcResolutionsPaths.importedJsonPath;
   }
 
+  if (profile === "offering_feast") {
+    return offeringFeastPaths.importedJsonPath;
+  }
+
   return trcMeetingMinutesPaths.importedJsonPath;
 }
 
@@ -206,7 +236,19 @@ function sourceMetadataForProfile(profile: IngestionReviewArtifact["profile"]) {
     return IA_TRC_SOURCE_METADATA;
   }
 
+  if (profile === "offering_feast") {
+    return OFFERING_FEAST_SOURCE_METADATA;
+  }
+
   return TRC_SOURCE_METADATA;
+}
+
+function documentTypeForProfile(profile: IngestionReviewArtifact["profile"]) {
+  return profile === "offering_feast" ? "markdown" : "pdf";
+}
+
+function obsoleteSourceFilePathsForProfile(profile: IngestionReviewArtifact["profile"]) {
+  return profile === "offering_feast" ? ["data/raw-documents/offering_feast.pdf"] : [];
 }
 
 function createExcerpt(text: string) {
