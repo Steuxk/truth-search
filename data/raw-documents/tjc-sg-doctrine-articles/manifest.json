@@ -1,0 +1,22 @@
+{
+  "source": "tjc.sg - Doctrine",
+  "downloadedAt": "2026-07-02T16:12:57.104Z",
+  "outputDirectory": "data/raw-documents/tjc-sg-doctrine-articles",
+  "pageCount": 2,
+  "pages": [
+    {
+      "title": "Should Infants be Baptised?",
+      "url": "https://tjc.sg/en/read/should-infants-be-baptised",
+      "fileName": "should-infants-be-baptised.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-doctrine-articles/should-infants-be-baptised.html",
+      "downloadedAt": "2026-07-02T16:12:56.096Z"
+    },
+    {
+      "title": "Should We Conduct Infant Baptism?",
+      "url": "https://tjc.sg/en/read/should-we-conduct-infant-baptism",
+      "fileName": "should-we-conduct-infant-baptism.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-doctrine-articles/should-we-conduct-infant-baptism.html",
+      "downloadedAt": "2026-07-02T16:12:57.104Z"
+    }
+  ]
+}

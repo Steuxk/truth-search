@@ -1,0 +1,78 @@
+{
+  "source": "tjc.sg - what we believe",
+  "downloadedAt": "2026-07-01T00:00:00.000Z",
+  "outputDirectory": "data/raw-documents/tjc-sg-beliefs",
+  "pageCount": 10,
+  "pages": [
+    {
+      "title": "Water Baptism",
+      "url": "https://tjc.sg/en/beliefs/baptism",
+      "fileName": "baptism.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-beliefs/baptism.html",
+      "downloadedAt": "2026-06-30T21:55:54.900Z"
+    },
+    {
+      "title": "Holy Bible",
+      "url": "https://tjc.sg/en/beliefs/bible",
+      "fileName": "bible.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-beliefs/bible.html",
+      "downloadedAt": "2026-06-30T07:33:03.310Z"
+    },
+    {
+      "title": "Holy Communion",
+      "url": "https://tjc.sg/en/beliefs/holy-communion",
+      "fileName": "holy-communion.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-beliefs/holy-communion.html",
+      "downloadedAt": "2026-07-01T00:00:00.000Z"
+    },
+    {
+      "title": "Footwashing",
+      "url": "https://tjc.sg/en/beliefs/footwashing",
+      "fileName": "footwashing.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-beliefs/footwashing.html",
+      "downloadedAt": "2026-07-01T00:00:00.000Z"
+    },
+    {
+      "title": "Holy Spirit",
+      "url": "https://tjc.sg/en/beliefs/holy-spirit",
+      "fileName": "holy-spirit.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-beliefs/holy-spirit.html",
+      "downloadedAt": "2026-06-30T22:06:48.725Z"
+    },
+    {
+      "title": "Jesus Christ",
+      "url": "https://tjc.sg/en/beliefs/jesus-christ",
+      "fileName": "jesus-christ.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-beliefs/jesus-christ.html",
+      "downloadedAt": "2026-06-29T20:48:14.526Z"
+    },
+    {
+      "title": "One True Church",
+      "url": "https://tjc.sg/en/beliefs/one-true-church",
+      "fileName": "one-true-church.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-beliefs/one-true-church.html",
+      "downloadedAt": "2026-06-30T21:37:39.475Z"
+    },
+    {
+      "title": "Sabbath Day",
+      "url": "https://tjc.sg/en/beliefs/sabbath",
+      "fileName": "sabbath.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-beliefs/sabbath.html",
+      "downloadedAt": "2026-06-29T15:10:28.604Z"
+    },
+    {
+      "title": "Salvation By Grace",
+      "url": "https://tjc.sg/en/beliefs/salvation",
+      "fileName": "salvation.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-beliefs/salvation.html",
+      "downloadedAt": "2026-07-01T00:00:00.000Z"
+    },
+    {
+      "title": "Second Coming",
+      "url": "https://tjc.sg/en/beliefs/second-coming",
+      "fileName": "second-coming.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-beliefs/second-coming.html",
+      "downloadedAt": "2026-07-01T00:00:00.000Z"
+    }
+  ]
+}
