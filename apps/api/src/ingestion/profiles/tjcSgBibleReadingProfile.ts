@@ -16,6 +16,7 @@ export type TjcSgBibleReadingSource = {
   sourceFilePath: string;
   sourceFileName: string;
   sourceUrl: string | null;
+  aiTranslationText?: string | null;
 };
 
 export type TjcSgBibleReadingArticle = {
@@ -42,6 +43,8 @@ export function parseTjcSgBibleReadingProfile(source: TjcSgBibleReadingSource): 
   const articleText = extractArticleText(source.rawHtml, title);
   const bibleReference = inferBibleReadingReference(title, source.sourceUrl);
   const excerpt = extractDescription(source.rawHtml) ?? createExcerpt(articleText);
+  const hasChineseText = containsChineseText(articleText);
+  const aiTranslationText = source.aiTranslationText?.trim() || null;
 
   return {
     profile: TJC_SG_BIBLE_READING_PROFILE,
@@ -68,6 +71,13 @@ export function parseTjcSgBibleReadingProfile(source: TjcSgBibleReadingSource): 
           article_format: "html",
           section_type: "bible_reading_article",
           unit_type: "bible_reading_article",
+          ...(hasChineseText ? { source_language: "zh" } : {}),
+          ...(aiTranslationText
+            ? {
+                ai_translation_text: aiTranslationText,
+                ai_translation_label: "English translation (translated by AI)"
+              }
+            : {}),
           ...(date ? { article_date: date } : {}),
           ...(bibleReference
             ? {
@@ -277,6 +287,10 @@ function countWords(text: string) {
   const latinWordCount = text.match(/[A-Za-z0-9]+(?:['-][A-Za-z0-9]+)*/g)?.length ?? 0;
   const cjkCharacterCount = text.match(/[\u3400-\u9fff]/g)?.length ?? 0;
   return latinWordCount + cjkCharacterCount;
+}
+
+function containsChineseText(text: string) {
+  return /[\u3400-\u9fff]/.test(text);
 }
 
 function decodeHtmlEntities(text: string) {

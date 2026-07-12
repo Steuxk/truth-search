@@ -15,6 +15,7 @@ type SourceFile = {
   sourceFilePath: string;
   sourceFileName: string;
   sourceUrl: string | null;
+  aiTranslationText: string | null;
 };
 
 type ImportOptions = {
@@ -25,6 +26,9 @@ type ImportOptions = {
     warn?: (message: string) => void;
   };
 };
+
+const TRANSLATIONS_DIRECTORY_NAME = "translations";
+const TRANSLATION_FILE_EXTENSION = ".md";
 
 export async function importTjcSgBibleReadings(options: ImportOptions = {}): Promise<ImportDocumentsResponse> {
   const logger = options.logger;
@@ -40,7 +44,8 @@ export async function importTjcSgBibleReadings(options: ImportOptions = {}): Pro
       rawHtml,
       sourceFileName: sourceFile.sourceFileName,
       sourceFilePath: sourceFile.sourceFilePath,
-      sourceUrl: sourceFile.sourceUrl
+      sourceUrl: sourceFile.sourceUrl,
+      aiTranslationText: sourceFile.aiTranslationText
     });
     const importableChunks = article.chunks.filter((chunk) => chunk.chunkText.trim().length > 0);
 
@@ -149,6 +154,7 @@ async function resolveReadingsDirectory(readingsDirectory?: string) {
 async function findSourceFiles(readingsDirectory: string) {
   const sourceFiles: SourceFile[] = [];
   const manifest = await readManifest(readingsDirectory);
+  const translations = await readTranslationMarkdownFiles(readingsDirectory);
 
   async function walk(directory: string) {
     const entries = await readdir(directory, { withFileTypes: true });
@@ -161,6 +167,10 @@ async function findSourceFiles(readingsDirectory: string) {
       const absolutePath = path.join(directory, entry.name);
 
       if (entry.isDirectory()) {
+        if (entry.name === TRANSLATIONS_DIRECTORY_NAME) {
+          continue;
+        }
+
         await walk(absolutePath);
         continue;
       }
@@ -174,7 +184,8 @@ async function findSourceFiles(readingsDirectory: string) {
         absolutePath,
         sourceFilePath,
         sourceFileName: entry.name,
-        sourceUrl: manifest[sourceFilePath] ?? null
+        sourceUrl: manifest[sourceFilePath] ?? null,
+        aiTranslationText: translations[path.basename(entry.name, path.extname(entry.name))] ?? null
       });
     }
   }
@@ -194,6 +205,29 @@ async function readManifest(readingsDirectory: string): Promise<Record<string, s
       (manifest.pages ?? [])
         .filter((page): page is { sourceFilePath: string; url: string } => Boolean(page.sourceFilePath && page.url))
         .map((page) => [page.sourceFilePath, page.url])
+    );
+  } catch {
+    return {};
+  }
+}
+
+export async function readTranslationMarkdownFiles(readingsDirectory: string): Promise<Record<string, string>> {
+  const translationsDirectory = path.join(readingsDirectory, TRANSLATIONS_DIRECTORY_NAME);
+
+  try {
+    const entries = await readdir(translationsDirectory, { withFileTypes: true });
+    const translations = await Promise.all(
+      entries
+        .filter((entry) => entry.isFile() && path.extname(entry.name).toLowerCase() === TRANSLATION_FILE_EXTENSION)
+        .map(async (entry) => {
+          const text = (await readFile(path.join(translationsDirectory, entry.name), "utf8")).trim();
+          const sourceBaseName = path.basename(entry.name, TRANSLATION_FILE_EXTENSION);
+          return [sourceBaseName, text] as const;
+        })
+    );
+
+    return Object.fromEntries(
+      translations.filter(([, text]) => text.length > 0)
     );
   } catch {
     return {};

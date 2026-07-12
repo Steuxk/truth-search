@@ -1090,6 +1090,8 @@ function ChunkDetailView({
             {renderSourceText(detail.chunk.chunkText)}
           </article>
 
+          <AiTranslationBlock metadata={detail.chunk.metadata} />
+
           <ChunkTags chunk={detail.chunk} />
 
           {searchContext ? (
@@ -1356,6 +1358,23 @@ function renderSourceText(text: string) {
 
     return <p key={key}>{renderInlineMarkdown(block)}</p>;
   });
+}
+
+function AiTranslationBlock({ metadata }: { metadata: Record<string, unknown> }) {
+  const translationText = getStringMetadata(metadata, "ai_translation_text");
+
+  if (!translationText) {
+    return null;
+  }
+
+  const translationLabel = getStringMetadata(metadata, "ai_translation_label") ?? "English translation (translated by AI)";
+
+  return (
+    <section className="translation-panel" aria-label={translationLabel}>
+      <p className="translation-label">{translationLabel}</p>
+      <div className="source-text source-text-translation">{renderSourceText(translationText)}</div>
+    </section>
+  );
 }
 
 function renderInlineMarkdown(text: string): ReactNode[] {

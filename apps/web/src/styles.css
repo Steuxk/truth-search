@@ -986,6 +986,24 @@ h1 {
   font-size: 0.94em;
 }
 
+.translation-panel {
+  margin-top: 18px;
+}
+
+.translation-label {
+  margin: 0 0 8px;
+  color: var(--muted-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.source-text-translation {
+  border-style: dashed;
+  background: #fff;
+}
+
 .nearby-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

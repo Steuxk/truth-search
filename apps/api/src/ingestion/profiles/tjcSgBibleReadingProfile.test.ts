@@ -124,4 +124,34 @@ describe("parseTjcSgBibleReadingProfile", () => {
     assert.doesNotMatch(parsed.chunks[0]?.chunkText ?? "", /^# By Isaac/m);
     assert.match(parsed.chunks[0]?.chunkText ?? "", /^### 1\. God wants a bigger district/m);
   });
+
+  it("keeps Chinese source text and stores optional AI translation separately", () => {
+    const parsed = parseTjcSgBibleReadingProfile({
+      rawHtml: `
+        <main>
+          <section>
+            <h1>以西结书第二章: 蒙召, 使命, 勇氣, 信息</h1>
+            <p>我們在神面前靠自己的力量是站不起来的。</p>
+          </section>
+          <article>
+            <h2>先知的蒙召</h2>
+            <p>神的话临到先知，使他能站立。</p>
+          </article>
+        </main>
+      `,
+      sourceFilePath: "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-2.html",
+      sourceFileName: "ezekiel-chapter-2.html",
+      sourceUrl: "https://tjc.sg/en/read/Ezekiel-chapter-2",
+      aiTranslationText: "# The Prophet's Calling\n\nGod's word came to the prophet and enabled him to stand."
+    });
+
+    assert.match(parsed.chunks[0]?.chunkText ?? "", /我們在神面前/);
+    assert.doesNotMatch(parsed.chunks[0]?.chunkText ?? "", /The Prophet's Calling/);
+    assert.equal(parsed.chunks[0]?.metadata.source_language, "zh");
+    assert.equal(parsed.chunks[0]?.metadata.ai_translation_label, "English translation (translated by AI)");
+    assert.equal(
+      parsed.chunks[0]?.metadata.ai_translation_text,
+      "# The Prophet's Calling\n\nGod's word came to the prophet and enabled him to stand."
+    );
+  });
 });
