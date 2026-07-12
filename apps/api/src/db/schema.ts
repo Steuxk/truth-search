@@ -33,6 +33,9 @@ export const chunks = pgTable(
     heading: text("heading"),
     topic: text("topic"),
     chunkText: text("chunk_text").notNull(),
+    aiTranslationHeading: text("ai_translation_heading"),
+    aiTranslationText: text("ai_translation_text"),
+    aiTranslationLanguage: text("ai_translation_language"),
     excerpt: text("excerpt"),
     bibleReferences: text("bible_references").array().notNull().default(sql`'{}'::text[]`),
     keywords: text("keywords").array().notNull().default(sql`'{}'::text[]`),
@@ -50,7 +53,8 @@ export const chunks = pgTable(
         (
           setweight(to_tsvector('english', coalesce(${table.heading}, '')), 'A') ||
           setweight(to_tsvector('english', coalesce(${table.topic}, '')), 'A') ||
-          setweight(to_tsvector('english', array_to_string(${table.keywords}, ' ')), 'A') ||
+          setweight(to_tsvector('english', coalesce(${table.aiTranslationHeading}, '')), 'A') ||
+          setweight(to_tsvector('english', coalesce(${table.aiTranslationText}, '')), 'C') ||
           setweight(to_tsvector('english', ${table.chunkText}), 'D')
         )
       `

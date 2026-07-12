@@ -16,6 +16,9 @@ type SemanticSearchRow = {
   documentId: string;
   heading: string | null;
   topic: string | null;
+  aiTranslationHeading: string | null;
+  aiTranslationText: string | null;
+  aiTranslationLanguage: string | null;
   documentTitle: string;
   documentType: string | null;
   documentDate: string | null;
@@ -43,6 +46,9 @@ export async function searchSemanticDocuments(query: SearchQuery): Promise<Searc
       c.document_id as "documentId",
       c.heading,
       c.topic,
+      c.ai_translation_heading as "aiTranslationHeading",
+      c.ai_translation_text as "aiTranslationText",
+      c.ai_translation_language as "aiTranslationLanguage",
       d.title as "documentTitle",
       d.document_type as "documentType",
       d.date::text as "documentDate",
@@ -75,11 +81,14 @@ export async function searchSemanticDocuments(query: SearchQuery): Promise<Searc
     documentId: row.documentId,
     heading: row.heading,
     topic: row.topic,
+    aiTranslationHeading: row.aiTranslationHeading,
+    aiTranslationText: row.aiTranslationText,
+    aiTranslationLanguage: row.aiTranslationLanguage,
     documentTitle: row.documentTitle,
     documentType: row.documentType,
     documentDate: row.documentDate,
     meetingDate: row.meetingDate,
-    excerpt: row.excerpt ?? "",
+    excerpt: row.aiTranslationText ?? row.excerpt ?? "",
     sourceFileName: row.sourceFileName,
     sourceType: row.sourceType,
     sourceName: row.sourceName,

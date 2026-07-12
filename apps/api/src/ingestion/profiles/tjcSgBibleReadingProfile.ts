@@ -33,6 +33,9 @@ export type TjcSgBibleReadingArticle = {
     heading: string | null;
     topic: string | null;
     excerpt: string;
+    aiTranslationHeading: string | null;
+    aiTranslationText: string | null;
+    aiTranslationLanguage: string | null;
     metadata: Record<string, unknown>;
   }>;
 };
@@ -44,7 +47,7 @@ export function parseTjcSgBibleReadingProfile(source: TjcSgBibleReadingSource): 
   const bibleReference = inferBibleReadingReference(title, source.sourceUrl);
   const excerpt = extractDescription(source.rawHtml) ?? createExcerpt(articleText);
   const hasChineseText = containsChineseText(articleText);
-  const aiTranslationText = source.aiTranslationText?.trim() || null;
+  const aiTranslation = parseAiTranslationMarkdown(source.aiTranslationText);
 
   return {
     profile: TJC_SG_BIBLE_READING_PROFILE,
@@ -61,6 +64,9 @@ export function parseTjcSgBibleReadingProfile(source: TjcSgBibleReadingSource): 
         heading: title,
         topic: bibleReference?.label ?? "Bible Reading",
         excerpt,
+        aiTranslationHeading: aiTranslation?.heading ?? null,
+        aiTranslationText: aiTranslation?.text ?? null,
+        aiTranslationLanguage: aiTranslation ? "en" : null,
         metadata: {
           profile: TJC_SG_BIBLE_READING_PROFILE,
           ...TJC_SG_BIBLE_READING_SOURCE_METADATA,
@@ -72,12 +78,6 @@ export function parseTjcSgBibleReadingProfile(source: TjcSgBibleReadingSource): 
           section_type: "bible_reading_article",
           unit_type: "bible_reading_article",
           ...(hasChineseText ? { source_language: "zh" } : {}),
-          ...(aiTranslationText
-            ? {
-                ai_translation_text: aiTranslationText,
-                ai_translation_label: "English translation (translated by AI)"
-              }
-            : {}),
           ...(date ? { article_date: date } : {}),
           ...(bibleReference
             ? {
@@ -95,6 +95,43 @@ export function parseTjcSgBibleReadingProfile(source: TjcSgBibleReadingSource): 
       }
     ]
   };
+}
+
+export function parseAiTranslationMarkdown(text: string | null | undefined) {
+  const trimmedText = text?.trim();
+
+  if (!trimmedText) {
+    return null;
+  }
+
+  const [firstLine = "", ...remainingLines] = trimmedText.split(/\n/);
+  const heading = parseMarkdownHeadingLine(firstLine);
+
+  if (!heading) {
+    return {
+      heading: null,
+      text: trimmedText
+    };
+  }
+
+  return {
+    heading,
+    text: remainingLines.join("\n").trim() || null
+  };
+}
+
+function parseMarkdownHeadingLine(line: string) {
+  const headingMatch = /^\s*(?:\*\*)?\s*#{1,6}\s+(.+?)\s*(?:\*\*)?\s*$/.exec(line);
+
+  if (!headingMatch) {
+    return null;
+  }
+
+  return stripWrappingMarkdownBold(headingMatch[1]).trim() || null;
+}
+
+function stripWrappingMarkdownBold(text: string) {
+  return text.replace(/^\*\*(.+?)\*\*$/s, "$1");
 }
 
 function extractArticleText(html: string, title: string) {

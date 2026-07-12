@@ -94,6 +94,9 @@ export async function importTjcSgBibleReadings(options: ImportOptions = {}): Pro
           heading: chunk.heading,
           topic: chunk.topic,
           chunkText: chunk.chunkText,
+          aiTranslationHeading: chunk.aiTranslationHeading,
+          aiTranslationText: chunk.aiTranslationText,
+          aiTranslationLanguage: chunk.aiTranslationLanguage,
           excerpt: chunk.excerpt,
           metadata: chunk.metadata
         }))

@@ -77,6 +77,29 @@ describe("source text rendering", () => {
     assert.equal(styles.includes(".source-text ol"), true);
     assert.equal(styles.includes(".source-text code"), true);
   });
+
+  it("defaults bilingual source chunks to the English AI translation tab", async () => {
+    const appSource = await readFile(join(srcDir, "App.tsx"), "utf8");
+    const styles = await readFile(join(srcDir, "styles.css"), "utf8");
+
+    assert.equal(appSource.includes("SourceLanguageTabs"), true);
+    assert.equal(appSource.includes("getAiTranslationParts"), true);
+    assert.equal(appSource.includes("const translationParts = getAiTranslationParts(result);"), true);
+    assert.equal(appSource.includes("aiTranslationHeading"), true);
+    assert.equal(appSource.includes("aiTranslationText"), true);
+    assert.equal(appSource.includes("extractLeadingMarkdownTitle"), false);
+    assert.equal(appSource.includes('useState<"english" | "chinese">(translationParts ? "english" : "chinese")'), true);
+    assert.equal(/>\s*English\s*</.test(appSource), true);
+    assert.equal(/>\s*Chinese\s*</.test(appSource), true);
+    assert.equal(appSource.includes("English translation (translated by AI)"), true);
+    assert.equal(appSource.includes("Reviewed by admin"), true);
+    assert.equal(styles.includes(".language-tabs"), true);
+    assert.equal(styles.includes(".translation-review-badge"), true);
+    assert.equal(styles.includes(".translation-review-badge-icon"), true);
+    assert.equal(styles.includes(".result-card h3 strong"), true);
+    assert.equal(styles.includes(".detail-header h2 strong"), true);
+    assert.equal(styles.includes(".source-text-translation"), true);
+  });
 });
 
 describe("source filter UI", () => {

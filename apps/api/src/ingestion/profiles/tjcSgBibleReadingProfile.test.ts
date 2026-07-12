@@ -148,10 +148,10 @@ describe("parseTjcSgBibleReadingProfile", () => {
     assert.match(parsed.chunks[0]?.chunkText ?? "", /我們在神面前/);
     assert.doesNotMatch(parsed.chunks[0]?.chunkText ?? "", /The Prophet's Calling/);
     assert.equal(parsed.chunks[0]?.metadata.source_language, "zh");
-    assert.equal(parsed.chunks[0]?.metadata.ai_translation_label, "English translation (translated by AI)");
-    assert.equal(
-      parsed.chunks[0]?.metadata.ai_translation_text,
-      "# The Prophet's Calling\n\nGod's word came to the prophet and enabled him to stand."
-    );
+    assert.equal(parsed.chunks[0]?.metadata.ai_translation_label, undefined);
+    assert.equal(parsed.chunks[0]?.metadata.ai_translation_text, undefined);
+    assert.equal(parsed.chunks[0]?.aiTranslationHeading, "The Prophet's Calling");
+    assert.equal(parsed.chunks[0]?.aiTranslationText, "God's word came to the prophet and enabled him to stand.");
+    assert.equal(parsed.chunks[0]?.aiTranslationLanguage, "en");
   });
 });

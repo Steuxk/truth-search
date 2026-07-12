@@ -899,12 +899,18 @@ function SearchResultCard({
   resultIndex: number;
   sourceFilters: SourceFilterId[];
 }) {
+  const translationParts = getAiTranslationParts(result);
+  const title = result.heading ?? result.topic ?? "Untitled section";
+
   return (
     <article className={featured ? "result-card featured-card" : "result-card"}>
       <div className="result-card-header">
         <div>
           {featured ? <span className="source-badge">Official source</span> : null}
-          <h3>{result.heading ?? result.topic ?? "Untitled section"}</h3>
+          <h3>
+            <span>{title}</span>
+            {translationParts?.title ? <strong>{translationParts.title}</strong> : null}
+          </h3>
           <p className="source-line">{formatSearchResultSourceLine(result)}</p>
         </div>
         <ScoreInfo result={result} />
@@ -1052,6 +1058,8 @@ function ChunkDetailView({
 }: ChunkDetailViewProps) {
   const searchContext = detail?.searchContext ?? null;
   const sourceUrl = detail ? getChunkExternalSourceUrl(detail.chunk) : null;
+  const translationParts = detail ? getAiTranslationParts(detail.chunk) : null;
+  const detailTitle = detail ? detail.chunk.heading ?? detail.chunk.topic ?? `Chunk ${detail.chunk.chunkIndex + 1}` : "";
 
   return (
     <section className="stacked-view" aria-label="Chunk context">
@@ -1066,7 +1074,10 @@ function ChunkDetailView({
         <>
           <div className="detail-header">
             <p className="eyebrow">Source material</p>
-            <h2>{detail.chunk.heading ?? detail.chunk.topic ?? `Chunk ${detail.chunk.chunkIndex + 1}`}</h2>
+            <h2>
+              <span>{detailTitle}</span>
+              {translationParts?.title ? <strong>{translationParts.title}</strong> : null}
+            </h2>
             {searchContext ? (
               <p className="search-context-line">
                 Result {searchContext.resultIndex} of {searchContext.resultCount} for <strong>{searchContext.query}</strong>
@@ -1086,11 +1097,7 @@ function ChunkDetailView({
             )}
           </div>
 
-          <article className="source-text">
-            {renderSourceText(detail.chunk.chunkText)}
-          </article>
-
-          <AiTranslationBlock metadata={detail.chunk.metadata} />
+          <SourceLanguageTabs key={detail.chunk.id} chunkText={detail.chunk.chunkText} translationParts={translationParts} />
 
           <ChunkTags chunk={detail.chunk} />
 
@@ -1360,21 +1367,97 @@ function renderSourceText(text: string) {
   });
 }
 
-function AiTranslationBlock({ metadata }: { metadata: Record<string, unknown> }) {
-  const translationText = getStringMetadata(metadata, "ai_translation_text");
+type AiTranslationParts = {
+  body: string;
+  label: string;
+  title: string | null;
+};
 
-  if (!translationText) {
+function SourceLanguageTabs({
+  chunkText,
+  translationParts
+}: {
+  chunkText: string;
+  translationParts: AiTranslationParts | null;
+}) {
+  const [activeLanguage, setActiveLanguage] = useState<"english" | "chinese">(translationParts ? "english" : "chinese");
+
+  if (!translationParts) {
+    return <article className="source-text">{renderSourceText(chunkText)}</article>;
+  }
+
+  const isEnglishActive = activeLanguage === "english";
+
+  return (
+    <section className="language-tabs-panel" aria-label="Source language view">
+      <div className="language-tabs" role="tablist" aria-label="Choose source language">
+        <button
+          aria-controls="source-language-english"
+          aria-selected={isEnglishActive}
+          className={isEnglishActive ? "active" : undefined}
+          id="source-language-english-tab"
+          role="tab"
+          type="button"
+          onClick={() => setActiveLanguage("english")}
+        >
+          English
+        </button>
+        <button
+          aria-controls="source-language-chinese"
+          aria-selected={!isEnglishActive}
+          className={!isEnglishActive ? "active" : undefined}
+          id="source-language-chinese-tab"
+          role="tab"
+          type="button"
+          onClick={() => setActiveLanguage("chinese")}
+        >
+          Chinese
+        </button>
+      </div>
+
+      <div
+        aria-labelledby="source-language-english-tab"
+        hidden={!isEnglishActive}
+        id="source-language-english"
+        role="tabpanel"
+      >
+        <p className="translation-label">
+          <span>{translationParts.label}</span>
+          <span className="translation-review-badge">
+            <span aria-hidden="true" className="translation-review-badge-icon">
+              ✓
+            </span>
+            Reviewed by admin
+          </span>
+        </p>
+        <div className="source-text source-text-translation">{renderSourceText(translationParts.body)}</div>
+      </div>
+
+      <article
+        aria-labelledby="source-language-chinese-tab"
+        className="source-text"
+        hidden={isEnglishActive}
+        id="source-language-chinese"
+        role="tabpanel"
+      >
+        {renderSourceText(chunkText)}
+      </article>
+    </section>
+  );
+}
+
+function getAiTranslationParts(
+  source: Pick<ChunkContext, "aiTranslationHeading" | "aiTranslationLanguage" | "aiTranslationText">
+): AiTranslationParts | null {
+  if (!source.aiTranslationText || source.aiTranslationLanguage !== "en") {
     return null;
   }
 
-  const translationLabel = getStringMetadata(metadata, "ai_translation_label") ?? "English translation (translated by AI)";
-
-  return (
-    <section className="translation-panel" aria-label={translationLabel}>
-      <p className="translation-label">{translationLabel}</p>
-      <div className="source-text source-text-translation">{renderSourceText(translationText)}</div>
-    </section>
-  );
+  return {
+    body: source.aiTranslationText,
+    label: "English translation (translated by AI)",
+    title: source.aiTranslationHeading
+  };
 }
 
 function renderInlineMarkdown(text: string): ReactNode[] {

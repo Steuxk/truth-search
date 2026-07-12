@@ -55,12 +55,16 @@ type SearchRow = {
   documentId: string;
   heading: string | null;
   topic: string | null;
+  aiTranslationHeading: string | null;
+  aiTranslationText: string | null;
+  aiTranslationLanguage: string | null;
   documentTitle: string;
   documentType: string | null;
   documentDate: string | null;
   meetingDate: string | null;
   excerpt: string | null;
   headline: string | null;
+  translationHeadline: string | null;
   sourceFileName: string;
   sourceType: string | null;
   sourceName: string | null;
@@ -68,6 +72,7 @@ type SearchRow = {
   sourceLabel: string | null;
   sourceUrl: string | null;
   keywords: string[];
+  translationKeywordRank: string | number;
   keywordScore: string | number;
   semanticScore: string | number;
   combinedScore: string | number;
@@ -110,6 +115,9 @@ type PreferredBeliefRow = {
   documentId: string;
   heading: string | null;
   topic: string | null;
+  aiTranslationHeading: string | null;
+  aiTranslationText: string | null;
+  aiTranslationLanguage: string | null;
   documentTitle: string;
   documentType: string | null;
   documentDate: string | null;
@@ -135,6 +143,7 @@ export async function searchHybridDocuments(query: SearchQuery): Promise<SearchR
   const embeddingService = createEmbeddingService();
   const queryEmbedding = await embeddingService.embedText(rankingQuery);
   const queryTerms = getSimpleQueryTerms(rankingQuery);
+  const sourceTextMatchQuery = containsCjkText(query.q) ? `%${query.q.trim()}%` : null;
   const candidateLimit = query.limit * CANDIDATE_MULTIPLIER;
   const rankedLimit = candidateLimit;
 
@@ -148,6 +157,9 @@ export async function searchHybridDocuments(query: SearchQuery): Promise<SearchR
         c.document_id as "documentId",
         c.heading,
         c.topic,
+        c.ai_translation_heading as "aiTranslationHeading",
+        c.ai_translation_text as "aiTranslationText",
+        c.ai_translation_language as "aiTranslationLanguage",
         d.title as "documentTitle",
         d.document_type as "documentType",
         d.date::text as "documentDate",
@@ -159,6 +171,12 @@ export async function searchHybridDocuments(query: SearchQuery): Promise<SearchR
           search_input.query,
           'StartSel=[[, StopSel=]], MaxWords=72, MinWords=28, ShortWord=3, HighlightAll=false'
         ) as headline,
+        ts_headline(
+          'english',
+          coalesce(c.ai_translation_text, ''),
+          search_input.query,
+          'StartSel=[[, StopSel=]], MaxWords=72, MinWords=28, ShortWord=3, HighlightAll=false'
+        ) as "translationHeadline",
         d.source_file_name as "sourceFileName",
         c.metadata ->> 'source_type' as "sourceType",
         c.metadata ->> 'source_name' as "sourceName",
@@ -175,12 +193,24 @@ export async function searchHybridDocuments(query: SearchQuery): Promise<SearchR
           then 1
           else 0
         end as bible_reading_boost,
+        case
+          when ${sourceTextMatchQuery}::text is not null and c.chunk_text ilike ${sourceTextMatchQuery}
+          then 1
+          else 0
+        end as source_text_match_score,
+        ts_rank_cd(
+          setweight(to_tsvector('english', coalesce(c.ai_translation_heading, '')), 'A') ||
+          setweight(to_tsvector('english', coalesce(c.ai_translation_text, '')), 'C'),
+          search_input.query
+        ) as translation_keyword_rank,
         ts_rank_cd(
           setweight(to_tsvector('english', coalesce(c.heading, '')), 'A') ||
           setweight(to_tsvector('english', coalesce(c.topic, '')), 'A') ||
+          setweight(to_tsvector('english', coalesce(c.ai_translation_heading, '')), 'A') ||
           setweight(to_tsvector('english', array_to_string(c.keywords, ' ')), 'A') ||
           setweight(to_tsvector('english', coalesce(d.title, '')), 'B') ||
           setweight(to_tsvector('english', coalesce(d.description, '')), 'C') ||
+          setweight(to_tsvector('english', coalesce(c.ai_translation_text, '')), 'C') ||
           setweight(to_tsvector('english', coalesce(d.source_file_name, '')), 'D') ||
           setweight(to_tsvector('english', c.chunk_text), 'D'),
           search_input.query
@@ -199,8 +229,8 @@ export async function searchHybridDocuments(query: SearchQuery): Promise<SearchR
     keyword_candidates as (
       select *
       from scored_chunks
-      where keyword_rank > 0
-      order by keyword_rank desc, "documentTitle" asc, "chunkId" asc
+      where keyword_rank > 0 or source_text_match_score > 0
+      order by greatest(keyword_rank, source_text_match_score) desc, "documentTitle" asc, "chunkId" asc
       limit ${candidateLimit}
     ),
     semantic_candidates as (
@@ -219,7 +249,8 @@ export async function searchHybridDocuments(query: SearchQuery): Promise<SearchR
       select
         *,
         case
-          when keyword_rank > 0 then keyword_rank / (keyword_rank + 1)
+          when greatest(keyword_rank, source_text_match_score) > 0
+            then greatest(keyword_rank, source_text_match_score) / (greatest(keyword_rank, source_text_match_score) + 1)
           else 0
         end as keyword_score,
         case
@@ -244,12 +275,16 @@ export async function searchHybridDocuments(query: SearchQuery): Promise<SearchR
       "documentId",
       heading,
       topic,
+      "aiTranslationHeading",
+      "aiTranslationText",
+      "aiTranslationLanguage",
       "documentTitle",
       "documentType",
       "documentDate",
       "meetingDate",
       excerpt,
       headline,
+      "translationHeadline",
       "sourceFileName",
       "sourceType",
       "sourceName",
@@ -257,6 +292,7 @@ export async function searchHybridDocuments(query: SearchQuery): Promise<SearchR
       "sourceLabel",
       "sourceUrl",
       keywords,
+      translation_keyword_rank as "translationKeywordRank",
       keyword_score as "keywordScore",
       semantic_score as "semanticScore",
       combined_score as "combinedScore",
@@ -272,11 +308,14 @@ export async function searchHybridDocuments(query: SearchQuery): Promise<SearchR
     documentId: row.documentId,
     heading: row.heading,
     topic: row.topic,
+    aiTranslationHeading: row.aiTranslationHeading,
+    aiTranslationText: row.aiTranslationText,
+    aiTranslationLanguage: row.aiTranslationLanguage,
     documentTitle: row.documentTitle,
     documentType: row.documentType,
     documentDate: row.documentDate,
     meetingDate: row.meetingDate,
-    excerpt: cleanExcerpt(row.documentType === "belief_article" ? row.excerpt ?? "" : row.headline ?? row.excerpt ?? ""),
+    excerpt: getResultExcerpt(row),
     sourceFileName: row.sourceFileName,
     sourceType: row.sourceType,
     sourceName: row.sourceName,
@@ -351,6 +390,22 @@ function cleanExcerpt(excerpt: string) {
   return excerpt.replace(/\s+/g, " ").trim();
 }
 
+function getResultExcerpt(row: SearchRow) {
+  if (row.documentType === "belief_article") {
+    return cleanExcerpt(row.excerpt ?? "");
+  }
+
+  if (row.aiTranslationText && (Number(row.translationKeywordRank) > 0 || row.matchSource === "semantic")) {
+    return cleanExcerpt(row.translationHeadline || row.aiTranslationText);
+  }
+
+  return cleanExcerpt(row.headline ?? row.excerpt ?? "");
+}
+
+function containsCjkText(text: string) {
+  return /[\u3400-\u9fff]/u.test(text);
+}
+
 function isRelevantFeaturedResult(result: SearchResponse["results"][number]) {
   const hasOfficialSource =
     (result.sourceType ? FEATURED_SOURCE_TYPES.has(result.sourceType) : false) ||
@@ -390,6 +445,9 @@ async function getPreferredBeliefFeaturedResult(
       c.document_id as "documentId",
       c.heading,
       c.topic,
+      c.ai_translation_heading as "aiTranslationHeading",
+      c.ai_translation_text as "aiTranslationText",
+      c.ai_translation_language as "aiTranslationLanguage",
       d.title as "documentTitle",
       d.document_type as "documentType",
       d.date::text as "documentDate",
@@ -420,6 +478,9 @@ async function getPreferredBeliefFeaturedResult(
     documentId: row.documentId,
     heading: row.heading,
     topic: row.topic,
+    aiTranslationHeading: row.aiTranslationHeading,
+    aiTranslationText: row.aiTranslationText,
+    aiTranslationLanguage: row.aiTranslationLanguage,
     documentTitle: row.documentTitle,
     documentType: row.documentType,
     documentDate: row.documentDate,

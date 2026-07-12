@@ -15,6 +15,13 @@
       "when": 1781778725888,
       "tag": "0001_mute_loa",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1783886010925,
+      "tag": "0002_uneven_captain_universe",
+      "breakpoints": true
     }
   ]
 }

@@ -77,6 +77,8 @@ async function findChunksForEmbedding(options: { all: boolean; limit: number; of
       .select({
         id: chunks.id,
         chunkText: chunks.chunkText,
+        aiTranslationHeading: chunks.aiTranslationHeading,
+        aiTranslationText: chunks.aiTranslationText,
         metadata: chunks.metadata
       })
       .from(chunks)
@@ -87,7 +89,7 @@ async function findChunksForEmbedding(options: { all: boolean; limit: number; of
     return rows.map((row) => ({
       id: row.id,
       chunkText: row.chunkText,
-      searchText: getSearchText(row.metadata)
+      searchText: getEmbeddingText(row)
     }));
   }
 
@@ -95,6 +97,8 @@ async function findChunksForEmbedding(options: { all: boolean; limit: number; of
     .select({
       id: chunks.id,
       chunkText: chunks.chunkText,
+      aiTranslationHeading: chunks.aiTranslationHeading,
+      aiTranslationText: chunks.aiTranslationText,
       metadata: chunks.metadata
     })
     .from(chunks)
@@ -105,8 +109,26 @@ async function findChunksForEmbedding(options: { all: boolean; limit: number; of
   return rows.map((row) => ({
     id: row.id,
     chunkText: row.chunkText,
-    searchText: getSearchText(row.metadata)
+    searchText: getEmbeddingText(row)
   }));
+}
+
+function getEmbeddingText(row: {
+  chunkText: string;
+  aiTranslationHeading: string | null;
+  aiTranslationText: string | null;
+  metadata: Record<string, unknown>;
+}) {
+  const translationText = [row.aiTranslationHeading, row.aiTranslationText]
+    .filter((value): value is string => typeof value === "string" && value.trim().length > 0)
+    .join("\n\n")
+    .trim();
+
+  if (translationText) {
+    return translationText;
+  }
+
+  return getSearchText(row.metadata);
 }
 
 function getSearchText(metadata: Record<string, unknown>) {
