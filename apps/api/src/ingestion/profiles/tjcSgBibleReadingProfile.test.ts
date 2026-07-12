@@ -71,4 +71,57 @@ describe("parseTjcSgBibleReadingProfile", () => {
     assert.equal(parsed.chunks[0]?.metadata.bible_book, "Judges");
     assert.equal(parsed.chunks[0]?.metadata.passage_start_chapter, 1);
   });
+
+  it("records merged chapter ranges from tjc.sg Bible Reading articles", () => {
+    const parsed = parseTjcSgBibleReadingProfile({
+      rawHtml: `
+        <main>
+          <section>
+            <p>Bible Reading</p>
+            <h1>Ezekiel Chapters 40-41 - The Temple Vision</h1>
+            <p>A vision of restoration and worship.</p>
+          </section>
+          <section>
+            <p>The prophet sees the temple.</p>
+          </section>
+        </main>
+      `,
+      sourceFilePath: "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapters-40-41.html",
+      sourceFileName: "ezekiel-chapters-40-41.html",
+      sourceUrl: "https://tjc.sg/en/read/ezekiel-chapters-40-41"
+    });
+
+    assert.equal(parsed.chunks[0]?.metadata.bible_book, "Ezekiel");
+    assert.equal(parsed.chunks[0]?.metadata.passage_reference, "Ezekiel 40-41");
+    assert.equal(parsed.chunks[0]?.metadata.passage_start_chapter, 40);
+    assert.equal(parsed.chunks[0]?.metadata.passage_end_chapter, 41);
+    assert.equal(parsed.chunks[0]?.topic, "Ezekiel 40-41");
+  });
+
+  it("ignores literal null descriptions and keeps body headings below the intro heading", () => {
+    const parsed = parseTjcSgBibleReadingProfile({
+      rawHtml: `
+        <html>
+          <head><meta name="description" content="null" /></head>
+          <body>
+            <main>
+              <section><h1>Ezekiel Chapter 45 - When God wants to dwell among His people…</h1></section>
+              <p>By Isaac · 13 Sep 2024 · 3 min read</p>
+              <article>
+                <h1>1. God wants a bigger district</h1>
+                <p>The body heading should not become the article intro heading.</p>
+              </article>
+            </main>
+          </body>
+        </html>
+      `,
+      sourceFilePath: "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-45.html",
+      sourceFileName: "ezekiel-chapter-45.html",
+      sourceUrl: "https://tjc.sg/en/read/ezekiel-chapter-45"
+    });
+
+    assert.doesNotMatch(parsed.chunks[0]?.chunkText ?? "", /^# null/m);
+    assert.doesNotMatch(parsed.chunks[0]?.chunkText ?? "", /^# By Isaac/m);
+    assert.match(parsed.chunks[0]?.chunkText ?? "", /^### 1\. God wants a bigger district/m);
+  });
 });

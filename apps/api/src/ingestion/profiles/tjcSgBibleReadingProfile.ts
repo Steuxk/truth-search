@@ -73,8 +73,8 @@ export function parseTjcSgBibleReadingProfile(source: TjcSgBibleReadingSource): 
             ? {
                 bible_book: bibleReference.bibleBook,
                 passage_reference: bibleReference.label,
-                passage_start_chapter: bibleReference.chapter,
-                passage_end_chapter: bibleReference.chapter
+                passage_start_chapter: bibleReference.startChapter,
+                passage_end_chapter: bibleReference.endChapter
               }
             : {}),
           chunk_part_index: 0,
@@ -112,6 +112,7 @@ function extractArticleText(html: string, title: string) {
     .replace(/^##\s+Founded by the Holy Spirit[\s\S]*$/im, "")
     .replace(/^#\s+Who We Are[\s\S]*$/im, "")
     .replace(/^##\s+Follow us on social media[\s\S]*$/im, "")
+    .replace(/^#\s+(.+)$/gm, "### $1")
     .replace(/^##\s+(.+)$/gm, "### $1")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
@@ -169,7 +170,8 @@ function extractDescription(html: string) {
     html.match(/<meta\b[^>]*name=["']description["'][^>]*content=["']([^"']+)["'][^>]*>/i)?.[1] ??
     html.match(/<meta\b[^>]*content=["']([^"']+)["'][^>]*name=["']description["'][^>]*>/i)?.[1];
 
-  return description ? htmlToText(description) : null;
+  const text = description ? htmlToText(description) : null;
+  return text && !/^null$/i.test(text) ? text : null;
 }
 
 function extractIntroDescriptionFromMarkdown(markdown: string, title: string) {
@@ -185,7 +187,9 @@ function extractIntroDescriptionFromMarkdown(markdown: string, title: string) {
 }
 
 function isPageChromeLine(text: string) {
-  return /^(Bible Reading|Contents|Written by|A little robe|\d+\s+min read|\d{1,2}\s+[A-Z][a-z]{2}\s+\d{4})$/i.test(text);
+  return /^(Bible Reading|Contents|Written by|A little robe|\d+\s+min read|\d{1,2}\s+[A-Z][a-z]{2}\s+\d{4}|By\s+.+?\s+·\s+\d{1,2}\s+[A-Z][a-z]{2}\s+\d{4}\s+·\s+\d+\s+min read)$/i.test(
+    text
+  );
 }
 
 function extractIsoDate(html: string) {
@@ -212,15 +216,19 @@ function inferBibleReadingReference(title: string, sourceUrl: string | null) {
   const candidates = [title, sourceUrl ? sourceUrl.split("/").at(-1)?.replace(/-/g, " ") ?? "" : ""];
 
   for (const candidate of candidates) {
-    const match = candidate.match(/\b((?:[1-3]\s+)?[A-Za-z]+(?:\s+of\s+[A-Za-z]+)?)\s+(?:chapter\s+)?(\d+)\b/i);
+    const match = candidate.match(
+      /\b((?:[1-3]\s+)?[A-Za-z]+(?:\s+of\s+[A-Za-z]+)?)\s+(?:chapters?\s+)?(\d+)(?:\s*[-–]\s*(\d+))?\b/i
+    );
     const bibleBook = match ? normalizeBibleBookName(match[1]) : null;
 
     if (bibleBook) {
-      const chapter = Number(match?.[2]);
+      const startChapter = Number(match?.[2]);
+      const endChapter = match?.[3] ? Number(match[3]) : startChapter;
       return {
         bibleBook,
-        chapter,
-        label: `${bibleBook} ${chapter}`
+        startChapter,
+        endChapter,
+        label: startChapter === endChapter ? `${bibleBook} ${startChapter}` : `${bibleBook} ${startChapter}-${endChapter}`
       };
     }
   }
@@ -266,7 +274,9 @@ function escapeRegExp(text: string) {
 }
 
 function countWords(text: string) {
-  return text.trim().split(/\s+/).filter(Boolean).length;
+  const latinWordCount = text.match(/[A-Za-z0-9]+(?:['-][A-Za-z0-9]+)*/g)?.length ?? 0;
+  const cjkCharacterCount = text.match(/[\u3400-\u9fff]/g)?.length ?? 0;
+  return latinWordCount + cjkCharacterCount;
 }
 
 function decodeHtmlEntities(text: string) {

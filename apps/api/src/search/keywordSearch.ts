@@ -170,8 +170,8 @@ export async function searchHybridDocuments(query: SearchQuery): Promise<SearchR
           when ${preferredBibleReadingReference?.bibleBook ?? null}::text is not null
             and c.metadata ->> 'profile' = 'tjc_sg_bible_reading'
             and c.metadata ->> 'bible_book' = ${preferredBibleReadingReference?.bibleBook ?? null}
-            and c.metadata ->> 'passage_start_chapter' = ${preferredBibleReadingReference ? String(preferredBibleReadingReference.chapter) : null}
-            and c.metadata ->> 'passage_end_chapter' = ${preferredBibleReadingReference ? String(preferredBibleReadingReference.chapter) : null}
+            and (c.metadata ->> 'passage_start_chapter')::int <= ${preferredBibleReadingReference?.chapter ?? null}::int
+            and (c.metadata ->> 'passage_end_chapter')::int >= ${preferredBibleReadingReference?.chapter ?? null}::int
           then 1
           else 0
         end as bible_reading_boost,

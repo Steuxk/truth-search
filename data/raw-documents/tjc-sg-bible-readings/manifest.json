@@ -1,9 +1,562 @@
 {
   "source": "tjc.sg - Bible Reading",
-  "downloadedAt": "2026-07-02T15:35:39.181Z",
+  "downloadedAt": "2026-07-11T21:06:05.546Z",
   "outputDirectory": "data/raw-documents/tjc-sg-bible-readings",
-  "pageCount": 21,
+  "pageCount": 117,
   "pages": [
+    {
+      "title": "1 Chronicles Chapter 3 - If We Are Faithless, He Remains Faithful",
+      "url": "https://tjc.sg/en/read/1-chronicles-3",
+      "fileName": "1-chronicles-3.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/1-chronicles-3.html",
+      "downloadedAt": "2026-07-11T09:46:10.771Z"
+    },
+    {
+      "title": "1 Chronicles Chapter 1 - Placed by Purpose",
+      "url": "https://tjc.sg/en/read/1-chronicles-chapter-1",
+      "fileName": "1-chronicles-chapter-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/1-chronicles-chapter-1.html",
+      "downloadedAt": "2026-07-11T09:46:10.538Z"
+    },
+    {
+      "title": "1 Chronicles Chapter 10 - Don’t Let Your Good Works Wither",
+      "url": "https://tjc.sg/en/read/1-chronicles-chapter-10",
+      "fileName": "1-chronicles-chapter-10.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/1-chronicles-chapter-10.html",
+      "downloadedAt": "2026-07-11T09:46:15.653Z"
+    },
+    {
+      "title": "1 Chronicles Chapter 11 - Devotion to the King",
+      "url": "https://tjc.sg/en/read/1-chronicles-chapter-11",
+      "fileName": "1-chronicles-chapter-11.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/1-chronicles-chapter-11.html",
+      "downloadedAt": "2026-07-11T09:46:15.921Z"
+    },
+    {
+      "title": "1 Chronicles Chapter 12 - Loving To Work With Others",
+      "url": "https://tjc.sg/en/read/1-chronicles-chapter-12",
+      "fileName": "1-chronicles-chapter-12.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/1-chronicles-chapter-12.html",
+      "downloadedAt": "2026-07-11T09:46:16.033Z"
+    },
+    {
+      "title": "1 Chronicles Chapter 13 - To Obey Is Better Than Sacrifice",
+      "url": "https://tjc.sg/en/read/1-chronicles-chapter-13",
+      "fileName": "1-chronicles-chapter-13.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/1-chronicles-chapter-13.html",
+      "downloadedAt": "2026-07-11T09:46:16.412Z"
+    },
+    {
+      "title": "1 Chronicles Chapter 2 - Genealogy & Descendants",
+      "url": "https://tjc.sg/en/read/1-chronicles-chapter-2",
+      "fileName": "1-chronicles-chapter-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/1-chronicles-chapter-2.html",
+      "downloadedAt": "2026-07-11T09:46:10.645Z"
+    },
+    {
+      "title": "1 Chronicles Chapter 4 - An Honourable Reversal",
+      "url": "https://tjc.sg/en/read/1-chronicles-chapter-4",
+      "fileName": "1-chronicles-chapter-4.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/1-chronicles-chapter-4.html",
+      "downloadedAt": "2026-07-11T09:46:12.107Z"
+    },
+    {
+      "title": "1 Chronicles Chapter 5 - Turning Away from God: The Wrong Choice",
+      "url": "https://tjc.sg/en/read/1-chronicles-chapter-5",
+      "fileName": "1-chronicles-chapter-5.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/1-chronicles-chapter-5.html",
+      "downloadedAt": "2026-07-11T09:46:12.236Z"
+    },
+    {
+      "title": "1 Chronicles Chapter 6 - The LORD is Their Portion",
+      "url": "https://tjc.sg/en/read/1-chronicles-chapter-6",
+      "fileName": "1-chronicles-chapter-6.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/1-chronicles-chapter-6.html",
+      "downloadedAt": "2026-07-11T09:46:13.186Z"
+    },
+    {
+      "title": "1 Chronicles Chapter 7 – What A Family Carries",
+      "url": "https://tjc.sg/en/read/1-chronicles-chapter-7",
+      "fileName": "1-chronicles-chapter-7.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/1-chronicles-chapter-7.html",
+      "downloadedAt": "2026-07-11T09:46:14.159Z"
+    },
+    {
+      "title": "1 Chronicles Chapter 8 - Preserved by Grace",
+      "url": "https://tjc.sg/en/read/1-chronicles-chapter-8",
+      "fileName": "1-chronicles-chapter-8.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/1-chronicles-chapter-8.html",
+      "downloadedAt": "2026-07-11T09:46:14.762Z"
+    },
+    {
+      "title": "1 Chronicles Chapter 9 - God Honours Faithful Servants",
+      "url": "https://tjc.sg/en/read/1-chronicles-chapter-9",
+      "fileName": "1-chronicles-chapter-9.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/1-chronicles-chapter-9.html",
+      "downloadedAt": "2026-07-11T09:46:15.519Z"
+    },
+    {
+      "title": "2 Samuel Chapter 1 – Honour What God Has Appointed",
+      "url": "https://tjc.sg/en/read/2-samuel-chapter-1",
+      "fileName": "2-samuel-chapter-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/2-samuel-chapter-1.html",
+      "downloadedAt": "2026-07-11T12:11:08.260Z"
+    },
+    {
+      "title": "2 Samuel Chapter 10 - The Hirelings Who Fled",
+      "url": "https://tjc.sg/en/read/2-samuel-chapter-10",
+      "fileName": "2-samuel-chapter-10.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/2-samuel-chapter-10.html",
+      "downloadedAt": "2026-07-11T12:11:09.550Z"
+    },
+    {
+      "title": "2 Samuel Chapter 11 - Scheming Heart, Inescapable God",
+      "url": "https://tjc.sg/en/read/2-samuel-chapter-11",
+      "fileName": "2-samuel-chapter-11.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/2-samuel-chapter-11.html",
+      "downloadedAt": "2026-07-11T12:11:09.747Z"
+    },
+    {
+      "title": "2 Samuel Chapter 12 - Humility in Repentance",
+      "url": "https://tjc.sg/en/read/2-samuel-chapter-12",
+      "fileName": "2-samuel-chapter-12.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/2-samuel-chapter-12.html",
+      "downloadedAt": "2026-07-11T12:11:09.869Z"
+    },
+    {
+      "title": "2 Samuel Chapter 13 - Guarding Your Heart and Mind",
+      "url": "https://tjc.sg/en/read/2-samuel-chapter-13",
+      "fileName": "2-samuel-chapter-13.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/2-samuel-chapter-13.html",
+      "downloadedAt": "2026-07-11T12:11:09.974Z"
+    },
+    {
+      "title": "2 Samuel Chapter 14 - When Wise Words Work, Pride Burns Fields",
+      "url": "https://tjc.sg/en/read/2-samuel-chapter-14",
+      "fileName": "2-samuel-chapter-14.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/2-samuel-chapter-14.html",
+      "downloadedAt": "2026-07-11T12:11:10.094Z"
+    },
+    {
+      "title": "2 Samuel Chapter 15 - Perils of Pride and Rebellion",
+      "url": "https://tjc.sg/en/read/2-samuel-chapter-15",
+      "fileName": "2-samuel-chapter-15.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/2-samuel-chapter-15.html",
+      "downloadedAt": "2026-07-11T12:11:10.223Z"
+    },
+    {
+      "title": "2 Samuel Chapter 16 - “Come Out! Come Out! You Bloodthirsty Man, You Rogue!”",
+      "url": "https://tjc.sg/en/read/2-samuel-chapter-16",
+      "fileName": "2-samuel-chapter-16.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/2-samuel-chapter-16.html",
+      "downloadedAt": "2026-07-11T12:11:10.340Z"
+    },
+    {
+      "title": "2 Samuel Chapter 17 - “Shall we do as he says? If not, speak up.”",
+      "url": "https://tjc.sg/en/read/2-samuel-chapter-17",
+      "fileName": "2-samuel-chapter-17.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/2-samuel-chapter-17.html",
+      "downloadedAt": "2026-07-11T12:11:10.458Z"
+    },
+    {
+      "title": "2 Samuel Chapter 18 - A Father’s Love",
+      "url": "https://tjc.sg/en/read/2-samuel-chapter-18",
+      "fileName": "2-samuel-chapter-18.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/2-samuel-chapter-18.html",
+      "downloadedAt": "2026-07-11T12:11:10.567Z"
+    },
+    {
+      "title": "2 Samuel Chapter 19 - When Difficulties Keep Coming: David’s Return and the Long Race",
+      "url": "https://tjc.sg/en/read/2-samuel-chapter-19",
+      "fileName": "2-samuel-chapter-19.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/2-samuel-chapter-19.html",
+      "downloadedAt": "2026-07-11T12:11:10.674Z"
+    },
+    {
+      "title": "2 Samuel Chapter 2 - Do You Please Your King?",
+      "url": "https://tjc.sg/en/read/2-samuel-chapter-2",
+      "fileName": "2-samuel-chapter-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/2-samuel-chapter-2.html",
+      "downloadedAt": "2026-07-11T12:11:08.423Z"
+    },
+    {
+      "title": "2 Samuel Chapter 20 – Useful, Capable, but Defiant: Warnings from Joab’s Service",
+      "url": "https://tjc.sg/en/read/2-samuel-chapter-20",
+      "fileName": "2-samuel-chapter-20.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/2-samuel-chapter-20.html",
+      "downloadedAt": "2026-07-11T12:11:10.774Z"
+    },
+    {
+      "title": "2 Samuel Chapter 21 - Keeping Promises",
+      "url": "https://tjc.sg/en/read/2-samuel-chapter-21",
+      "fileName": "2-samuel-chapter-21.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/2-samuel-chapter-21.html",
+      "downloadedAt": "2026-07-11T12:11:10.887Z"
+    },
+    {
+      "title": "2 Samuel Chapter 22 - My Rock, My Fortress, My Deliverer",
+      "url": "https://tjc.sg/en/read/2-samuel-chapter-22",
+      "fileName": "2-samuel-chapter-22.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/2-samuel-chapter-22.html",
+      "downloadedAt": "2026-07-11T12:11:11.027Z"
+    },
+    {
+      "title": "2 Samuel Chapter 23 - Heart of A Good Shepherd",
+      "url": "https://tjc.sg/en/read/2-samuel-chapter-23",
+      "fileName": "2-samuel-chapter-23.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/2-samuel-chapter-23.html",
+      "downloadedAt": "2026-07-11T12:11:11.172Z"
+    },
+    {
+      "title": "2 Samuel Chapter 24 - What Are You Counting?",
+      "url": "https://tjc.sg/en/read/2-samuel-chapter-24",
+      "fileName": "2-samuel-chapter-24.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/2-samuel-chapter-24.html",
+      "downloadedAt": "2026-07-11T12:11:11.322Z"
+    },
+    {
+      "title": "2 Samuel Chapter 3 - When God Makes a Way",
+      "url": "https://tjc.sg/en/read/2-samuel-chapter-3",
+      "fileName": "2-samuel-chapter-3.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/2-samuel-chapter-3.html",
+      "downloadedAt": "2026-07-11T12:11:08.557Z"
+    },
+    {
+      "title": "2 Samuel Chapter 4 - Do We Know the Heart of Our Lord?",
+      "url": "https://tjc.sg/en/read/2-samuel-chapter-4",
+      "fileName": "2-samuel-chapter-4.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/2-samuel-chapter-4.html",
+      "downloadedAt": "2026-07-11T12:11:08.667Z"
+    },
+    {
+      "title": "2 Samuel Chapter 5 - Even After Victory",
+      "url": "https://tjc.sg/en/read/2-samuel-chapter-5",
+      "fileName": "2-samuel-chapter-5.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/2-samuel-chapter-5.html",
+      "downloadedAt": "2026-07-11T12:11:08.785Z"
+    },
+    {
+      "title": "2 Samuel Chapter 6 - Searching for God Through a Fatal Touch",
+      "url": "https://tjc.sg/en/read/2-samuel-chapter-6",
+      "fileName": "2-samuel-chapter-6.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/2-samuel-chapter-6.html",
+      "downloadedAt": "2026-07-11T12:11:08.889Z"
+    },
+    {
+      "title": "2 Samuel Chapter 7 - Heart Check",
+      "url": "https://tjc.sg/en/read/2-samuel-chapter-7",
+      "fileName": "2-samuel-chapter-7.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/2-samuel-chapter-7.html",
+      "downloadedAt": "2026-07-11T12:11:09.140Z"
+    },
+    {
+      "title": "2 Samuel Chapter 8 - God Will Always Give Us the Victory",
+      "url": "https://tjc.sg/en/read/2-samuel-chapter-8",
+      "fileName": "2-samuel-chapter-8.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/2-samuel-chapter-8.html",
+      "downloadedAt": "2026-07-11T12:11:09.266Z"
+    },
+    {
+      "title": "2 Samuel Chapter 9 – The Kindness of God in the Likeness of Man",
+      "url": "https://tjc.sg/en/read/2-samuel-chapter-9",
+      "fileName": "2-samuel-chapter-9.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/2-samuel-chapter-9.html",
+      "downloadedAt": "2026-07-11T12:11:09.432Z"
+    },
+    {
+      "title": "Ezekiel Chapter 1 - The Four Living Creatures",
+      "url": "https://tjc.sg/en/read/ezekiel-chapter-1",
+      "fileName": "ezekiel-chapter-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-1.html",
+      "downloadedAt": "2026-07-11T21:05:55.531Z"
+    },
+    {
+      "title": "Ezekiel Chapter 11 – God’s Happily Ever After",
+      "url": "https://tjc.sg/en/read/ezekiel-chapter-11",
+      "fileName": "ezekiel-chapter-11.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-11.html",
+      "downloadedAt": "2026-07-11T21:05:58.310Z"
+    },
+    {
+      "title": "Ezekiel Chapter 12 - The Continuous Cycle of Sin",
+      "url": "https://tjc.sg/en/read/ezekiel-chapter-12",
+      "fileName": "ezekiel-chapter-12.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-12.html",
+      "downloadedAt": "2026-07-11T21:05:58.465Z"
+    },
+    {
+      "title": "Ezekiel Chapter 13 - False Prophets",
+      "url": "https://tjc.sg/en/read/ezekiel-chapter-13",
+      "fileName": "ezekiel-chapter-13.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-13.html",
+      "downloadedAt": "2026-07-11T21:05:58.636Z"
+    },
+    {
+      "title": "Ezekiel Chapter 14 - Idols Are Not Always Only Physical Statues",
+      "url": "https://tjc.sg/en/read/ezekiel-chapter-14",
+      "fileName": "ezekiel-chapter-14.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-14.html",
+      "downloadedAt": "2026-07-11T21:05:58.798Z"
+    },
+    {
+      "title": "Ezekiel Chapter 15 - The Vine Planted in Canaan",
+      "url": "https://tjc.sg/en/read/ezekiel-chapter-15",
+      "fileName": "ezekiel-chapter-15.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-15.html",
+      "downloadedAt": "2026-07-11T21:05:58.943Z"
+    },
+    {
+      "title": "Ezekiel Chapter 17",
+      "url": "https://tjc.sg/en/read/ezekiel-chapter-17",
+      "fileName": "ezekiel-chapter-17.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-17.html",
+      "downloadedAt": "2026-07-11T21:05:59.170Z"
+    },
+    {
+      "title": "Ezekiel Chapter 18",
+      "url": "https://tjc.sg/en/read/ezekiel-chapter-18",
+      "fileName": "ezekiel-chapter-18.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-18.html",
+      "downloadedAt": "2026-07-11T21:05:59.343Z"
+    },
+    {
+      "title": "以西结书第二章: 蒙召, 使命, 勇氣, 信息",
+      "url": "https://tjc.sg/en/read/Ezekiel-chapter-2",
+      "fileName": "ezekiel-chapter-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-2.html",
+      "downloadedAt": "2026-07-11T21:05:56.640Z"
+    },
+    {
+      "title": "Ezekiel Chapter 20",
+      "url": "https://tjc.sg/en/read/ezekiel-chapter-20",
+      "fileName": "ezekiel-chapter-20.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-20.html",
+      "downloadedAt": "2026-07-11T21:05:59.575Z"
+    },
+    {
+      "title": "Ezekiel Chapter 21 - The Sword of God",
+      "url": "https://tjc.sg/en/read/ezekiel-chapter-21",
+      "fileName": "ezekiel-chapter-21.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-21.html",
+      "downloadedAt": "2026-07-11T21:05:59.734Z"
+    },
+    {
+      "title": "Ezekiel Chapter 22 - Even When His People Fail, God Is Still God",
+      "url": "https://tjc.sg/en/read/ezekiel-chapter-22",
+      "fileName": "ezekiel-chapter-22.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-22.html",
+      "downloadedAt": "2026-07-11T21:05:59.879Z"
+    },
+    {
+      "title": "Ezekiel Chapter 23",
+      "url": "https://tjc.sg/en/read/ezekiel-chapter-23",
+      "fileName": "ezekiel-chapter-23.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-23.html",
+      "downloadedAt": "2026-07-11T21:06:00.035Z"
+    },
+    {
+      "title": "Ezekiel Chapter 24 – God’s Message In The Mess",
+      "url": "https://tjc.sg/en/read/ezekiel-chapter-24",
+      "fileName": "ezekiel-chapter-24.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-24.html",
+      "downloadedAt": "2026-07-11T21:06:00.385Z"
+    },
+    {
+      "title": "Ezekiel Chapter 25",
+      "url": "https://tjc.sg/en/read/ezekiel-chapter-25",
+      "fileName": "ezekiel-chapter-25.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-25.html",
+      "downloadedAt": "2026-07-11T21:06:00.769Z"
+    },
+    {
+      "title": "以西结书第三章: 让神的话成为生命的力量",
+      "url": "https://tjc.sg/en/read/Ezekiel-chapter-3",
+      "fileName": "ezekiel-chapter-3.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-3.html",
+      "downloadedAt": "2026-07-11T21:05:57.412Z"
+    },
+    {
+      "title": "Ezekiel Chapter 31",
+      "url": "https://tjc.sg/en/read/ezekiel-chapter-31",
+      "fileName": "ezekiel-chapter-31.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-31.html",
+      "downloadedAt": "2026-07-11T21:06:01.007Z"
+    },
+    {
+      "title": "Ezekiel Chapter 33",
+      "url": "https://tjc.sg/en/read/ezekiel-chapter-33",
+      "fileName": "ezekiel-chapter-33.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-33.html",
+      "downloadedAt": "2026-07-11T21:06:01.300Z"
+    },
+    {
+      "title": "Ezekiel Chapter 34 - Reflections On Our Shepherding Ministry",
+      "url": "https://tjc.sg/en/read/ezekiel-chapter-34",
+      "fileName": "ezekiel-chapter-34.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-34.html",
+      "downloadedAt": "2026-07-11T21:06:01.546Z"
+    },
+    {
+      "title": "Ezekiel Chapter 36",
+      "url": "https://tjc.sg/en/read/ezekiel-chapter-36",
+      "fileName": "ezekiel-chapter-36.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-36.html",
+      "downloadedAt": "2026-07-11T21:06:01.743Z"
+    },
+    {
+      "title": "Ezekiel Chapter 37 (Chinese)",
+      "url": "https://tjc.sg/en/read/ezekiel-chapter-37",
+      "fileName": "ezekiel-chapter-37.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-37.html",
+      "downloadedAt": "2026-07-11T21:06:02.964Z"
+    },
+    {
+      "title": "Ezekiel Chapter 38 - Coming Like a Storm, Covering Like a Cloud",
+      "url": "https://tjc.sg/en/read/ezekiel-chapter-38",
+      "fileName": "ezekiel-chapter-38.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-38.html",
+      "downloadedAt": "2026-07-11T21:06:03.112Z"
+    },
+    {
+      "title": "Ezekiel Chapter 39",
+      "url": "https://tjc.sg/en/read/ezekiel-chapter-39",
+      "fileName": "ezekiel-chapter-39.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-39.html",
+      "downloadedAt": "2026-07-11T21:06:03.369Z"
+    },
+    {
+      "title": "Ezekiel Chapter 4 - Surrendering to God",
+      "url": "https://tjc.sg/en/read/ezekiel-chapter-4",
+      "fileName": "ezekiel-chapter-4.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-4.html",
+      "downloadedAt": "2026-07-11T21:05:57.618Z"
+    },
+    {
+      "title": "Ezekiel Chapter 43 - God&#x27;s Glory Returns To The Temple",
+      "url": "https://tjc.sg/en/read/ezekiel-chapter-43",
+      "fileName": "ezekiel-chapter-43.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-43.html",
+      "downloadedAt": "2026-07-11T21:06:04.053Z"
+    },
+    {
+      "title": "Ezekiel Chapter 44",
+      "url": "https://tjc.sg/en/read/ezekiel-chapter-44",
+      "fileName": "ezekiel-chapter-44.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-44.html",
+      "downloadedAt": "2026-07-11T21:06:04.464Z"
+    },
+    {
+      "title": "Ezekiel Chapter 45 - When God wants to dwell among His people…",
+      "url": "https://tjc.sg/en/read/ezekiel-chapter-45",
+      "fileName": "ezekiel-chapter-45.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-45.html",
+      "downloadedAt": "2026-07-11T21:06:04.813Z"
+    },
+    {
+      "title": "Ezekiel Chapter 46 - A Prince Amidst His People",
+      "url": "https://tjc.sg/en/read/ezekiel-chapter-46",
+      "fileName": "ezekiel-chapter-46.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-46.html",
+      "downloadedAt": "2026-07-11T21:06:05.029Z"
+    },
+    {
+      "title": "Ezekiel Chapter 47",
+      "url": "https://tjc.sg/en/read/ezekiel-chapter-47",
+      "fileName": "ezekiel-chapter-47.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-47.html",
+      "downloadedAt": "2026-07-11T21:06:05.342Z"
+    },
+    {
+      "title": "Ezekiel Chapter 48 - The LORD Is There",
+      "url": "https://tjc.sg/en/read/ezekiel-chapter-48",
+      "fileName": "ezekiel-chapter-48.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-48.html",
+      "downloadedAt": "2026-07-11T21:06:05.546Z"
+    },
+    {
+      "title": "Ezekiel Chapter 7 - Loving Through Repetition",
+      "url": "https://tjc.sg/en/read/ezekiel-chapter-7-loving-through-repetition",
+      "fileName": "ezekiel-chapter-7-loving-through-repetition.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-7-loving-through-repetition.html",
+      "downloadedAt": "2026-07-11T21:05:57.880Z"
+    },
+    {
+      "title": "Ezekiel Chapter 8 - Hypocrisy and Idolatry",
+      "url": "https://tjc.sg/en/read/ezekiel-chapter-8",
+      "fileName": "ezekiel-chapter-8.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapter-8.html",
+      "downloadedAt": "2026-07-11T21:05:58.136Z"
+    },
+    {
+      "title": "Ezekiel Chapters 40-41",
+      "url": "https://tjc.sg/en/read/ezekiel-chapters-40-41",
+      "fileName": "ezekiel-chapters-40-41.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/ezekiel-chapters-40-41.html",
+      "downloadedAt": "2026-07-11T21:06:03.794Z"
+    },
+    {
+      "title": "Haggai Chapter 1 - Consider Your Ways",
+      "url": "https://tjc.sg/en/read/haggai-chapter-1",
+      "fileName": "haggai-chapter-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/haggai-chapter-1.html",
+      "downloadedAt": "2026-07-09T14:31:29.576Z"
+    },
+    {
+      "title": "Haggai Chapter 2 - The Glory of This Latter Temple Shall Be Greater Than the Former",
+      "url": "https://tjc.sg/en/read/haggai-chapter-2",
+      "fileName": "haggai-chapter-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/haggai-chapter-2.html",
+      "downloadedAt": "2026-07-09T14:31:29.714Z"
+    },
+    {
+      "title": "Joel Chapter 1 - What is Our Response to Calamity?",
+      "url": "https://tjc.sg/en/read/joel-chapter-1",
+      "fileName": "joel-chapter-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/joel-chapter-1.html",
+      "downloadedAt": "2026-07-09T14:44:31.184Z"
+    },
+    {
+      "title": "Joel Chapter 2 - Rewriting the Sinner&#x27;s Story",
+      "url": "https://tjc.sg/en/read/joel-chapter-2",
+      "fileName": "joel-chapter-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/joel-chapter-2.html",
+      "downloadedAt": "2026-07-09T14:44:31.410Z"
+    },
+    {
+      "title": "Joel Chapter 3 - Judgment in the Valley, Shelter in the Mountain",
+      "url": "https://tjc.sg/en/read/joel-chapter-3",
+      "fileName": "joel-chapter-3.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/joel-chapter-3.html",
+      "downloadedAt": "2026-07-09T14:44:31.616Z"
+    },
+    {
+      "title": "Jonah Chapter 1 - The Absolute Authority of God",
+      "url": "https://tjc.sg/en/read/jonah-chapter-1",
+      "fileName": "jonah-chapter-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/jonah-chapter-1.html",
+      "downloadedAt": "2026-07-11T12:34:57.827Z"
+    },
+    {
+      "title": "Jonah Chapter 2 - In My Distress, I Cried Out To The Lord",
+      "url": "https://tjc.sg/en/read/jonah-chapter-2",
+      "fileName": "jonah-chapter-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/jonah-chapter-2.html",
+      "downloadedAt": "2026-07-11T12:34:58.290Z"
+    },
+    {
+      "title": "Jonah Chapter 3 - The Generous Mercy of God",
+      "url": "https://tjc.sg/en/read/jonah-chapter-3",
+      "fileName": "jonah-chapter-3.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/jonah-chapter-3.html",
+      "downloadedAt": "2026-07-11T12:34:58.577Z"
+    },
+    {
+      "title": "Jonah Chapter 4 - Anger and Mercy",
+      "url": "https://tjc.sg/en/read/jonah-chapter-4",
+      "fileName": "jonah-chapter-4.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/jonah-chapter-4.html",
+      "downloadedAt": "2026-07-11T12:34:58.776Z"
+    },
     {
       "title": "Judges Chapter 1 - The Danger of Compromise",
       "url": "https://tjc.sg/en/read/judges-chapter-1",
@@ -150,6 +703,125 @@
       "fileName": "judges-chapter-9.html",
       "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/judges-chapter-9.html",
       "downloadedAt": "2026-07-02T15:20:18.120Z"
+    },
+    {
+      "title": "Zechariah Chapter 1 - Return, See God&#x27;s Zeal And Power For His People",
+      "url": "https://tjc.sg/en/read/zechariah-chapter-1",
+      "fileName": "zechariah-chapter-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/zechariah-chapter-1.html",
+      "downloadedAt": "2026-07-09T14:39:45.891Z"
+    },
+    {
+      "title": "Zechariah Chapter 10 - As Though I Had Not Rejected Them",
+      "url": "https://tjc.sg/en/read/zechariah-chapter-10",
+      "fileName": "zechariah-chapter-10.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/zechariah-chapter-10.html",
+      "downloadedAt": "2026-07-09T14:39:48.212Z"
+    },
+    {
+      "title": "Zechariah Chapter 11 - The Shepherd, Priced at 30 Pieces of Silver",
+      "url": "https://tjc.sg/en/read/zechariah-chapter-11",
+      "fileName": "zechariah-chapter-11.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/zechariah-chapter-11.html",
+      "downloadedAt": "2026-07-09T14:39:48.326Z"
+    },
+    {
+      "title": "Zechariah Chapter 12 - Don&#x27;t Waste the Sorrow",
+      "url": "https://tjc.sg/en/read/zechariah-chapter-12",
+      "fileName": "zechariah-chapter-12.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/zechariah-chapter-12.html",
+      "downloadedAt": "2026-07-09T14:39:48.458Z"
+    },
+    {
+      "title": "Zechariah Chapter 13 - The Shepherd Saviour",
+      "url": "https://tjc.sg/en/read/zechariah-chapter-13",
+      "fileName": "zechariah-chapter-13.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/zechariah-chapter-13.html",
+      "downloadedAt": "2026-07-09T14:39:48.593Z"
+    },
+    {
+      "title": "Zechariah Chapter 14 - Finishing off, or Filtering?",
+      "url": "https://tjc.sg/en/read/zechariah-chapter-14",
+      "fileName": "zechariah-chapter-14.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/zechariah-chapter-14.html",
+      "downloadedAt": "2026-07-09T14:39:48.693Z"
+    },
+    {
+      "title": "Zechariah Chapter 2 - Possessive, Protective",
+      "url": "https://tjc.sg/en/read/zechariah-chapter-2",
+      "fileName": "zechariah-chapter-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/zechariah-chapter-2.html",
+      "downloadedAt": "2026-07-09T14:39:46.001Z"
+    },
+    {
+      "title": "Zechariah Chapter 3 - Iniquity Removed",
+      "url": "https://tjc.sg/en/read/zechariah-chapter-3",
+      "fileName": "zechariah-chapter-3.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/zechariah-chapter-3.html",
+      "downloadedAt": "2026-07-09T14:39:46.132Z"
+    },
+    {
+      "title": "Zechariah Chapter 4 - But By My Spirit",
+      "url": "https://tjc.sg/en/read/zechariah-chapter-4",
+      "fileName": "zechariah-chapter-4.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/zechariah-chapter-4.html",
+      "downloadedAt": "2026-07-09T14:39:46.282Z"
+    },
+    {
+      "title": "Zechariah Chapter 5 - Do You See It?",
+      "url": "https://tjc.sg/en/read/zechariah-chapter-5",
+      "fileName": "zechariah-chapter-5.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/zechariah-chapter-5.html",
+      "downloadedAt": "2026-07-09T14:39:47.597Z"
+    },
+    {
+      "title": "Zechariah Chapter 6 - He included me in His network",
+      "url": "https://tjc.sg/en/read/zechariah-chapter-6",
+      "fileName": "zechariah-chapter-6.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/zechariah-chapter-6.html",
+      "downloadedAt": "2026-07-09T14:39:47.742Z"
+    },
+    {
+      "title": "Zechariah Chapter 7 – Did you really fast for Me–for Me?",
+      "url": "https://tjc.sg/en/read/zechariah-chapter-7",
+      "fileName": "zechariah-chapter-7.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/zechariah-chapter-7.html",
+      "downloadedAt": "2026-07-09T14:39:47.848Z"
+    },
+    {
+      "title": "Zechariah Chapter 8 - Zealous for Zion",
+      "url": "https://tjc.sg/en/read/zechariah-chapter-8",
+      "fileName": "zechariah-chapter-8.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/zechariah-chapter-8.html",
+      "downloadedAt": "2026-07-09T14:39:47.980Z"
+    },
+    {
+      "title": "Zechariah Chapter 9 – Destruction and Salvation Belong to God",
+      "url": "https://tjc.sg/en/read/zechariah-chapter-9",
+      "fileName": "zechariah-chapter-9.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/zechariah-chapter-9.html",
+      "downloadedAt": "2026-07-09T14:39:48.085Z"
+    },
+    {
+      "title": "Zephaniah Chapter 1 - The Judgement of God",
+      "url": "https://tjc.sg/en/read/zephaniah-chapter-1",
+      "fileName": "zephaniah-chapter-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/zephaniah-chapter-1.html",
+      "downloadedAt": "2026-07-09T14:47:52.267Z"
+    },
+    {
+      "title": "Zephaniah Chapter 2 - Hidden By The Lord",
+      "url": "https://tjc.sg/en/read/zephaniah-chapter-2",
+      "fileName": "zephaniah-chapter-2.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/zephaniah-chapter-2.html",
+      "downloadedAt": "2026-07-09T14:47:52.695Z"
+    },
+    {
+      "title": "Zephaniah Chapter 3 - For He Does Not Afflict Willingly, nor Grieve the Children of Men",
+      "url": "https://tjc.sg/en/read/zephaniah-chapter-3",
+      "fileName": "zephaniah-chapter-3.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/zephaniah-chapter-3.html",
+      "downloadedAt": "2026-07-09T14:47:52.966Z"
     }
   ]
 }
