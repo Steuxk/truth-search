@@ -4,25 +4,23 @@
 
 ### Why were the people of Judah taken into exile?
 
-1. **Idolatry**
+A. **Idolatry**
 
    King Manasseh built altars to the host of heaven in the courts of the temple and even placed a carved image of Asherah inside the temple. This was one of the reasons Judah was taken into exile (2 Kings 21:10–15).
 
-2. **Failure to Keep the Sabbath**
+B. **Failure to Keep the Sabbath**
 
    The people did not honor the Sabbath or keep it holy. This was another reason for their exile (Jeremiah 17:27).
 
-3. **Burning God's Scroll**
+C. **Burning God's Scroll**
 
    King Jehoiakim not only refused to heed God's warnings, but also cut up God's scroll with a knife and burned it completely in the fire. This too contributed to Judah's exile (Jeremiah 36:20–31).
 
-4. **Refusing God's Warnings**
+D. **Refusing God's Warnings**
 
    From the king down to the common people, Judah abandoned the true God and followed other gods. Although God repeatedly warned them through His prophets, they mocked His messengers and despised His words until there was no remedy left for them.
 
 Today, God's people are likewise carried away by the world for similar reasons: worshiping **Mammon**, neglecting the Lord's Day, failing to read Scripture, and neglecting fellowship and the preaching of God's Word.
-
----
 
 ## II. The King of Babylon Trained the Young Chosen Men (Daniel 1:3–7)
 
@@ -59,8 +57,6 @@ The king of Babylon represents **Satan**, while the four young men represent **G
 
 We should follow their example. We must never forget that we belong to God. We should always stand on God's side and glorify Him.
 
----
-
 ## III. Daniel Resolved to Keep Himself Holy (Daniel 1:8–16)
 
 ### 1. Daniel resolved not to defile himself
@@ -90,8 +86,6 @@ By faith, Daniel suggested a ten-day trial. He quickly proposed a practical comp
 Conflicts between culture and faith do not always need to be resolved through confrontation. They should be handled with wisdom and prayer.
 
 Only when culture demands that we disobey God's commandments must we choose to stand with God. When we firmly stand on God's side, God will also stand with us and help us through our difficulties.
-
----
 
 ## IV. God Gave the Four Young Men Exceptional Wisdom (Daniel 1:17–21)
 
