@@ -1,8 +1,8 @@
 {
   "source": "tjc.sg - Bible Reading",
-  "downloadedAt": "2026-07-11T21:06:05.546Z",
+  "downloadedAt": "2026-07-15T20:51:32.456Z",
   "outputDirectory": "data/raw-documents/tjc-sg-bible-readings",
-  "pageCount": 117,
+  "pageCount": 131,
   "pages": [
     {
       "title": "1 Chronicles Chapter 3 - If We Are Faithless, He Remains Faithful",
@@ -262,6 +262,83 @@
       "fileName": "2-samuel-chapter-9.html",
       "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/2-samuel-chapter-9.html",
       "downloadedAt": "2026-07-11T12:11:09.432Z"
+    },
+    {
+      "title": "Daniel Chapter 1 (Chinese)",
+      "url": "https://tjc.sg/en/read/daniel-chapter-1-chinese",
+      "fileName": "daniel-chapter-1-chinese.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/daniel-chapter-1-chinese.html",
+      "downloadedAt": "2026-07-15T20:51:22.180Z"
+    },
+    {
+      "title": "Daniel Chapter 10 - The Unseen Spiritual Warfare",
+      "url": "https://tjc.sg/en/read/daniel-chapter-10",
+      "fileName": "daniel-chapter-10.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/daniel-chapter-10.html",
+      "downloadedAt": "2026-07-15T20:51:30.655Z"
+    },
+    {
+      "title": "Daniel Chapter 11 - Refined, Purified, and Made White",
+      "url": "https://tjc.sg/en/read/daniel-chapter-11",
+      "fileName": "daniel-chapter-11.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/daniel-chapter-11.html",
+      "downloadedAt": "2026-07-15T20:51:31.449Z"
+    },
+    {
+      "title": "Daniel Chapter 12 - Ready… Set… Huh…?",
+      "url": "https://tjc.sg/en/read/daniel-chapter-12",
+      "fileName": "daniel-chapter-12.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/daniel-chapter-12.html",
+      "downloadedAt": "2026-07-15T20:51:32.455Z"
+    },
+    {
+      "title": "Daniel Chapter 3 - Faith In Times Of Adversity",
+      "url": "https://tjc.sg/en/read/daniel-chapter-3",
+      "fileName": "daniel-chapter-3.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/daniel-chapter-3.html",
+      "downloadedAt": "2026-07-15T20:51:23.137Z"
+    },
+    {
+      "title": "Daniel Chapter 4 - Let the Most High God Reign in Your Life",
+      "url": "https://tjc.sg/en/read/daniel-chapter-4",
+      "fileName": "daniel-chapter-4.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/daniel-chapter-4.html",
+      "downloadedAt": "2026-07-15T20:51:25.981Z"
+    },
+    {
+      "title": "Daniel Chapter 5",
+      "url": "https://tjc.sg/en/read/daniel-chapter-5",
+      "fileName": "daniel-chapter-5.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/daniel-chapter-5.html",
+      "downloadedAt": "2026-07-15T20:51:26.748Z"
+    },
+    {
+      "title": "Daniel Chapter 6",
+      "url": "https://tjc.sg/en/read/daniel-chapter-6",
+      "fileName": "daniel-chapter-6.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/daniel-chapter-6.html",
+      "downloadedAt": "2026-07-15T20:51:27.811Z"
+    },
+    {
+      "title": "Daniel Chapter 7 - When the Non-Kings Get the Kingdom",
+      "url": "https://tjc.sg/en/read/daniel-chapter-7",
+      "fileName": "daniel-chapter-7.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/daniel-chapter-7.html",
+      "downloadedAt": "2026-07-15T20:51:28.443Z"
+    },
+    {
+      "title": "Daniel Chapter 8 - Cast Down or Built Up?",
+      "url": "https://tjc.sg/en/read/daniel-chapter-8",
+      "fileName": "daniel-chapter-8.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/daniel-chapter-8.html",
+      "downloadedAt": "2026-07-15T20:51:29.064Z"
+    },
+    {
+      "title": "Daniel Chapter 9 - God&#x27;s Goodness",
+      "url": "https://tjc.sg/en/read/daniel-chapter-9",
+      "fileName": "daniel-chapter-9.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/daniel-chapter-9.html",
+      "downloadedAt": "2026-07-15T20:51:29.898Z"
     },
     {
       "title": "Ezekiel Chapter 1 - The Four Living Creatures",
@@ -703,6 +780,27 @@
       "fileName": "judges-chapter-9.html",
       "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/judges-chapter-9.html",
       "downloadedAt": "2026-07-02T15:20:18.120Z"
+    },
+    {
+      "title": "Lamentations Chapter 1 - Consider Your Destiny, Consider Your Heart",
+      "url": "https://tjc.sg/en/read/lamentations-chapter-1",
+      "fileName": "lamentations-chapter-1.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/lamentations-chapter-1.html",
+      "downloadedAt": "2026-07-14T21:24:18.918Z"
+    },
+    {
+      "title": "Lamentations Chapter 2 - Can God be our enemy?",
+      "url": "https://tjc.sg/en/read/lamentations-chapter-2-can-god-be-our-enemy",
+      "fileName": "lamentations-chapter-2-can-god-be-our-enemy.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/lamentations-chapter-2-can-god-be-our-enemy.html",
+      "downloadedAt": "2026-07-14T21:24:19.154Z"
+    },
+    {
+      "title": "Lamentations Chapter 4 - Continuing to Mourn",
+      "url": "https://tjc.sg/en/read/lamentations-chapter-4",
+      "fileName": "lamentations-chapter-4.html",
+      "sourceFilePath": "data/raw-documents/tjc-sg-bible-readings/lamentations-chapter-4.html",
+      "downloadedAt": "2026-07-14T21:24:19.301Z"
     },
     {
       "title": "Zechariah Chapter 1 - Return, See God&#x27;s Zeal And Power For His People",

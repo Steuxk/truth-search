@@ -183,12 +183,13 @@ async function findSourceFiles(readingsDirectory: string) {
       }
 
       const sourceFilePath = toRepositoryRelativePath(absolutePath);
+      const sourceBaseName = path.basename(entry.name, path.extname(entry.name));
       sourceFiles.push({
         absolutePath,
         sourceFilePath,
         sourceFileName: entry.name,
         sourceUrl: manifest[sourceFilePath] ?? null,
-        aiTranslationText: translations[path.basename(entry.name, path.extname(entry.name))] ?? null
+        aiTranslationText: findTranslationForSourceBaseName(translations, sourceBaseName)
       });
     }
   }
@@ -235,6 +236,10 @@ export async function readTranslationMarkdownFiles(readingsDirectory: string): P
   } catch {
     return {};
   }
+}
+
+export function findTranslationForSourceBaseName(translations: Record<string, string>, sourceBaseName: string) {
+  return translations[sourceBaseName] ?? translations[sourceBaseName.replace(/-chinese$/i, "")] ?? null;
 }
 
 function logInfo(logger: ImportOptions["logger"], message: string) {
