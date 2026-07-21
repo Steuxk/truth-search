@@ -33,6 +33,7 @@
     "import:tjc-sg-beliefs": "npm run build -w @truth-search/shared && npm run import:tjc-sg-beliefs -w @truth-search/api",
     "import:tjc-sg-bible-readings": "npm run build -w @truth-search/shared && npm run import:tjc-sg-bible-readings -w @truth-search/api",
     "import:tjc-sg-doctrine": "npm run build -w @truth-search/shared && npm run import:tjc-sg-doctrine -w @truth-search/api",
+    "import:proverbs-notes": "npm run build -w @truth-search/shared && npm run import:proverbs-notes -w @truth-search/api",
     "import:offering-feast": "npm run build -w @truth-search/shared && npm run import:offering-feast -w @truth-search/api",
     "download:bsg-guide": "npm run download:bsg-guide -w @truth-search/api",
     "download:tjc-sg-beliefs": "npm run download:tjc-sg-beliefs -w @truth-search/api",

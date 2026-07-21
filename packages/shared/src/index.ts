@@ -426,7 +426,8 @@ export const SOURCE_FILTERS = [
   { id: "tr_ia", label: "TR IA" },
   { id: "tjc_org", label: "IA site" },
   { id: "tjc_sg", label: "tjc.SG site" },
-  { id: "bsg", label: "BSG site" }
+  { id: "bsg", label: "BSG site" },
+  { id: "prs_note", label: "Pr.'s note" }
 ] as const;
 
 export const SOURCE_FILTER_PROFILE_MAP = {
@@ -434,10 +435,19 @@ export const SOURCE_FILTER_PROFILE_MAP = {
   tr_ia: ["ia_trc_resolutions"],
   tjc_org: ["tjc_org_article", "offering_feast"],
   tjc_sg: ["tjc_sg_belief", "tjc_sg_bible_reading", "tjc_sg_doctrine_article"],
-  bsg: ["tjc_bible_study_guide"]
+  bsg: ["tjc_bible_study_guide"],
+  prs_note: ["pastor_proverbs_notes"]
 } as const;
 
-export const sourceFilterIdSchema = z.enum(["all", "tr_minutes_usga", "tr_ia", "tjc_org", "tjc_sg", "bsg"]);
+export const sourceFilterIdSchema = z.enum([
+  "all",
+  "tr_minutes_usga",
+  "tr_ia",
+  "tjc_org",
+  "tjc_sg",
+  "bsg",
+  "prs_note"
+]);
 
 export type SourceFilterId = z.infer<typeof sourceFilterIdSchema>;
 

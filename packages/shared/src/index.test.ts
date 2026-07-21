@@ -105,6 +105,7 @@ describe("shared API contracts", () => {
       "tjc_sg_doctrine_article"
     ]);
     assert.deepEqual(contracts.SOURCE_FILTER_PROFILE_MAP.bsg, ["tjc_bible_study_guide"]);
+    assert.deepEqual(contracts.SOURCE_FILTER_PROFILE_MAP.prs_note, ["pastor_proverbs_notes"]);
     assert.deepEqual(contracts.normalizeSourceFilters(["missing", "bsg"]), ["bsg"]);
     assert.deepEqual(contracts.normalizeSourceFilters(["missing"]), ["all"]);
     assert.deepEqual(contracts.normalizeSourceFilters(["all", "bsg"]), ["all"]);

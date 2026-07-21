@@ -6,6 +6,7 @@ describe("source search filters", () => {
   it("maps source-filter IDs to backend profile metadata", () => {
     assert.deepEqual(getSourceFilterProfiles(["all"]), []);
     assert.deepEqual(getSourceFilterProfiles(["bsg"]), ["tjc_bible_study_guide"]);
+    assert.deepEqual(getSourceFilterProfiles(["prs_note"]), ["pastor_proverbs_notes"]);
     assert.deepEqual(getSourceFilterProfiles(["tjc_org"]), ["tjc_org_article", "offering_feast"]);
     assert.deepEqual(getSourceFilterProfiles(["tjc_sg"]), [
       "tjc_sg_belief",
@@ -24,5 +25,6 @@ describe("source search filters", () => {
     assert.equal(sourceFiltersAllowProfile(["tr_ia"], "ia_trc_resolutions"), true);
     assert.equal(sourceFiltersAllowProfile(["tr_ia"], "tjc_bible_study_guide"), false);
     assert.equal(sourceFiltersAllowProfile(["tjc_org"], "offering_feast"), true);
+    assert.equal(sourceFiltersAllowProfile(["prs_note"], "pastor_proverbs_notes"), true);
   });
 });

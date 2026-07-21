@@ -25,6 +25,7 @@
     "import:tjc-sg-beliefs": "tsx src/import/runImportTjcSgBeliefs.ts",
     "import:tjc-sg-bible-readings": "tsx src/import/runImportTjcSgBibleReadings.ts",
     "import:tjc-sg-doctrine": "tsx src/import/runImportTjcSgDoctrineArticles.ts",
+    "import:proverbs-notes": "tsx src/import/runImportProverbsNotes.ts",
     "import:offering-feast": "tsx src/import/runImportOfferingFeast.ts",
     "download:bsg-guide": "tsx src/download/runDownloadBsgGuide.ts",
     "download:tjc-sg-beliefs": "tsx src/download/runDownloadTjcSgBeliefs.ts",

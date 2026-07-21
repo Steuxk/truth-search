@@ -1,0 +1,215 @@
+import { parseAiTranslationMarkdown } from "./tjcSgBibleReadingProfile.js";
+
+export const PROVERBS_NOTES_PROFILE = "pastor_proverbs_notes" as const;
+export const PROVERBS_NOTES_SOURCE_URL =
+  "https://docs.google.com/document/d/19W1PukUuCGPVm3rjuhLoCN4MiBETILRlqoyoh4fq_xk/edit?usp=sharing";
+export const PROVERBS_NOTES_SOURCE_LABEL = "Pr.'s note";
+
+export const PROVERBS_NOTES_SOURCE_METADATA = {
+  source_type: "pastor_note",
+  source_name: PROVERBS_NOTES_SOURCE_LABEL,
+  source_label: PROVERBS_NOTES_SOURCE_LABEL
+} as const;
+
+export type ProverbsNotesSource = {
+  rawHtml: string;
+  sourceFilePath: string;
+  sourceFileName: string;
+  sourceUrl?: string | null;
+  translations?: Partial<Record<number, string>>;
+};
+
+export type ProverbsNotesDocument = {
+  profile: typeof PROVERBS_NOTES_PROFILE;
+  title: string;
+  documentType: "pastor_notes";
+  sourceFileName: string;
+  sourceFilePath: string;
+  sourceUrl: string | null;
+  chunks: Array<{
+    chunkIndex: number;
+    chunkText: string;
+    heading: string;
+    topic: string;
+    excerpt: string;
+    aiTranslationHeading: string | null;
+    aiTranslationText: string | null;
+    aiTranslationLanguage: string | null;
+    metadata: Record<string, unknown>;
+  }>;
+};
+
+const FIRST_CHAPTER = 5;
+const LAST_CHAPTER = 31;
+
+export function parseProverbsNotesProfile(source: ProverbsNotesSource): ProverbsNotesDocument {
+  const paragraphs = extractParagraphs(source.rawHtml);
+  const chapterParagraphs = new Map<number, string[]>();
+  let currentChapter: number | null = null;
+
+  for (const paragraph of paragraphs) {
+    const chapter = parseChapterHeading(paragraph);
+
+    if (chapter !== null) {
+      currentChapter = chapter >= FIRST_CHAPTER && chapter <= LAST_CHAPTER ? chapter : null;
+
+      if (currentChapter !== null && !chapterParagraphs.has(currentChapter)) {
+        chapterParagraphs.set(currentChapter, []);
+      }
+
+      continue;
+    }
+
+    if (currentChapter !== null) {
+      chapterParagraphs.get(currentChapter)?.push(paragraph);
+    }
+  }
+
+  const missingChapters = Array.from({ length: LAST_CHAPTER - FIRST_CHAPTER + 1 }, (_, index) => FIRST_CHAPTER + index)
+    .filter((chapter) => (chapterParagraphs.get(chapter)?.length ?? 0) === 0);
+
+  if (missingChapters.length > 0) {
+    throw new Error(`Proverbs note HTML is missing chapter content for: ${missingChapters.join(", ")}`);
+  }
+
+  const sourceUrl = source.sourceUrl ?? PROVERBS_NOTES_SOURCE_URL;
+  const chapters = [...chapterParagraphs.entries()].sort(([left], [right]) => left - right);
+
+  return {
+    profile: PROVERBS_NOTES_PROFILE,
+    title: "Proverbs 5-31 (Chinese) - Pr.'s note",
+    documentType: "pastor_notes",
+    sourceFileName: source.sourceFileName,
+    sourceFilePath: source.sourceFilePath,
+    sourceUrl,
+    chunks: chapters.map(([chapter, contentParagraphs], chunkIndex) => {
+      const chunkText = contentParagraphs.join("\n\n").trim();
+      const heading = `箴言第${chapter}章`;
+      const topic = `Proverbs ${chapter}`;
+      const translation = parseAiTranslationMarkdown(source.translations?.[chapter]);
+
+      return {
+        chunkIndex,
+        chunkText,
+        heading,
+        topic,
+        excerpt: createExcerpt(chunkText),
+        aiTranslationHeading: translation?.heading ?? null,
+        aiTranslationText: translation?.text ?? null,
+        aiTranslationLanguage: translation ? "en" : null,
+        metadata: {
+          profile: PROVERBS_NOTES_PROFILE,
+          ...PROVERBS_NOTES_SOURCE_METADATA,
+          source_line: `${PROVERBS_NOTES_SOURCE_LABEL}, Proverbs ${chapter}`,
+          source_file_path: source.sourceFilePath,
+          source_file_name: source.sourceFileName,
+          source_url: sourceUrl,
+          source_language: "zh",
+          article_format: "html",
+          section_type: "proverbs_chapter_note",
+          unit_type: "chapter",
+          bible_book: "Proverbs",
+          passage_reference: topic,
+          passage_start_chapter: chapter,
+          passage_end_chapter: chapter,
+          chapter,
+          chunk_part_index: 0,
+          chunk_part_count: 1,
+          paragraph_count: contentParagraphs.length,
+          word_count: countWords(chunkText)
+        }
+      };
+    })
+  };
+}
+
+function extractParagraphs(html: string) {
+  return [...html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
+    .map((match) => htmlToText(match[1]))
+    .filter((paragraph) => paragraph.length > 0);
+}
+
+function parseChapterHeading(text: string) {
+  const match = /^箴言第\s*([0-9０-９]+|[〇零一二三四五六七八九十百兩两]+)\s*章$/.exec(text);
+
+  if (!match) {
+    return null;
+  }
+
+  const numeral = match[1].replace(/[０-９]/g, (digit) => String(digit.charCodeAt(0) - 0xff10));
+
+  if (/^\d+$/.test(numeral)) {
+    return Number(numeral);
+  }
+
+  return parseChineseNumeral(numeral);
+}
+
+function parseChineseNumeral(value: string) {
+  const digits: Record<string, number> = {
+    "〇": 0,
+    "零": 0,
+    "一": 1,
+    "二": 2,
+    "兩": 2,
+    "两": 2,
+    "三": 3,
+    "四": 4,
+    "五": 5,
+    "六": 6,
+    "七": 7,
+    "八": 8,
+    "九": 9
+  };
+  const hundredIndex = value.indexOf("百");
+  const hundred = hundredIndex >= 0 ? (digits[value[hundredIndex - 1]] ?? 1) * 100 : 0;
+  const rest = hundredIndex >= 0 ? value.slice(hundredIndex + 1) : value;
+  const tenIndex = rest.indexOf("十");
+
+  if (tenIndex >= 0) {
+    return hundred + (tenIndex === 0 ? 1 : (digits[rest[tenIndex - 1]] ?? 0)) * 10 + (digits[rest[tenIndex + 1]] ?? 0);
+  }
+
+  return hundred + [...rest].reduce((number, digit) => number * 10 + (digits[digit] ?? 0), 0);
+}
+
+function htmlToText(html: string) {
+  return decodeHtmlEntities(
+    html
+      .replace(/<br\s*\/?>/gi, "\n")
+      .replace(/<[^>]+>/g, "")
+  )
+    .replace(/[\t ]+/g, " ")
+    .replace(/ *\n */g, "\n")
+    .trim();
+}
+
+function decodeHtmlEntities(text: string) {
+  return text
+    .replace(/&#(\d+);/g, (_match, value: string) => String.fromCodePoint(Number(value)))
+    .replace(/&#x([0-9a-f]+);/gi, (_match, value: string) => String.fromCodePoint(Number.parseInt(value, 16)))
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&rsquo;/gi, "'")
+    .replace(/&lsquo;/gi, "'")
+    .replace(/&rdquo;/gi, '"')
+    .replace(/&ldquo;/gi, '"')
+    .replace(/&ndash;|&mdash;/gi, "-")
+    .replace(/&hellip;/gi, "...")
+    .replace(/&egrave;/gi, "è");
+}
+
+function createExcerpt(text: string) {
+  const normalized = text.replace(/\s+/g, " ").trim();
+  return normalized.length <= 240 ? normalized : `${normalized.slice(0, 237).trimEnd()}...`;
+}
+
+function countWords(text: string) {
+  const latinWordCount = text.match(/[A-Za-z0-9]+(?:['-][A-Za-z0-9]+)*/g)?.length ?? 0;
+  const cjkCharacterCount = text.match(/[\u3400-\u9fff]/g)?.length ?? 0;
+  return latinWordCount + cjkCharacterCount;
+}
