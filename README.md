@@ -258,7 +258,7 @@ Import it after Postgres is running and migrations have been applied:
 npm run import:proverbs-notes
 ```
 
-The parser creates one document and exactly 27 chunks: one complete chunk for each chapter from Proverbs 5 through 31. Repeated chapter headings in the Google Docs export are merged into the same chapter chunk. These results use the dedicated `Pr.'s note` search filter and keep a link back to the source Google Doc.
+The parser creates one document and exactly 26 chunks: one complete chunk for each chapter from Proverbs 5 through 31, excluding chapter 17 because the source has no substantive chapter content. Repeated chapter headings in the Google Docs export are merged into the same chapter chunk. These results use the dedicated `Pr.'s note` search filter and keep a link back to the source Google Doc.
 
 English translations can be added later, one chapter at a time, as Markdown files in:
 

@@ -49,7 +49,7 @@ export async function importProverbsNotes(options: ImportOptions = {}): Promise<
         sourceFileName: parsed.sourceFileName,
         sourceFilePath: parsed.sourceFilePath,
         documentType: parsed.documentType,
-        description: "Chinese notes on Proverbs chapters 5-31, one searchable result per chapter."
+        description: "Chinese notes on Proverbs chapters 5-31, excluding chapter 17, with one searchable result per chapter."
       })
       .onConflictDoUpdate({
         target: documents.sourceFilePath,
@@ -57,7 +57,7 @@ export async function importProverbsNotes(options: ImportOptions = {}): Promise<
           title: parsed.title,
           sourceFileName: parsed.sourceFileName,
           documentType: parsed.documentType,
-          description: "Chinese notes on Proverbs chapters 5-31, one searchable result per chapter.",
+          description: "Chinese notes on Proverbs chapters 5-31, excluding chapter 17, with one searchable result per chapter.",
           updatedAt: sql`now()`
         }
       })

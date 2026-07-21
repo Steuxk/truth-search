@@ -42,6 +42,11 @@ export type ProverbsNotesDocument = {
 
 const FIRST_CHAPTER = 5;
 const LAST_CHAPTER = 31;
+const EXCLUDED_CHAPTERS = new Set([17]);
+const EXPECTED_CHAPTERS = Array.from(
+  { length: LAST_CHAPTER - FIRST_CHAPTER + 1 },
+  (_, index) => FIRST_CHAPTER + index
+).filter((chapter) => !EXCLUDED_CHAPTERS.has(chapter));
 
 export function parseProverbsNotesProfile(source: ProverbsNotesSource): ProverbsNotesDocument {
   const paragraphs = extractParagraphs(source.rawHtml);
@@ -52,7 +57,7 @@ export function parseProverbsNotesProfile(source: ProverbsNotesSource): Proverbs
     const chapter = parseChapterHeading(paragraph);
 
     if (chapter !== null) {
-      currentChapter = chapter >= FIRST_CHAPTER && chapter <= LAST_CHAPTER ? chapter : null;
+      currentChapter = EXPECTED_CHAPTERS.includes(chapter) ? chapter : null;
 
       if (currentChapter !== null && !chapterParagraphs.has(currentChapter)) {
         chapterParagraphs.set(currentChapter, []);
@@ -66,8 +71,7 @@ export function parseProverbsNotesProfile(source: ProverbsNotesSource): Proverbs
     }
   }
 
-  const missingChapters = Array.from({ length: LAST_CHAPTER - FIRST_CHAPTER + 1 }, (_, index) => FIRST_CHAPTER + index)
-    .filter((chapter) => (chapterParagraphs.get(chapter)?.length ?? 0) === 0);
+  const missingChapters = EXPECTED_CHAPTERS.filter((chapter) => (chapterParagraphs.get(chapter)?.length ?? 0) === 0);
 
   if (missingChapters.length > 0) {
     throw new Error(`Proverbs note HTML is missing chapter content for: ${missingChapters.join(", ")}`);

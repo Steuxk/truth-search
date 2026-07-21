@@ -24,7 +24,8 @@ describe("parseProverbsNotesProfile", () => {
       }
     });
 
-    assert.equal(parsed.chunks.length, 27);
+    assert.equal(parsed.chunks.length, 26);
+    assert.equal(parsed.chunks.some((chunk) => chunk.topic === "Proverbs 17"), false);
     assert.equal(parsed.chunks[0]?.heading, "箴言第5章");
     assert.equal(
       parsed.chunks[0]?.chunkText,
@@ -35,9 +36,8 @@ describe("parseProverbsNotesProfile", () => {
       parsed.chunks[0]?.aiTranslationText,
       '> 22 “Whoever finds wisdom finds life.”\n\nHave you found the fountain of life?\n\n> Exodus 23:8 And you shall take no bribe.\n\nExplanation.'
     );
-    assert.equal(parsed.chunks[19]?.topic, "Proverbs 24");
-    assert.equal(parsed.chunks[19]?.metadata.chunk_part_count, 1);
-    assert.equal(parsed.chunks[26]?.metadata.profile, "pastor_proverbs_notes");
+    assert.equal(parsed.chunks.find((chunk) => chunk.topic === "Proverbs 24")?.metadata.chunk_part_count, 1);
+    assert.equal(parsed.chunks.at(-1)?.metadata.profile, "pastor_proverbs_notes");
   });
 
   it("rejects an incomplete chapter range", () => {
