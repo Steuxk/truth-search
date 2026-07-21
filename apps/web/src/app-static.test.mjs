@@ -76,6 +76,7 @@ describe("source text rendering", () => {
     assert.equal(appSource.includes("<code"), true);
     assert.equal(styles.includes(".source-text ol"), true);
     assert.equal(styles.includes(".source-text code"), true);
+    assert.equal(styles.includes(".source-text blockquote + p"), true);
   });
 
   it("defaults bilingual source chunks to the English AI translation tab", async () => {

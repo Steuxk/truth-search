@@ -1,3 +1,4 @@
+import { normalizeBibleBookName } from "@truth-search/shared";
 import { parseAiTranslationMarkdown } from "./tjcSgBibleReadingProfile.js";
 
 export const PROVERBS_NOTES_PROFILE = "pastor_proverbs_notes" as const;
@@ -44,7 +45,7 @@ const LAST_CHAPTER = 31;
 
 export function parseProverbsNotesProfile(source: ProverbsNotesSource): ProverbsNotesDocument {
   const paragraphs = extractParagraphs(source.rawHtml);
-  const chapterParagraphs = new Map<number, string[]>();
+  const chapterParagraphs = new Map<number, NoteParagraph[]>();
   let currentChapter: number | null = null;
 
   for (const paragraph of paragraphs) {
@@ -83,10 +84,11 @@ export function parseProverbsNotesProfile(source: ProverbsNotesSource): Proverbs
     sourceFilePath: source.sourceFilePath,
     sourceUrl,
     chunks: chapters.map(([chapter, contentParagraphs], chunkIndex) => {
-      const chunkText = contentParagraphs.join("\n\n").trim();
+      const chunkText = formatNoteParagraphs(contentParagraphs);
       const heading = `箴言第${chapter}章`;
       const topic = `Proverbs ${chapter}`;
       const translation = parseAiTranslationMarkdown(source.translations?.[chapter]);
+      const formattedTranslationText = translation?.text ? formatPlainNoteText(translation.text) : null;
 
       return {
         chunkIndex,
@@ -95,7 +97,7 @@ export function parseProverbsNotesProfile(source: ProverbsNotesSource): Proverbs
         topic,
         excerpt: createExcerpt(chunkText),
         aiTranslationHeading: translation?.heading ?? null,
-        aiTranslationText: translation?.text ?? null,
+        aiTranslationText: formattedTranslationText,
         aiTranslationLanguage: translation ? "en" : null,
         metadata: {
           profile: PROVERBS_NOTES_PROFILE,
@@ -123,13 +125,91 @@ export function parseProverbsNotesProfile(source: ProverbsNotesSource): Proverbs
   };
 }
 
-function extractParagraphs(html: string) {
+type NoteParagraph = {
+  text: string;
+  isStyledVerse: boolean;
+};
+
+function extractParagraphs(html: string): NoteParagraph[] {
+  const boldClasses = extractBoldClassNames(html);
+
   return [...html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
-    .map((match) => htmlToText(match[1]))
-    .filter((paragraph) => paragraph.length > 0);
+    .map((match) => {
+      const innerHtml = match[1];
+      const text = htmlToText(innerHtml);
+      const totalLength = text.replace(/\s/g, "").length;
+      const boldLength = [...innerHtml.matchAll(/<span\b[^>]*class=["']([^"']+)["'][^>]*>([\s\S]*?)<\/span>/gi)]
+        .filter((span) => span[1].split(/\s+/).some((className) => boldClasses.has(className)))
+        .reduce((length, span) => length + htmlToText(span[2]).replace(/\s/g, "").length, 0);
+
+      return {
+        text,
+        isStyledVerse: totalLength > 0 && boldLength / totalLength >= 0.55 && startsWithVerseNumber(text)
+      };
+    })
+    .filter((paragraph) => paragraph.text.length > 0);
 }
 
-function parseChapterHeading(text: string) {
+function extractBoldClassNames(html: string) {
+  return new Set(
+    [...html.matchAll(/\.([\w-]+)\{([^}]*)\}/g)]
+      .filter((match) => /font-weight:\s*700\b/i.test(match[2]))
+      .map((match) => match[1])
+  );
+}
+
+function formatNoteParagraphs(paragraphs: NoteParagraph[]) {
+  return paragraphs
+    .map((paragraph, index) => {
+      const nextParagraph = paragraphs[index + 1]?.text ?? "";
+      const isVerse =
+        paragraph.isStyledVerse ||
+        startsWithExplicitVerseQuote(paragraph.text) ||
+        startsWithEnglishBibleReference(paragraph.text) ||
+        (startsWithVerseNumber(paragraph.text) && startsWithExplanationMarker(nextParagraph));
+      const text = removeLeadingExplanationMarker(paragraph.text);
+
+      return isVerse ? `> ${text}` : text;
+    })
+    .join("\n\n")
+    .trim();
+}
+
+function formatPlainNoteText(text: string) {
+  const paragraphs = text
+    .split(/\n{2,}/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean)
+    .map((paragraph) => ({ text: paragraph, isStyledVerse: false }));
+
+  return formatNoteParagraphs(paragraphs);
+}
+
+function startsWithVerseNumber(text: string) {
+  return /^(?:【\s*\d+(?:\s*[-–]\s*\d+)?\s*】|(?:[一二三四五六七八九十廿卅]{0,3})?\d+(?:\s*[-–]\s*\d+)?\s*(?:[:：.]|\s|[「『“]))/u.test(
+    text
+  );
+}
+
+function startsWithExplicitVerseQuote(text: string) {
+  return /^(?:【\s*\d+(?:\s*[-–]\s*\d+)?\s*】|\d+(?:\s*[-–]\s*\d+)?)?\s*[「『“"]/.test(text);
+}
+
+function startsWithEnglishBibleReference(text: string) {
+  const match = /^((?:[1-3]\s*)?[A-Za-z]+(?:\s+(?:of\s+)?[A-Za-z]+){0,2})\s+\d+:\d+\b/.exec(text);
+  return match ? normalizeBibleBookName(match[1]) !== null : false;
+}
+
+function startsWithExplanationMarker(text: string) {
+  return /^\s*\*+\s*/.test(text);
+}
+
+function removeLeadingExplanationMarker(text: string) {
+  return text.replace(/^\s*\*+\s*/, "");
+}
+
+function parseChapterHeading(paragraph: NoteParagraph | string) {
+  const text = typeof paragraph === "string" ? paragraph : paragraph.text;
   const match = /^箴言第\s*([0-9０-９]+|[〇零一二三四五六七八九十百兩两]+)\s*章$/.exec(text);
 
   if (!match) {

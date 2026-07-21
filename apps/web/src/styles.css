@@ -988,10 +988,19 @@ h1 {
 }
 
 .source-text blockquote {
-  margin: 14px 0 18px;
+  margin: 26px 0 6px;
   border-left: 3px solid var(--navy);
-  padding-left: 16px;
+  padding: 7px 0 7px 16px;
+  background: color-mix(in srgb, var(--paper-muted) 58%, transparent);
   color: var(--muted-ink);
+}
+
+.source-text blockquote:first-child {
+  margin-top: 0;
+}
+
+.source-text blockquote + p {
+  margin-top: 0;
 }
 
 .source-text ul,
