@@ -1058,6 +1058,7 @@ function ChunkDetailView({
 }: ChunkDetailViewProps) {
   const searchContext = detail?.searchContext ?? null;
   const sourceUrl = detail ? getChunkExternalSourceUrl(detail.chunk) : null;
+  const showSourceAction = detail ? shouldShowChunkSourceAction(detail.chunk) : false;
   const translationParts = detail ? getAiTranslationParts(detail.chunk) : null;
   const detailTitle = detail ? detail.chunk.heading ?? detail.chunk.topic ?? `Chunk ${detail.chunk.chunkIndex + 1}` : "";
 
@@ -1086,15 +1087,19 @@ function ChunkDetailView({
             <p className="source-line">
               {formatChunkSourceLine(detail.chunk, detail.document.title, [detail.document.documentType, detail.document.date])}
             </p>
-            {sourceUrl ? (
-              <a className="context-link" href={sourceUrl} target="_blank" rel="noopener noreferrer">
-                View source
-              </a>
-            ) : (
-              <button className="secondary-button" type="button" onClick={() => onOpenDocument(detail.document.id)}>
-                Open document
-              </button>
-            )}
+            {showSourceAction
+              ? sourceUrl
+                ? (
+                    <a className="context-link" href={sourceUrl} target="_blank" rel="noopener noreferrer">
+                      View source
+                    </a>
+                  )
+                : (
+                    <button className="secondary-button" type="button" onClick={() => onOpenDocument(detail.document.id)}>
+                      Open document
+                    </button>
+                  )
+              : null}
           </div>
 
           <SourceLanguageTabs key={detail.chunk.id} chunkText={detail.chunk.chunkText} translationParts={translationParts} />
@@ -1644,6 +1649,10 @@ function getChunkExternalSourceUrl(chunk: ChunkContext) {
   }
 
   return sourceUrl;
+}
+
+function shouldShowChunkSourceAction(chunk: ChunkContext) {
+  return getStringMetadata(chunk.metadata, "profile") !== "pastor_proverbs_notes";
 }
 
 function getStringMetadata(metadata: Record<string, unknown>, key: string) {

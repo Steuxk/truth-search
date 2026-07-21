@@ -64,6 +64,8 @@ describe("source text rendering", () => {
     assert.equal(appSource.includes("ContentDetail.aspx?ItemID=14133"), true);
     assert.equal(appSource.includes("sourceUrl ? ("), true);
     assert.equal(appSource.includes("View source"), true);
+    assert.equal(appSource.includes('!== "pastor_proverbs_notes"'), true);
+    assert.equal(appSource.includes("showSourceAction"), true);
   });
 
   it("renders common Markdown formatting in source details", async () => {
