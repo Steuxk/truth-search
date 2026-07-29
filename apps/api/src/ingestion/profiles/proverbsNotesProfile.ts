@@ -148,7 +148,10 @@ function extractParagraphs(html: string): NoteParagraph[] {
 
       return {
         text,
-        isStyledVerse: totalLength > 0 && boldLength / totalLength >= 0.55 && startsWithVerseNumber(text)
+        isStyledVerse:
+          totalLength > 0 &&
+          boldLength / totalLength >= 0.55 &&
+          (startsWithVerseNumber(text) || startsWithCompactVerseNumber(text))
       };
     })
     .filter((paragraph) => paragraph.text.length > 0);
@@ -206,12 +209,13 @@ function formatNoteParagraphs(paragraphs: NoteParagraph[]) {
         paragraph.isStyledVerse ||
         startsWithExplicitVerseQuote(text) ||
         startsWithEnglishBibleReference(text) ||
+        startsWithCompactChineseVerse(text) ||
         (startsWithVerseNumber(text) && startsWithExplanationMarker(nextParagraph));
 
       blocks.push(isVerse ? `> ${text}` : text);
 
       if (isVerse) {
-        if (startsWithVerseNumber(text)) {
+        if (startsWithVerseNumber(text) || startsWithCompactChineseVerse(text)) {
           activeVerseText = text;
           activeVerseEnd = parseVerseEnd(text);
         } else {
@@ -275,7 +279,13 @@ function splitTrailingSequentialVerse(text: string, activeVerseEnd: number | nul
 
 function parseVerseEnd(text: string) {
   const match = /^(\d+)(?:\s*[-–]\s*(\d+))?\s*(?:[:：.]|\s|[「『“])/.exec(text);
-  return match ? Number(match[2] ?? match[1]) : null;
+
+  if (match) {
+    return Number(match[2] ?? match[1]);
+  }
+
+  const compactMatch = /^([1-9]|[12]\d|3[01])(?=[\p{Script=Han}])/u.exec(text);
+  return compactMatch ? Number(compactMatch[1]) : null;
 }
 
 function normalizeVerseComparisonText(text: string) {
@@ -345,6 +355,14 @@ function startsWithVerseNumber(text: string) {
   return /^(?:【\s*\d+(?:\s*[-–]\s*\d+)?\s*】|(?:[一二三四五六七八九十廿卅]{0,3})?\d+(?:\s*[-–]\s*\d+)?\s*(?:[:：.]|\s|[「『“]))/u.test(
     text
   );
+}
+
+function startsWithCompactVerseNumber(text: string) {
+  return /^(?:[1-9]|[12]\d|3[01])(?=[\p{Script=Han}])/u.test(text);
+}
+
+function startsWithCompactChineseVerse(text: string) {
+  return startsWithCompactVerseNumber(text) && !/^\d{1,2}节(?:说|談|谈)/u.test(text) && /[，；：。！？]/u.test(text);
 }
 
 function startsWithExplicitVerseQuote(text: string) {

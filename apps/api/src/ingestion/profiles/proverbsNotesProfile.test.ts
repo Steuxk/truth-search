@@ -11,6 +11,8 @@ describe("parseProverbsNotesProfile", () => {
       const example =
         chapter === 5
           ? '<p><span class="bold">22「人有智慧就有生命的泉源，愚昧人必被愚昧惩治。」</span></p><p>*你找到生命的泉源了吗？</p>'
+          : chapter === 6
+            ? "<p>2男大当婚,女大当嫁,各人当有自己的妻子.</p>"
           : chapter === 9
             ? [
                 "<p>【1-6】智慧的筵席.</p>",
@@ -28,6 +30,19 @@ describe("parseProverbsNotesProfile", () => {
                 "<p>17:偷来的水是甜的-比喻人放纵情欲去偷情.</p>",
                 "<p>是甜的,却是先甜后苦的.</p>"
               ].join("")
+          : chapter === 20
+            ? [
+                '<p><span class="bold">10两样的法码，两样的升斗，都为耶和华所憎恶。</span></p>',
+                '<p><span class="bold">15有金子和许多珍珠（或译：红宝石），惟有知识的嘴乃为贵重的珍宝。</span></p>',
+                '<p><span class="bold">17以虚谎而得的食物，人觉甘甜；但后来，他的口必充满尘沙。</span></p>',
+                '<p><span class="bold">21起初速得的产业，终久却不为福。</span></p>',
+                '<p><span class="bold">27人的灵是耶和华的灯，鉴察人的心腹。</span></p>',
+                '<p><span class="bold">29强壮乃少年人的荣耀；白发为老年人的尊荣。</span></p>'
+              ].join("")
+          : chapter === 23
+            ? "<p>15我儿，你心若存智慧，我的心也甚欢喜。</p>"
+          : chapter === 26
+            ? "<p>27节说：你伤害人会自陷其中、自己被伤害。</p>"
           : chapter === 30
             ? [
                 '<p><span class="bold">4:誰升天又降下來？誰包水在衣服裡？誰立定地的四極？他名叫什麼？他兒子名叫什麼？</span></p>',
@@ -98,6 +113,26 @@ describe("parseProverbsNotesProfile", () => {
         "比喻人放纵情欲去偷情.",
         "是甜的,却是先甜后苦的."
       ].join("\n\n")
+    );
+    const chapter20 = parsed.chunks.find((chunk) => chunk.topic === "Proverbs 20")?.chunkText ?? "";
+    for (const verse of [
+      "10两样的法码，两样的升斗，都为耶和华所憎恶。",
+      "15有金子和许多珍珠（或译：红宝石），惟有知识的嘴乃为贵重的珍宝。",
+      "17以虚谎而得的食物，人觉甘甜；但后来，他的口必充满尘沙。",
+      "21起初速得的产业，终久却不为福。",
+      "27人的灵是耶和华的灯，鉴察人的心腹。",
+      "29强壮乃少年人的荣耀；白发为老年人的尊荣。"
+    ]) {
+      assert.match(chapter20, new RegExp(`> ${verse.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`));
+    }
+    assert.doesNotMatch(parsed.chunks.find((chunk) => chunk.topic === "Proverbs 6")?.chunkText ?? "", /> 2男大当婚/);
+    assert.match(
+      parsed.chunks.find((chunk) => chunk.topic === "Proverbs 23")?.chunkText ?? "",
+      /> 15我儿，你心若存智慧，我的心也甚欢喜。/
+    );
+    assert.doesNotMatch(
+      parsed.chunks.find((chunk) => chunk.topic === "Proverbs 26")?.chunkText ?? "",
+      /> 27节说：你伤害人会自陷其中/
     );
     const chapter30 = parsed.chunks.find((chunk) => chunk.topic === "Proverbs 30")?.chunkText ?? "";
     assert.match(chapter30, /> 誰包水在衣服裡:\n\n人所穿的衣服包不住水\./);
