@@ -163,20 +163,81 @@ function extractBoldClassNames(html: string) {
 }
 
 function formatNoteParagraphs(paragraphs: NoteParagraph[]) {
-  return paragraphs
-    .map((paragraph, index) => {
+  const blocks: string[] = [];
+
+  paragraphs.forEach((paragraph, index) => {
       const nextParagraph = paragraphs[index + 1]?.text ?? "";
+      const text = removeLeadingExplanationMarker(paragraph.text);
+      const sectionHeading = parseSectionHeading(text);
+
+      if (sectionHeading) {
+        blocks.push(`## ${sectionHeading}`);
+        return;
+      }
+
+      const verseAndExplanation = splitVerseAndExplanation(text);
+
+      if (verseAndExplanation) {
+        blocks.push(`> ${verseAndExplanation.quote}`, verseAndExplanation.explanation);
+        return;
+      }
+
       const isVerse =
         paragraph.isStyledVerse ||
-        startsWithExplicitVerseQuote(paragraph.text) ||
-        startsWithEnglishBibleReference(paragraph.text) ||
-        (startsWithVerseNumber(paragraph.text) && startsWithExplanationMarker(nextParagraph));
-      const text = removeLeadingExplanationMarker(paragraph.text);
+        startsWithExplicitVerseQuote(text) ||
+        startsWithEnglishBibleReference(text) ||
+        (startsWithVerseNumber(text) && startsWithExplanationMarker(nextParagraph));
 
-      return isVerse ? `> ${text}` : text;
-    })
+      blocks.push(isVerse ? `> ${text}` : text);
+    });
+
+  return blocks
     .join("\n\n")
     .trim();
+}
+
+function parseSectionHeading(text: string) {
+  const match = /^(【\s*\d+\s*[-–]\s*\d+\s*】)\s*(.+?)\s*[.]?$/.exec(text);
+
+  if (!match) {
+    return null;
+  }
+
+  const title = match[2].trim();
+
+  if (title.length > 36 || /[，,；;：:！？?!。]/.test(title)) {
+    return null;
+  }
+
+  return `${match[1]}${title}`;
+}
+
+function splitVerseAndExplanation(text: string) {
+  const startsWithNumber = startsWithVerseNumber(text);
+  const delimiters = [...text.matchAll(/--+|—|–|-(?!\d)/g)];
+
+  for (const delimiter of delimiters) {
+    const delimiterIndex = delimiter.index ?? -1;
+
+    if (delimiterIndex <= 0) {
+      continue;
+    }
+
+    const quote = text.slice(0, delimiterIndex).trim();
+    const explanation = removeLeadingExplanationMarker(text.slice(delimiterIndex + delimiter[0].length).trim());
+    const isShortVerseFragment = quote.length <= 45 && !/[。！？?!；;]/.test(quote);
+
+    if (!explanation || (!startsWithNumber && !isShortVerseFragment)) {
+      continue;
+    }
+
+    return {
+      quote: `${quote}-`,
+      explanation
+    };
+  }
+
+  return null;
 }
 
 function formatPlainNoteText(text: string) {
@@ -200,8 +261,14 @@ function startsWithExplicitVerseQuote(text: string) {
 }
 
 function startsWithEnglishBibleReference(text: string) {
-  const match = /^((?:[1-3]\s*)?[A-Za-z]+(?:\s+(?:of\s+)?[A-Za-z]+){0,2})\s+\d+:\d+\b/.exec(text);
-  return match ? normalizeBibleBookName(match[1]) !== null : false;
+  const match = /^((?:[1-3]\s*)?[A-Za-z]+(?:\s+(?:of\s+)?[A-Za-z]+){0,2}?)\s*\d+:\d+\b/.exec(text);
+
+  if (!match) {
+    return false;
+  }
+
+  const book = match[1].trim();
+  return normalizeBibleBookName(book) !== null || normalizeBibleBookName(`${book}s`) !== null;
 }
 
 function startsWithExplanationMarker(text: string) {
@@ -282,7 +349,8 @@ function decodeHtmlEntities(text: string) {
     .replace(/&lsquo;/gi, "'")
     .replace(/&rdquo;/gi, '"')
     .replace(/&ldquo;/gi, '"')
-    .replace(/&ndash;|&mdash;/gi, "-")
+    .replace(/&ndash;/gi, "–")
+    .replace(/&mdash;/gi, "—")
     .replace(/&hellip;/gi, "...")
     .replace(/&egrave;/gi, "è");
 }

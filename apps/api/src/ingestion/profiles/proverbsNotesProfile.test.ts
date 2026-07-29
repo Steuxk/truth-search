@@ -11,6 +11,23 @@ describe("parseProverbsNotesProfile", () => {
       const example =
         chapter === 5
           ? '<p><span class="bold">22「人有智慧就有生命的泉源，愚昧人必被愚昧惩治。」</span></p><p>*你找到生命的泉源了吗？</p>'
+          : chapter === 9
+            ? [
+                "<p>【1-6】智慧的筵席.</p>",
+                "<p>1:智慧建造房屋--智慧所建的房屋就是神的国.</p>",
+                "<p>凿成七根柱子&mdash;表明神的教会是坚固的.</p>",
+                "<p>2:设摆筵席&mdash;主常常用摆设筵席来比喻天国福音的恩典.</p>",
+                "<p>宰杀牲畜--这个筵席的内容就是耶稣基督.</p>",
+                "<p>Matt22:1-22 The kingdom of heaven is like a wedding feast.</p>",
+                "<p>调和旨酒--不是醉人的烈酒.</p>",
+                "<p>Ephesian5:18 Do not be drunk with wine, but be filled with the Spirit.</p>",
+                "<p>【7-12】智慧面对各种迷失的人</p>",
+                "<p>【13-18】敌智慧的真面目</p>",
+                "<p>14-16:她坐在自己的家门口-他有自己的房屋.</p>",
+                "<p>但她的筵席却是偷来的饮食.</p>",
+                "<p>17:偷来的水是甜的-比喻人放纵情欲去偷情.</p>",
+                "<p>是甜的,却是先甜后苦的.</p>"
+              ].join("")
           : `<p>第${chapter}章内容</p><p>第二段</p>`;
       return `<p>${heading}</p>${duplicateHeading}${example}`;
     }).join("");
@@ -37,6 +54,32 @@ describe("parseProverbsNotesProfile", () => {
       '> 22 “Whoever finds wisdom finds life.”\n\nHave you found the fountain of life?\n\n> Exodus 23:8 And you shall take no bribe.\n\nExplanation.'
     );
     assert.equal(parsed.chunks.find((chunk) => chunk.topic === "Proverbs 24")?.metadata.chunk_part_count, 1);
+    assert.equal(
+      parsed.chunks.find((chunk) => chunk.topic === "Proverbs 9")?.chunkText,
+      [
+        "## 【1-6】智慧的筵席",
+        "> 1:智慧建造房屋-",
+        "智慧所建的房屋就是神的国.",
+        "> 凿成七根柱子-",
+        "表明神的教会是坚固的.",
+        "> 2:设摆筵席-",
+        "主常常用摆设筵席来比喻天国福音的恩典.",
+        "> 宰杀牲畜-",
+        "这个筵席的内容就是耶稣基督.",
+        "> Matt22:1-22 The kingdom of heaven is like a wedding feast.",
+        "> 调和旨酒-",
+        "不是醉人的烈酒.",
+        "> Ephesian5:18 Do not be drunk with wine, but be filled with the Spirit.",
+        "## 【7-12】智慧面对各种迷失的人",
+        "## 【13-18】敌智慧的真面目",
+        "> 14-16:她坐在自己的家门口-",
+        "他有自己的房屋.",
+        "但她的筵席却是偷来的饮食.",
+        "> 17:偷来的水是甜的-",
+        "比喻人放纵情欲去偷情.",
+        "是甜的,却是先甜后苦的."
+      ].join("\n\n")
+    );
     assert.equal(parsed.chunks.at(-1)?.metadata.profile, "pastor_proverbs_notes");
   });
 
