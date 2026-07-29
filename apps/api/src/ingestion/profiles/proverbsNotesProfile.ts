@@ -164,6 +164,8 @@ function extractBoldClassNames(html: string) {
 
 function formatNoteParagraphs(paragraphs: NoteParagraph[]) {
   const blocks: string[] = [];
+  let activeVerseText = "";
+  let activeVerseEnd: number | null = null;
 
   paragraphs.forEach((paragraph, index) => {
       const nextParagraph = paragraphs[index + 1]?.text ?? "";
@@ -175,10 +177,28 @@ function formatNoteParagraphs(paragraphs: NoteParagraph[]) {
         return;
       }
 
+      const referencedVerseAndExplanation = splitReferencedVerseAndExplanation(text, activeVerseText);
+
+      if (referencedVerseAndExplanation) {
+        blocks.push(`> ${referencedVerseAndExplanation.quote}`);
+        const trailingVerse = splitTrailingSequentialVerse(referencedVerseAndExplanation.explanation, activeVerseEnd);
+
+        if (trailingVerse) {
+          blocks.push(trailingVerse.explanation, `> ${trailingVerse.verse}`);
+          activeVerseText = trailingVerse.verse;
+          activeVerseEnd = parseVerseEnd(trailingVerse.verse);
+        } else {
+          blocks.push(referencedVerseAndExplanation.explanation);
+        }
+        return;
+      }
+
       const verseAndExplanation = splitVerseAndExplanation(text);
 
       if (verseAndExplanation) {
         blocks.push(`> ${verseAndExplanation.quote}`, verseAndExplanation.explanation);
+        activeVerseText = "";
+        activeVerseEnd = null;
         return;
       }
 
@@ -189,11 +209,81 @@ function formatNoteParagraphs(paragraphs: NoteParagraph[]) {
         (startsWithVerseNumber(text) && startsWithExplanationMarker(nextParagraph));
 
       blocks.push(isVerse ? `> ${text}` : text);
+
+      if (isVerse) {
+        if (startsWithVerseNumber(text)) {
+          activeVerseText = text;
+          activeVerseEnd = parseVerseEnd(text);
+        } else {
+          activeVerseText = "";
+          activeVerseEnd = null;
+        }
+      }
     });
 
   return blocks
     .join("\n\n")
     .trim();
+}
+
+function splitReferencedVerseAndExplanation(text: string, activeVerseText: string) {
+  if (!activeVerseText) {
+    return null;
+  }
+
+  const match = /^(.+?)([:：])\s*(.+)$/.exec(text);
+
+  if (!match) {
+    return null;
+  }
+
+  const quote = match[1].trim();
+  const comparableQuote = normalizeVerseComparisonText(quote);
+  const comparableVerse = normalizeVerseComparisonText(activeVerseText);
+
+  if (
+    comparableQuote.length === 0 ||
+    !comparableVerse.includes(comparableQuote) ||
+    startsWithExplanatoryPhrase(quote)
+  ) {
+    return null;
+  }
+
+  return {
+    quote: `${quote}${match[2]}`,
+    explanation: removeLeadingExplanationMarker(match[3].trim())
+  };
+}
+
+function splitTrailingSequentialVerse(text: string, activeVerseEnd: number | null) {
+  if (activeVerseEnd === null) {
+    return null;
+  }
+
+  const nextVerse = activeVerseEnd + 1;
+  const match = new RegExp(`^(.+?)[,，。.;；]\\s*(${nextVerse}\\s*[:：].+)$`).exec(text);
+
+  if (!match) {
+    return null;
+  }
+
+  return {
+    explanation: match[1].trim(),
+    verse: match[2].trim()
+  };
+}
+
+function parseVerseEnd(text: string) {
+  const match = /^(\d+)(?:\s*[-–]\s*(\d+))?\s*(?:[:：.]|\s|[「『“])/.exec(text);
+  return match ? Number(match[2] ?? match[1]) : null;
+}
+
+function normalizeVerseComparisonText(text: string) {
+  return text.replace(/[\s，,。；;：:！？?!「」『』“”]/g, "");
+}
+
+function startsWithExplanatoryPhrase(text: string) {
+  return /^(?:这|這)种|^(?:意思|表示|表明|比喻|所以|因为|因為|就是)/.test(text);
 }
 
 function parseSectionHeading(text: string) {
@@ -225,7 +315,8 @@ function splitVerseAndExplanation(text: string) {
 
     const quote = text.slice(0, delimiterIndex).trim();
     const explanation = removeLeadingExplanationMarker(text.slice(delimiterIndex + delimiter[0].length).trim());
-    const isShortVerseFragment = quote.length <= 45 && !/[。！？?!；;]/.test(quote);
+    const isShortVerseFragment =
+      quote.length <= 45 && !/[。！？?!；;]/.test(quote) && !startsWithExplanatoryPhrase(quote);
 
     if (!explanation || (!startsWithNumber && !isShortVerseFragment)) {
       continue;
