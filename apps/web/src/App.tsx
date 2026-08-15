@@ -1023,7 +1023,9 @@ function DocumentDetailView({ detail, errorMessage, status, onBack, onOpenChunk 
               <article className="chunk-card" key={chunk.id}>
                 <p className="chunk-index">Chunk {chunk.chunkIndex + 1}</p>
                 <h3>{chunk.heading ?? chunk.topic ?? "Untitled section"}</h3>
-                {chunk.excerpt ? <p className="excerpt plain">{truncateText(chunk.excerpt, 360)}</p> : null}
+                {chunk.excerpt ? (
+                  <p className="excerpt plain">{truncateText(stripMarkdownForDisplay(chunk.excerpt), 360)}</p>
+                ) : null}
                 <ChunkTags chunk={chunk} />
                 <button className="context-button" type="button" onClick={() => onOpenChunk(chunk.id)}>
                   View details
@@ -1236,7 +1238,7 @@ function NearbyChunk({
     <article className="nearby-card">
       <h3>{label}</h3>
       <p className="chunk-index">Chunk {chunk.chunkIndex + 1}</p>
-      <p>{chunk.heading ?? chunk.topic ?? chunk.excerpt ?? "Untitled section"}</p>
+      <p>{chunk.heading ?? chunk.topic ?? (chunk.excerpt ? stripMarkdownForDisplay(chunk.excerpt) : "Untitled section")}</p>
       <button className="context-button" type="button" onClick={() => onOpen(chunk.id)}>
         Open
       </button>
@@ -1262,7 +1264,7 @@ function ChunkTags({ chunk }: { chunk: Pick<ChunkContext, "bibleReferences" | "k
 }
 
 function HighlightedExcerpt({ maxCharacters = 320, text }: { maxCharacters?: number; text: string }) {
-  const { segments, truncated } = truncateHighlightedText(text, maxCharacters);
+  const { segments, truncated } = truncateHighlightedText(stripMarkdownForDisplay(text), maxCharacters);
 
   return (
     <p className="excerpt">
@@ -1276,6 +1278,19 @@ function HighlightedExcerpt({ maxCharacters = 320, text }: { maxCharacters?: num
       {truncated ? <span>...</span> : null}
     </p>
   );
+}
+
+function stripMarkdownForDisplay(text: string) {
+  return text
+    .replace(/\[([^\]]+)]\((https?:\/\/[^)\s]+)\)/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/__([^_]+)__/g, "$1")
+    .replace(/\*([^*]+)\*/g, "$1")
+    .replace(/(^|\s)#{1,6}\s+/g, "$1")
+    .replace(/(^|\s)>\s+/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 function renderParagraphs(text: string) {

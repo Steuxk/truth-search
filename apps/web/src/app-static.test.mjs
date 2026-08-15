@@ -81,6 +81,16 @@ describe("source text rendering", () => {
     assert.equal(styles.includes(".source-text blockquote + p"), true);
   });
 
+  it("hides Markdown control characters in plain-text interface excerpts", async () => {
+    const appSource = await readFile(join(srcDir, "App.tsx"), "utf8");
+
+    assert.equal(appSource.includes("stripMarkdownForDisplay(text)"), true);
+    assert.equal(appSource.includes('.replace(/(^|\\s)#{1,6}\\s+/g, "$1")'), true);
+    assert.equal(appSource.includes('.replace(/(^|\\s)>\\s+/g, "$1")'), true);
+    assert.equal(appSource.includes("truncateHighlightedText(stripMarkdownForDisplay(text), maxCharacters)"), true);
+    assert.equal(appSource.includes("truncateText(stripMarkdownForDisplay(chunk.excerpt), 360)"), true);
+  });
+
   it("defaults bilingual source chunks to the English AI translation tab", async () => {
     const appSource = await readFile(join(srcDir, "App.tsx"), "utf8");
     const styles = await readFile(join(srcDir, "styles.css"), "utf8");
