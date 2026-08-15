@@ -71,7 +71,16 @@ describe("parseProverbsNotesProfile", () => {
       sourceFilePath: "data/raw-documents/proverbs-notes/proverbs.html",
       sourceFileName: "proverbs.html",
       translations: {
-        5: '# Proverbs 5\n\n22 “Whoever finds wisdom finds life.”\n\n*Have you found the fountain of life?\n\nExodus 23:8 And you shall take no bribe.\n\nExplanation.'
+        5: '# Proverbs 5\n\n22 “Whoever finds wisdom finds life.”\n\n*Have you found the fountain of life?\n\nExodus 23:8 And you shall take no bribe.\n\nExplanation.',
+        6: [
+          "# Proverbs Chapter 6",
+          "## (1 - 5) A Well-Meaning Person Without Wisdom",
+          "> **1–2: If you become a guarantor for a friend—**",
+          "Practice self-discipline without damaging the Markdown.",
+          "1. Humble yourself—do not delay.",
+          "**4:** Make good use of the time.",
+          "# B (20–35) Wisdom in Controlling Sexual Desire"
+        ].join("\n\n")
       }
     });
 
@@ -86,6 +95,18 @@ describe("parseProverbsNotesProfile", () => {
     assert.equal(
       parsed.chunks[0]?.aiTranslationText,
       '> 22 “Whoever finds wisdom finds life.”\n\nHave you found the fountain of life?\n\n> Exodus 23:8 And you shall take no bribe.\n\nExplanation.'
+    );
+    assert.equal(parsed.chunks.find((chunk) => chunk.topic === "Proverbs 6")?.aiTranslationHeading, "Proverbs Chapter 6");
+    assert.equal(
+      parsed.chunks.find((chunk) => chunk.topic === "Proverbs 6")?.aiTranslationText,
+      [
+        "## (1 - 5) A Well-Meaning Person Without Wisdom",
+        "> **1–2: If you become a guarantor for a friend—**",
+        "Practice self-discipline without damaging the Markdown.",
+        "1. Humble yourself—do not delay.",
+        "**4:** Make good use of the time.",
+        "# B (20–35) Wisdom in Controlling Sexual Desire"
+      ].join("\n\n")
     );
     assert.equal(parsed.chunks.find((chunk) => chunk.topic === "Proverbs 24")?.metadata.chunk_part_count, 1);
     assert.equal(

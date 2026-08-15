@@ -92,7 +92,7 @@ export function parseProverbsNotesProfile(source: ProverbsNotesSource): Proverbs
       const heading = `箴言第${chapter}章`;
       const topic = `Proverbs ${chapter}`;
       const translation = parseAiTranslationMarkdown(source.translations?.[chapter]);
-      const formattedTranslationText = translation?.text ? formatPlainNoteText(translation.text) : null;
+      const formattedTranslationText = translation?.text ? formatTranslationMarkdown(translation.text) : null;
 
       return {
         chunkIndex,
@@ -341,14 +341,26 @@ function splitVerseAndExplanation(text: string) {
   return null;
 }
 
-function formatPlainNoteText(text: string) {
-  const paragraphs = text
+function formatTranslationMarkdown(text: string) {
+  return text
     .split(/\n{2,}/)
-    .map((paragraph) => paragraph.trim())
+    .map((block) => block.trim())
     .filter(Boolean)
-    .map((paragraph) => ({ text: paragraph, isStyledVerse: false }));
+    .map((block) => {
+      if (/^(?:#{1,6}\s|>\s|[-+*]\s|\d+\.\s|```|~~~|---+$|___+$|\*\*\*+$|\*\*|__)/m.test(block)) {
+        return block;
+      }
 
-  return formatNoteParagraphs(paragraphs);
+      const normalizedBlock = /^\*[^*]/.test(block) && !/\*\s*$/.test(block) ? block.replace(/^\*\s*/, "") : block;
+      const isVerse =
+        startsWithVerseNumber(normalizedBlock) ||
+        startsWithExplicitVerseQuote(normalizedBlock) ||
+        startsWithEnglishBibleReference(normalizedBlock);
+
+      return isVerse ? `> ${normalizedBlock}` : normalizedBlock;
+    })
+    .join("\n\n")
+    .trim();
 }
 
 function startsWithVerseNumber(text: string) {
