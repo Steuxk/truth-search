@@ -13,7 +13,7 @@ export const PROVERBS_NOTES_SOURCE_METADATA = {
 } as const;
 
 export type ProverbsNotesSource = {
-  rawHtml: string;
+  rawMarkdown: string;
   sourceFilePath: string;
   sourceFileName: string;
   sourceUrl?: string | null;
@@ -49,7 +49,7 @@ const EXPECTED_CHAPTERS = Array.from(
 ).filter((chapter) => !EXCLUDED_CHAPTERS.has(chapter));
 
 export function parseProverbsNotesProfile(source: ProverbsNotesSource): ProverbsNotesDocument {
-  const paragraphs = extractParagraphs(source.rawHtml);
+  const paragraphs = extractParagraphs(source.rawMarkdown);
   const chapterParagraphs = new Map<number, NoteParagraph[]>();
   let currentChapter: number | null = null;
 
@@ -74,7 +74,7 @@ export function parseProverbsNotesProfile(source: ProverbsNotesSource): Proverbs
   const missingChapters = EXPECTED_CHAPTERS.filter((chapter) => (chapterParagraphs.get(chapter)?.length ?? 0) === 0);
 
   if (missingChapters.length > 0) {
-    throw new Error(`Proverbs note HTML is missing chapter content for: ${missingChapters.join(", ")}`);
+    throw new Error(`Proverbs note Markdown is missing chapter content for: ${missingChapters.join(", ")}`);
   }
 
   const sourceUrl = source.sourceUrl ?? PROVERBS_NOTES_SOURCE_URL;
@@ -111,7 +111,7 @@ export function parseProverbsNotesProfile(source: ProverbsNotesSource): Proverbs
           source_file_name: source.sourceFileName,
           source_url: sourceUrl,
           source_language: "zh",
-          article_format: "html",
+          article_format: "markdown",
           section_type: "proverbs_chapter_note",
           unit_type: "chapter",
           bible_book: "Proverbs",
@@ -132,22 +132,42 @@ export function parseProverbsNotesProfile(source: ProverbsNotesSource): Proverbs
 type NoteParagraph = {
   text: string;
   isStyledVerse: boolean;
+  isExplicitQuote: boolean;
+  headingLevel: number | null;
 };
 
-function extractParagraphs(html: string): NoteParagraph[] {
-  const boldClasses = extractBoldClassNames(html);
-
-  return [...html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
-    .map((match) => {
-      const innerHtml = match[1];
-      const text = htmlToText(innerHtml);
+/**
+ * The Proverbs notes are kept as Markdown so they can be edited by hand. Each non-empty
+ * Markdown line is one note paragraph, mirroring one `<p>` of the original Google Doc export,
+ * and `**bold**` spans stand in for the doc's bold runs used to mark quoted verses.
+ *
+ * Three pieces of Markdown are honored as explicit authored formatting, taking priority over
+ * the heuristics below that infer formatting from plain text:
+ * - A `#`-`######` heading is kept as content and re-emitted at the same level, except when it
+ *   is itself a chapter marker (e.g. `# 箴言第五章`, consumed as the chapter boundary) or an
+ *   outline-only heading - the `## Proverbs 10` chapter separators and the linked Bible-citation
+ *   headings remain excluded, as they were when this parser read the Google Docs HTML export.
+ * - A `>` line is kept as an explicit verse quote.
+ * - A `-` bullet is treated the same as the historical `*` explanation marker: the marker is
+ *   stripped and the line flows as a plain explanatory paragraph, not a rendered list.
+ */
+function extractParagraphs(markdown: string): NoteParagraph[] {
+  return markdown
+    .split(/\r?\n/)
+    .map((line) => toMarkdownLine(line))
+    .filter((line): line is MarkdownLine => line !== null)
+    .map(({ raw, isExplicitQuote, headingLevel }) => {
+      const text = markdownToText(raw);
       const totalLength = text.replace(/\s/g, "").length;
-      const boldLength = [...innerHtml.matchAll(/<span\b[^>]*class=["']([^"']+)["'][^>]*>([\s\S]*?)<\/span>/gi)]
-        .filter((span) => span[1].split(/\s+/).some((className) => boldClasses.has(className)))
-        .reduce((length, span) => length + htmlToText(span[2]).replace(/\s/g, "").length, 0);
+      const boldLength = [...raw.matchAll(/(?<!\\)\*\*([\s\S]*?)(?<!\\)\*\*/g)].reduce(
+        (length, match) => length + markdownToText(match[1]).replace(/\s/g, "").length,
+        0
+      );
 
       return {
         text,
+        isExplicitQuote,
+        headingLevel,
         isStyledVerse:
           totalLength > 0 &&
           boldLength / totalLength >= 0.55 &&
@@ -157,15 +177,50 @@ function extractParagraphs(html: string): NoteParagraph[] {
     .filter((paragraph) => paragraph.text.length > 0);
 }
 
-function extractBoldClassNames(html: string) {
-  return new Set(
-    [...html.matchAll(/\.([\w-]+)\{([^}]*)\}/g)]
-      .filter((match) => /font-weight:\s*700\b/i.test(match[2]))
-      .map((match) => match[1])
+type MarkdownLine = { raw: string; isExplicitQuote: boolean; headingLevel: number | null };
+
+function toMarkdownLine(line: string): MarkdownLine | null {
+  const headingMatch = /^\s{0,3}(#{1,6})\s+(.*)$/.exec(line);
+
+  if (headingMatch) {
+    const level = headingMatch[1].length;
+    const headingText = headingMatch[2];
+    const plainHeadingText = markdownToText(headingText);
+
+    if (parseChapterHeading(plainHeadingText) !== null) {
+      return { raw: headingText, isExplicitQuote: false, headingLevel: null };
+    }
+
+    if (isOutlineHeading(headingText, plainHeadingText)) {
+      return null;
+    }
+
+    return { raw: headingText, isExplicitQuote: false, headingLevel: level };
+  }
+
+  const quoteMatch = /^\s{0,3}>\s?(.*)$/.exec(line);
+
+  if (quoteMatch) {
+    return { raw: quoteMatch[1], isExplicitQuote: true, headingLevel: null };
+  }
+
+  return { raw: line, isExplicitQuote: false, headingLevel: null };
+}
+
+/** Document-outline headings (chapter separators, linked Bible citations) are never note content. */
+function isOutlineHeading(rawHeadingText: string, plainHeadingText: string) {
+  return (
+    /^Proverbs\s+\d+$/i.test(plainHeadingText) ||
+    plainHeadingText === "箴言" ||
+    /(?<!\\)\[[^\]]*\]\([^)]*\)/.test(rawHeadingText)
   );
 }
 
 function formatNoteParagraphs(paragraphs: NoteParagraph[]) {
+  // Once a chapter uses any explicit `>`/`#` Markdown, trust the author's formatting completely
+  // instead of guessing quotes and headings from plain text - a hand-written line that merely
+  // starts with a quote mark or a verse-like number should stay plain unless it is marked `>`.
+  const usesExplicitMarkup = paragraphs.some((paragraph) => paragraph.isExplicitQuote || paragraph.headingLevel !== null);
   const blocks: string[] = [];
   let activeVerseText = "";
   let activeVerseEnd: number | null = null;
@@ -173,6 +228,24 @@ function formatNoteParagraphs(paragraphs: NoteParagraph[]) {
   paragraphs.forEach((paragraph, index) => {
       const nextParagraph = paragraphs[index + 1]?.text ?? "";
       const text = removeLeadingExplanationMarker(paragraph.text);
+
+      if (paragraph.headingLevel !== null) {
+        blocks.push(`${"#".repeat(paragraph.headingLevel)} ${text}`);
+        return;
+      }
+
+      if (paragraph.isExplicitQuote) {
+        blocks.push(`> ${text}`);
+        activeVerseText = text;
+        activeVerseEnd = parseVerseEnd(text);
+        return;
+      }
+
+      if (usesExplicitMarkup) {
+        blocks.push(text);
+        return;
+      }
+
       const sectionHeading = parseSectionHeading(text);
 
       if (sectionHeading) {
@@ -393,11 +466,16 @@ function startsWithEnglishBibleReference(text: string) {
 }
 
 function startsWithExplanationMarker(text: string) {
-  return /^\s*\*+\s*/.test(text);
+  return /^\s*(?:\*+\s*|-\s+|\d+\.\s+)/.test(text);
 }
 
+/**
+ * A leading `*` is the legacy explanation marker; a leading `-` or `1.` is its Markdown bullet
+ * or numbered-list equivalent. All three flow as plain explanatory prose rather than a rendered
+ * list, matching how the rest of the notes present these asides.
+ */
 function removeLeadingExplanationMarker(text: string) {
-  return text.replace(/^\s*\*+\s*/, "");
+  return text.replace(/^\s*(?:\*+\s*|-\s+|\d+\.\s+)/, "");
 }
 
 function parseChapterHeading(paragraph: NoteParagraph | string) {
@@ -445,13 +523,14 @@ function parseChineseNumeral(value: string) {
   return hundred + [...rest].reduce((number, digit) => number * 10 + (digits[digit] ?? 0), 0);
 }
 
-function htmlToText(html: string) {
+function markdownToText(markdown: string) {
   return decodeHtmlEntities(
-    html
-      .replace(/<br\s*\/?>/gi, "\n")
-      .replace(/<[^>]+>/g, "")
+    markdown
+      .replace(/(?<!\\)!?\[((?:[^\\\]]|\\.)*)\]\([^)]*\)/g, "$1")
+      .replace(/(?<!\\)\*/g, "")
+      .replace(/\\([\\`*_{}\[\]()#+\-.!&<>~|"'$=:;,/?@^%])/g, "$1")
   )
-    .replace(/[\t ]+/g, " ")
+    .replace(/[\t \u00a0\u3000]+/g, " ")
     .replace(/ *\n */g, "\n")
     .trim();
 }

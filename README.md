@@ -246,11 +246,14 @@ The import command also runs missing-only embedding reindexing for the imported 
 
 ## Proverbs 5-31 Notes Import
 
-The Chinese Google Doc export is stored as the canonical HTML source at:
+The Chinese notes are stored as the canonical, hand-editable Markdown source at:
 
 ```bash
-data/raw-documents/proverbs-notes/proverbs-chapters-5-31-chinese.html
+data/raw-documents/proverbs-notes/Proverbs.md
 ```
+
+Each non-empty Markdown line is one note paragraph, `**bold**` marks the quoted verse runs the
+parser turns into blockquotes, and `#` headings are treated as outline only, never as note content.
 
 Import it after Postgres is running and migrations have been applied:
 
@@ -258,7 +261,7 @@ Import it after Postgres is running and migrations have been applied:
 npm run import:proverbs-notes
 ```
 
-The parser creates one document and exactly 26 chunks: one complete chunk for each chapter from Proverbs 5 through 31, excluding chapter 17 because the source has no substantive chapter content. Repeated chapter headings in the Google Docs export are merged into the same chapter chunk. These results use the dedicated `Pr.'s note` search filter and keep a link back to the source Google Doc.
+The parser creates one document and exactly 26 chunks: one complete chunk for each chapter from Proverbs 5 through 31, excluding chapter 17 because the source has no substantive chapter content. Repeated chapter headings are merged into the same chapter chunk. These results use the dedicated `Pr.'s note` search filter and keep a link back to the source Google Doc.
 
 English translations can be added later, one chapter at a time, as Markdown files in:
 

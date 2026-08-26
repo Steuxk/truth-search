@@ -12,28 +12,25 @@ import {
 import { repositoryRoot, toRepositoryRelativePath } from "../ingestion/paths.js";
 
 type ImportOptions = {
-  sourceHtmlPath?: string;
+  sourceMarkdownPath?: string;
   logger?: {
     info?: (message: string) => void;
     log?: (message: string) => void;
   };
 };
 
-const DEFAULT_SOURCE_PATH = path.join(
-  repositoryRoot,
-  "data/raw-documents/proverbs-notes/proverbs-chapters-5-31-chinese.html"
-);
+const DEFAULT_SOURCE_PATH = path.join(repositoryRoot, "data/raw-documents/proverbs-notes/Proverbs.md");
 const TRANSLATION_FILE_PATTERN = /^proverbs-chapter-(\d+)\.md$/i;
 
 export async function importProverbsNotes(options: ImportOptions = {}): Promise<ImportDocumentsResponse> {
-  const sourceHtmlPath = await resolveSourceHtmlPath(options.sourceHtmlPath);
-  const sourceDirectory = path.dirname(sourceHtmlPath);
-  const sourceFileName = path.basename(sourceHtmlPath);
-  const sourceFilePath = toRepositoryRelativePath(sourceHtmlPath);
+  const sourceMarkdownPath = await resolveSourceMarkdownPath(options.sourceMarkdownPath);
+  const sourceDirectory = path.dirname(sourceMarkdownPath);
+  const sourceFileName = path.basename(sourceMarkdownPath);
+  const sourceFilePath = toRepositoryRelativePath(sourceMarkdownPath);
   const translations = await readProverbsNoteTranslations(sourceDirectory);
-  const rawHtml = await readFile(sourceHtmlPath, "utf8");
+  const rawMarkdown = await readFile(sourceMarkdownPath, "utf8");
   const parsed = parseProverbsNotesProfile({
-    rawHtml,
+    rawMarkdown,
     sourceFileName,
     sourceFilePath,
     sourceUrl: PROVERBS_NOTES_SOURCE_URL,
@@ -109,14 +106,18 @@ export async function importProverbsNotes(options: ImportOptions = {}): Promise<
   };
 }
 
-async function resolveSourceHtmlPath(sourceHtmlPath?: string) {
-  const candidate = path.resolve(sourceHtmlPath ?? process.env.PROVERBS_NOTES_HTML_PATH ?? DEFAULT_SOURCE_PATH);
+async function resolveSourceMarkdownPath(sourceMarkdownPath?: string) {
+  const candidate = path.resolve(
+    sourceMarkdownPath ?? process.env.PROVERBS_NOTES_MARKDOWN_PATH ?? DEFAULT_SOURCE_PATH
+  );
 
   try {
     await access(candidate);
     return candidate;
   } catch {
-    throw new Error(`Could not find the Proverbs notes HTML file at ${candidate}. Set PROVERBS_NOTES_HTML_PATH to override it.`);
+    throw new Error(
+      `Could not find the Proverbs notes Markdown file at ${candidate}. Set PROVERBS_NOTES_MARKDOWN_PATH to override it.`
+    );
   }
 }
 

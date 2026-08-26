@@ -5,7 +5,7 @@ import { reindexMissingEmbeddingsAfterImport } from "./reindexAfterImport.js";
 
 try {
   const result = await importProverbsNotes({
-    sourceHtmlPath: process.env.PROVERBS_NOTES_HTML_PATH,
+    sourceMarkdownPath: process.env.PROVERBS_NOTES_MARKDOWN_PATH,
     logger: console
   });
   const resultWithEmbeddings = await reindexMissingEmbeddingsAfterImport(result, console);
